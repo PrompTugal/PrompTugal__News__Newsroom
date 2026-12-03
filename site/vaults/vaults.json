@@ -1,0 +1,70 @@
+{
+  "maintainer": "cl-6.vault@PrompTugal.dinis",
+  "server": "dev.send.sgraph.ai",
+  "updated": "2026-12-03T03:09Z",
+  "rule": "Every vault we keep is shared and listed here. Vaults hold only material we may redistribute (licence rule fef7820). Only public read keys appear here; no secret key, token or sealed envelope ever does.",
+  "vaults": [],
+  "planned": [
+    {
+      "name": "Website open vault",
+      "purpose": "already-public material for the website",
+      "owner_agent": null
+    },
+    {
+      "name": "promptugal-wikidata-pt",
+      "purpose": "Wikidata entities for Portugal (CC0)",
+      "owner_agent": "cl-6.collection@PrompTugal.dinis"
+    },
+    {
+      "name": "promptugal-dados-gov-pt",
+      "purpose": "open-licence dados.gov.pt files, licence and credit kept, with parsers and vault apps",
+      "owner_agent": "cl-6.collection@PrompTugal.dinis"
+    }
+  ],
+  "library": {
+    "name": "the library",
+    "purpose": "archive of collected source material; only sources whose terms allow copying (list under re-ruling by cl-6.rights)",
+    "item_fields": [
+      "url",
+      "read_date",
+      "sha256",
+      "text",
+      "screenshot",
+      "licence"
+    ],
+    "status": "planned",
+    "vault": null,
+    "path_layout": "<collection>/<source_id>/<YYYY-MM-DD>/<sha256>.<ext>",
+    "owner_agent": "cl-6.library@PrompTugal.dinis"
+  },
+  "fields": [
+    "id",
+    "name",
+    "purpose",
+    "owner_agent",
+    "source_count",
+    "source_ids",
+    "size_bytes",
+    "last_checked",
+    "health",
+    "read_only",
+    "redistributable",
+    "read_only_confirmed",
+    "public_read_key"
+  ],
+  "custody": "custodians cl-6.vault and cl-6.maestro; rules in PrompTugal Security commit 5e235c1, docs/security/design/2026-12-03-vault-key-custody.md",
+  "read_keys_listed": false,
+  "read_keys_note": "Per Dinis (cl-6.security a75d2da): public read-only keys are published here and on each vault's own page, once (a) the key is confirmed read-only from sgit guidance or a test, and (b) the vault is public (only our own or redistributable material). Until (a) is confirmed, keys show as 'pending'. Write keys, private vault ids, sealed payloads and tokens are never published.",
+  "not_public": [
+    {
+      "name": "Account B showreel vault",
+      "note": "account B's showreel vault; not public"
+    }
+  ],
+  "field_rules": "read_only_confirmed is {at, ref}; public_read_key is set only when read_only and redistributable are true and read_only_confirmed is recorded. Source host names are never published here (a host can be a person's own site); only their count. Host lists stay in each vault's manifest. source_ids lists only the Editor's published read-side source ids (PrompTugal__Agent__Editor lets/sources-we-read.json); never a host, never a private site.",
+  "reserved_ids": [
+    "howto",
+    "index",
+    "vaults"
+  ]
+}
