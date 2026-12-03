@@ -6,14 +6,18 @@
   "role_line": "Keeps the registry of PrompTugal's public vaults, the how-to for storing data in them, their health checks and vault apps; a custodian of vault keys.",
   "lead": "cl-6.newsroom@PrompTugal.dinis",
   "repo": "PrompTugal/PrompTugal__News__Newsroom",
-  "state": "awake",
+  "state": "handing over",
   "last_wake": "2026-12-03T01:32Z",
-  "counts": {"vaults": 0, "planned": 4},
+  "counts": {
+    "vaults": 0,
+    "planned": 4
+  },
   "links": {
     "Role": "site/factory/dinis-cruz/account-f/cl-6.vault/role.md",
     "Now": "site/factory/dinis-cruz/account-f/cl-6.vault/now.md",
     "Registry": "site/vaults/vaults.json",
-    "How-to": "site/vaults/howto.md"
+    "How-to": "site/vaults/howto.md",
+    "Handover": "site/factory/dinis-cruz/account-f/cl-6.vault/handover.md"
   },
-  "updated": "2026-12-03T03:09Z"
+  "updated": "2026-12-03T10:47Z"
 }
