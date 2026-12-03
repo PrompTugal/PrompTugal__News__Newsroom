@@ -9,7 +9,7 @@ const WORD = /^[a-z][a-z0-9-]{0,40}$/;
 const TIME = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?Z)?$/;
 export const STATUS = {
   published: ['ok', 'Published'], ready: ['ok', 'Ready'], review: ['wait', 'Review'], draft: ['wait', 'Draft'],
-  idea: ['idle', 'Idea'], held: ['stop', 'Held'], 'waits-on-dinis': ['wait', 'waits-on-dinis'],
+  idea: ['idle', 'Idea'], held: ['wait', 'Held'], 'waits-on-dinis': ['wait', 'waits-on-dinis'],
 };
 export const isWithdrawn = (s) => /^withdrawn/.test(s || '');
 

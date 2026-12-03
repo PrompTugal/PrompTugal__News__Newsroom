@@ -17,8 +17,8 @@ export function time(iso, { dateOnly = false } = {}) {
   return html`<time datetime="${iso}">${dateOnly ? day : `${day}, ${m[4]}:${m[5]} UTC`}</time>`;
 }
 
-// Long paths: let them break after each slash or double underscore, so phones never scroll sideways.
-export const wbr = (s) => esc(s).replace(/(\/|__)/g, '$1<wbr>');
+// Long paths and addresses: let them break after each slash, double underscore or @, so phones never scroll sideways.
+export const wbr = (s) => esc(s).replace(/(\/|__|@)/g, '$1<wbr>');
 
 export const badge = (cls, word) => html`<span class="state ${cls}">${word}</span>`;
 

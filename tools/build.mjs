@@ -7,7 +7,7 @@ import { dirname, join, normalize } from 'node:path';
 import { fetchBlob, pool } from './lib/fetch.mjs';
 import { treePaths } from './lib/tree.mjs';
 import { verify } from './lib/sig.mjs';
-import { page, html, raw, time, badge, esc } from './lib/html.mjs';
+import { page, html, raw, time, badge, esc, wbr } from './lib/html.mjs';
 import * as decisions from './feeds/decisions.mjs';
 import * as vaults from './feeds/vaults.mjs';
 import * as agents from './feeds/agents.mjs';
@@ -158,7 +158,7 @@ function decisionsPages(p, source) {
     const keep = (rows) => (kind ? rows.filter((r) => r.kind === kind) : rows);
     const row = (r) => html`      <tr id="d-${r.id}">
         <th scope="row">${raw(slug(r.id))}</th>
-        <td data-label="Item">${r.item}</td>
+        <td data-label="Item">${raw(wbr(r.item))}</td>
         <td data-label="Kind"><a href="${up}decisions/kind-${r.kind}.html">${r.kind}</a></td>
         <td data-label="Status">${raw(status(r.status))}</td>
         <td data-label="At (UTC)">${raw(time(r.at))}</td>
@@ -251,7 +251,7 @@ if (built.stories) out('site/stories.html', storiesPage(built.stories.projected,
 if (built.proof) out('site/proof.html', proofPage(built.proof.projected, built.proof.source, shell));
 const fed = { 'vaults.html': built.vaults, 'board.html': built.agents, 'team/index.html': built.agents, 'stories.html': built.stories, 'proof.html': built.proof };
 for (const [path, title] of PLACEHOLDERS.filter(([p]) => !fed[p])) out(`site/${path}`, shell({ path, title, crumbs: [['index.html', 'Home']], body: '  <p>No feed yet.</p>' }));
-out('site/how-it-works.html', howItWorksPage({ decisionsSource: built.decisions?.source, config }, shell));
+out('site/how-it-works.html', howItWorksPage({ decisionsSource: built.decisions?.source, storiesSource: built.stories?.source, proofSource: built.proof?.source, config }, shell));
 out('site/index.html', homePage({ agents: built.agents?.projected, decisions: built.decisions?.projected, vaults: built.vaults?.projected, stories: built.stories?.projected, proof: built.proof?.projected, sources: Object.values(built).map((b) => b.source) }, shell));
 
 out('review/names.json', JSON.stringify(flags, null, 2) + '\n');

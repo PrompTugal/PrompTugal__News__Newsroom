@@ -1,5 +1,5 @@
 // Board, Team and Home pages (cl-6.newsroom.designer, Board rev 3, Home and Team index rev 5).
-import { html, raw, esc, time, badge } from './lib/html.mjs';
+import { html, raw, esc, time, badge, wbr } from './lib/html.mjs';
 import { STATES } from './feeds/agents.mjs';
 import { STATUS as STORY_STATUS } from './feeds/stories.mjs';
 
@@ -128,7 +128,7 @@ export function homePage({ agents: ag, decisions: d, vaults: v, stories: st, pro
       </tr>` })).sort(newest).slice(0, 5);
   const open = (d ? d.open : []).map((r) => ({ since: r.at, row: html`      <tr>
         <th scope="row">${raw(badge('wait', 'Open'))}</th>
-        <td data-label="Item"><a href="decisions.html#d-${r.id}">${r.item}</a></td>
+        <td data-label="Item"><a href="decisions.html#d-${r.id}">${raw(wbr(r.item))}</a></td>
         <td data-label="Since (UTC)">${raw(time(r.at))}</td>
       </tr>` })).sort(newest).slice(0, 5);
   const attention = blocked.length + open.length ? `  <div class="table-scroll">
@@ -235,8 +235,14 @@ ${raw(lib)}` });
 }
 
 // ---------- How it works (designer rev 7): fixed text; the Decisions commit comes from the feed actually read ----------
-export function howItWorksPage({ decisionsSource, config }, shell) {
+export function howItWorksPage({ decisionsSource, storiesSource, proofSource, config }, shell) {
   const dc = decisionsSource && decisionsSource.commit ? html`, at commit <span class="mono">${decisionsSource.commit.slice(0, 7)}</span>` : '';
+  const storiesRow = (src) => src && src.commit
+    ? html`        <tr><th scope="row"><a href="stories.html">Stories</a></th><td data-label="Built from"><code>data/stories</code> in <code>${raw(wbr(src.repo))}</code>, at commit <span class="mono">${src.commit.slice(0, 7)}</span>.</td></tr>`
+    : '        <tr><th scope="row"><a href="stories.html">Stories</a></th><td data-label="Built from">Source to come.</td></tr>';
+  const proofRow = (src) => src && src.commit
+    ? html`        <tr><th scope="row"><a href="proof.html">Proof</a></th><td data-label="Built from"><code>data/<wbr>query/<wbr>captures.json</code> and <code>data/<wbr>by-place/<wbr>connections.json</code> in the same repository, at commit <span class="mono">${src.commit.slice(0, 7)}</span>.</td></tr>`
+    : '        <tr><th scope="row"><a href="proof.html">Proof</a></th><td data-label="Built from">Source to come.</td></tr>';
   const sourcesSite = config.sources_url ? html`on a <a class="external" href="${config.sources_url}">separate site</a>` : 'on a separate site';
   return shell({ path: 'how-it-works.html', title: 'How it works', crumbs: [['index.html', 'Home']],
     description: 'How the PrompTugal.news team, its signed records and these back office pages fit together.',
@@ -300,9 +306,9 @@ export function howItWorksPage({ decisionsSource, config }, shell) {
       <tbody>
         <tr><th scope="row"><a href="board.html">Board</a> and <a href="team/index.html">Team</a></th><td data-label="Built from">Each agent's <code>agent.json</code> and <code>now.md</code> in its home repository, this cell's first.</td></tr>
         <tr><th scope="row"><a href="decisions.html">Decisions</a></th><td data-label="Built from">The decision records and their signatures${dc}.</td></tr>
-        <tr><th scope="row"><a href="stories.html">Stories</a></th><td data-label="Built from">Source to come.</td></tr>
-        <tr><th scope="row"><a href="proof.html">Proof</a></th><td data-label="Built from">Source to come.</td></tr>
-        <tr><th scope="row"><a href="vaults.html">Vaults</a></th><td data-label="Built from"><code>site/vaults/vaults.json</code> in this repository, kept by <a class="mono" href="team/cl-6.vault.html">cl-6.vault</a>.</td></tr>
+${storiesRow(storiesSource)}
+${proofRow(proofSource)}
+        <tr><th scope="row"><a href="vaults.html">Vaults</a></th><td data-label="Built from"><code>site/<wbr>vaults/<wbr>vaults.json</code> in this repository, kept by <a class="mono" href="team/cl-6.vault.html">cl-6.vault</a>.</td></tr>
         <tr><th scope="row"><a href="index.html">Home</a></th><td data-label="Built from">The counts of the pages above, taken from their own builds.</td></tr>
       </tbody>
     </table>
@@ -314,7 +320,7 @@ export function howItWorksPage({ decisionsSource, config }, shell) {
 }
 
 // ---------- Stories and Proof (no designer template yet: built from the shared components) ----------
-const storyState = (s) => { const [cls, word] = STORY_STATUS[s] || ['idle', s]; return badge(cls, word); };
+const storyState = (s) => { const [cls, word] = STORY_STATUS[s] || ['idle unknown', s]; return badge(cls, word); };
 const day = (t) => (t ? time(t.length === 10 ? `${t}T00:00Z` : t, { dateOnly: true }) : 'not published');
 
 export function storiesPage(p, source, shell, { proofIds = new Set() } = {}) {
@@ -322,11 +328,11 @@ export function storiesPage(p, source, shell, { proofIds = new Set() } = {}) {
   const tiles = Object.entries(p.byStatus).sort((a, b) => (order.indexOf(a[0]) + 99 * (order.indexOf(a[0]) < 0)) - (order.indexOf(b[0]) + 99 * (order.indexOf(b[0]) < 0)))
     .map(([s, n]) => html`    <li><span class="n">${n}</span> <span class="label">${raw(storyState(s))}</span></li>`).join('\n');
   const rows = p.stories.map((s) => s.withdrawn ? html`        <tr id="s-${s.id}">
-          <th scope="row"><span class="mono">${s.id}</span></th>
+          <th scope="row"><span class="mono slug">${s.id}</span></th>
           <td data-label="Status">${raw(badge('idle', s.status))}</td>
           <td data-label="Beat"></td><td data-label="Assignee"></td><td data-label="First (UTC)"></td><td data-label="Last (UTC)"></td><td data-label="Sources" class="num"></td><td data-label="Reviews" class="num"></td><td data-label="Proof"></td>
         </tr>` : html`        <tr id="s-${s.id}">
-          <th scope="row"><span class="mono">${s.id}</span></th>
+          <th scope="row"><span class="mono slug">${s.id}</span></th>
           <td data-label="Status">${raw(storyState(s.status))}</td>
           <td data-label="Beat">${s.beat || 'none'}</td>
           <td data-label="Assignee">${raw(s.assignee && s.assignee.endsWith('@PrompTugal.dinis') ? html`<a class="mono" href="team/${s.assignee.replace(/@.*/, '')}.html">${s.assignee.replace(/@.*/, '')}</a>` : esc(s.assignee || 'none'))}</td>
@@ -366,7 +372,7 @@ export function proofPage(p, source, shell) {
           <td data-label="Connections" class="num">${x.links}</td>
         </tr>`).join('\n');
   const storyRows = p.stories.map((x) => html`        <tr id="p-${x.id}">
-          <th scope="row"><a class="mono" href="stories.html#s-${x.id}">${x.id}</a></th>
+          <th scope="row"><a class="mono slug" href="stories.html#s-${x.id}">${x.id}</a></th>
           <td data-label="Captures" class="num">${x.captures}</td>
           <td data-label="Hosts" class="num">${x.hosts}</td>
           <td data-label="OK" class="num">${pct(x.ok_rate)}</td>
