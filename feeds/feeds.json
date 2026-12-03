@@ -1,5 +1,13 @@
 [
   {
+    "id": "agents",
+    "kind": "agents",
+    "repo": "self",
+    "dir": "site/factory/dinis-cruz/account-f",
+    "commit": "ca12fc6c70dbb95b1a7715bddf208e794dcf7ea7",
+    "read_at": "2026-12-03T03:09Z"
+  },
+  {
     "id": "decisions",
     "kind": "dir",
     "repo": "SovereignWebsite/Site__Agent__Decisions",

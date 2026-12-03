@@ -31,7 +31,8 @@ export function check(doc, file) {
 export function projectOne(doc, { repo, commit, notes = null } = {}) {
   const at = (p) => (repo && commit ? `https://github.com/${repo}/blob/${commit}/${p}` : null);
   const links = Object.entries(doc.links || {}).map(([label, v]) => ({ label: redact(label), url: v.startsWith('https://') ? v : at(v) })).filter((l) => l.url);
-  if (notes && at(notes)) links.push({ label: 'Notes (now.md)', url: at(notes) });
+  // now.md is linked once: the agent's own link to it counts, else the build adds one.
+  if (notes && at(notes) && !Object.values(doc.links || {}).includes(notes)) links.push({ label: 'Notes (now.md)', url: at(notes) });
   return {
     agent: doc.agent, short: doc.short, cell: doc.cell, role: redact(doc.role), role_line: doc.role_line ? redact(doc.role_line) : null,
     lead: doc.lead || null,

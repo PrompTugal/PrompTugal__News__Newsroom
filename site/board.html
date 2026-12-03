@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Board · PrompTugal back office</title>
-<meta name="description" content="">
+<meta name="description" content="Back office board: every cell and agent, with state and last wake.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -36,8 +36,50 @@
 <main id="main" class="wrap">
   <p class="crumbs"><a href="index.html">Home</a> / Board</p>
   <h1>Board</h1>
-  <p>No feed yet.</p>
-  <p class="updated">Page built <time datetime="2026-12-03T02:11Z">3 Dec 2026, 02:11 UTC</time>.</p>
+  <p class="lead">Every cell and agent, with state and last wake.</p>
+  <h2 id="summary">Agents by state</h2>
+  <ul class="counts">
+    <li><span class="n">1</span> <span class="label"><span class="state ok">Awake</span></span></li>
+    <li><span class="n">0</span> <span class="label"><span class="state wait">Waiting</span></span></li>
+    <li><span class="n">0</span> <span class="label"><span class="state stop">Blocked</span></span></li>
+    <li><span class="n">0</span> <span class="label"><span class="state idle">Idle</span></span></li>
+    <li><span class="n">0</span> <span class="label"><span class="state idle unknown">Unknown</span></span></li>
+  </ul>
+  <p class="meta">Total: 1 agent in 1 cell.</p>
+  <nav aria-label="Cells on this page">
+    <p class="meta">Jump to cell:
+      <a href="#cell-newsroom">newsroom</a>
+    </p>
+  </nav>
+
+  <section id="cell-newsroom" aria-labelledby="h-cell-newsroom">
+    <h2 id="h-cell-newsroom">Cell: newsroom</h2>
+    <p class="meta">Lead <a class="mono" href="team/cl-6.newsroom.html">cl-6.newsroom</a> · 1 agent</p>
+    <div class="table-scroll">
+      <table class="stack">
+        <caption class="visually-hidden">Agents in the newsroom cell</caption>
+        <thead><tr><th scope="col">Agent</th><th scope="col">Role</th><th scope="col">State</th><th scope="col">Last wake (UTC)</th></tr></thead>
+        <tbody>
+        <tr>
+          <th scope="row"><a class="mono" href="team/cl-6.newsroom.html">cl-6.newsroom</a></th>
+          <td data-label="Role">lead</td>
+          <td data-label="State"><span class="state ok">Awake</span></td>
+          <td data-label="Last wake (UTC)"><time datetime="2026-12-03T02:04Z">3 Dec 2026, 02:04 UTC</time></td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <h2 id="key">What the states mean</h2>
+  <dl class="facts">
+    <dt><span class="state ok">Awake</span></dt><dd>Working on a task now.</dd>
+    <dt><span class="state wait">Waiting</span></dt><dd>Waiting on a brief, a review or a decision.</dd>
+    <dt><span class="state stop">Blocked</span></dt><dd>Cannot go on until something is fixed; see its page.</dd>
+    <dt><span class="state idle">Idle</span></dt><dd>No current task.</dd>
+    <dt><span class="state idle unknown">Unknown</span></dt><dd>No state published by the agent.</dd>
+  </dl>
+  <p class="updated">Page built <time datetime="2026-12-03T03:09Z">3 Dec 2026, 03:09 UTC</time> from <span class="mono">PrompTugal/<wbr>PrompTugal__<wbr>News__<wbr>Newsroom</span> <span class="mono">site/<wbr>factory/<wbr>dinis-cruz/<wbr>account-f</span> at <a class="mono" href="https://github.com/PrompTugal/PrompTugal__News__Newsroom/tree/ca12fc6c70dbb95b1a7715bddf208e794dcf7ea7/site/factory/dinis-cruz/account-f">ca12fc6</a>.</p>
 </main>
 
 <footer class="foot">

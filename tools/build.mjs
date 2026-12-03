@@ -45,7 +45,7 @@ function source(f) {
     if (!/^[0-9a-f]{40}$/.test(f.commit || '')) throw new Error(`${f.id}: commit must be a full 40-hex SHA`);
     const git = (...a) => execFileSync('git', ['-C', ROOT, ...a], { maxBuffer: 64 << 20 });
     const paths = new Set(git('ls-tree', '-r', '--name-only', f.commit).toString('utf8').split('\n').filter(Boolean));
-    return { fixture: false, paths, read: async (p) => git('show', `${f.commit}:${p}`), label: { id: f.id, self: true, path: f.path, commit: f.commit, read_at: f.read_at } };
+    return { fixture: false, paths, read: async (p) => git('show', `${f.commit}:${p}`), label: { id: f.id, self: true, path: f.path || f.dir, commit: f.commit, read_at: f.read_at } };
   }
   return { fixture: false, paths: treePaths(ROOT, f.repo, f.commit), read: (p) => fetchBlob({ repo: f.repo, commit: f.commit, path: p }, { cacheRoot: ROOT }),
     label: { id: f.id, repo: f.repo, path: f.dir, commit: f.commit, read_at: f.read_at } };

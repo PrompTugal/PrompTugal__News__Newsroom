@@ -1,0 +1,49 @@
+{
+  "source": {
+    "id": "agents",
+    "self": true,
+    "path": "site/factory/dinis-cruz/account-f",
+    "commit": "ca12fc6c70dbb95b1a7715bddf208e794dcf7ea7",
+    "read_at": "2026-12-03T03:09Z"
+  },
+  "data": {
+    "total": 1,
+    "cells": [
+      "newsroom"
+    ],
+    "byState": {
+      "awake": 1,
+      "waiting": 0,
+      "blocked": 0,
+      "idle": 0,
+      "unknown": 0
+    },
+    "agents": [
+      {
+        "agent": "cl-6.newsroom@PrompTugal.dinis",
+        "short": "cl-6.newsroom",
+        "cell": "newsroom",
+        "role": "lead",
+        "role_line": "Leads the newsroom cell and its back office site: plans the pages, briefs the squad, signs and pushes its commits.",
+        "lead": "cl-6.newsroom@PrompTugal.dinis",
+        "state": "awake",
+        "last_wake": "2026-12-03T02:04Z",
+        "counts": [],
+        "links": [
+          {
+            "label": "Role",
+            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/ca12fc6c70dbb95b1a7715bddf208e794dcf7ea7/site/factory/dinis-cruz/account-f/cl-6.newsroom/role.md"
+          },
+          {
+            "label": "Now",
+            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/ca12fc6c70dbb95b1a7715bddf208e794dcf7ea7/site/factory/dinis-cruz/account-f/cl-6.newsroom/now.md"
+          },
+          {
+            "label": "Plan",
+            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/ca12fc6c70dbb95b1a7715bddf208e794dcf7ea7/plan/back-office-plan.md"
+          }
+        ]
+      }
+    ]
+  }
+}
