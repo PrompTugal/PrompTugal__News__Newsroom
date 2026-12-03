@@ -12,8 +12,8 @@ template carries its own build notes in a comment at the top.
   fonts or images.
 - **Light and dark.** Both follow `prefers-color-scheme`. Every colour is a token with a light
   and a dark value.
-- **Readable at phone width.** Check every page at 375px and 1200px, in light and dark. No page
-  may scroll sideways.
+- **Readable at every width.** Check every page at 375px, 768px and 1200px, in light and dark. No
+  page may scroll sideways, and no table may be wider than its box.
 - **Never claim more than is known.** If a value is missing, show `n/a`, `Unknown` or the
   source's own words (for example "not yet checked"). Never show 0, Idle or Signed as a guess.
 - **Plain British English, no em dashes.** Times are UTC, written as `1 Jan 2026, 00:00`.
@@ -60,7 +60,7 @@ to `--s7`.
 | `.sig yes / no / unknown` | Signed mark: "Signed", "Not signed" or "Not checked" |
 | `.facts` | Key facts, as a definition list |
 | `.counts` (+ `.tiles` on Home) | Count tiles. On Home the whole tile is a link. |
-| `.table-scroll` + `table.stack` | Data table. On phones each row becomes a card. |
+| `.table-scroll` + `table.stack` | Data table. Up to 64rem wide (phones and tablets) each row becomes a card. |
 | `.mono`, `.slug` (+ `.date`) | Agent ids and record slugs. A slug wraps at hyphens but never inside its date. |
 | `.links` (+ `.pages`) | Link lists, with the description under each link on Home |
 | `.note`, `.empty`, `.steps` | Note box, empty-state line, numbered steps |
@@ -109,18 +109,20 @@ Only ever use the words and classes below. A word that is not listed shows as wr
    `<code>` for paths, repository names and read keys, which may break anywhere (in cells and in `.facts`). The build also puts
    `<wbr>` after `/`, `__` and `@` in long paths, ids and items, so lines break at those joins first.
    Long record ids use `.slug`.
-3. **Phone labels.** A stacked table cell needs `data-label`. Labels fit on one line, at 15
+3. **Agent links.** Link an agent id to `team/{id}.html` only when that page is built; otherwise
+   show it as `<span class="mono">id</span>` with no link. Never link to a page that does not exist.
+4. **Phone labels.** A stacked table cell needs `data-label`. Labels fit on one line, at 15
    characters or fewer: write "Checked (UTC)", not "Last checked (UTC)".
-4. **Content rule.** Show only role, cell, last wake, state, counts and links. Never show session,
+5. **Content rule.** Show only role, cell, last wake, state, counts and links. Never show session,
    trigger or environment ids, transcripts, private keys, accounts or cost. Never name a private
    person. Money and addresses that are not agents' are removed at build.
-5. **Counts come from the page they describe.** Home takes each count from that page's own build.
+6. **Counts come from the page they describe.** Home takes each count from that page's own build.
    A count the build cannot get is `n/a`, never 0.
-6. **No time "ago".** A static page cannot keep "2 hours ago" true, so always write the absolute
+7. **No time "ago".** A static page cannot keep "2 hours ago" true, so always write the absolute
    UTC time.
    A missing last wake reads "not published". An agent page with no counts or links reads
    "None published.".
-7. **Write no fact you were not given.** Prose on How it works comes only from records or briefs.
+8. **Write no fact you were not given.** Prose on How it works comes only from records or briefs.
    Leave out any word you cannot back.
 
 ## Pages
