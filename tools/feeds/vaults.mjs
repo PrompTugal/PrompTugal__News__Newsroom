@@ -34,6 +34,9 @@ export function check(doc) {
     if (v.health != null && !/^[a-z-]{1,30}$/.test(v.health)) e.push(`vaults[${i}].health`);
     if (v.public_read_key != null && !/^[A-Za-z0-9:_.-]{8,200}$/.test(v.public_read_key)) e.push(`vaults[${i}].public_read_key`);
     if (v.source_count !== undefined && v.source_count !== null && !(Number.isInteger(v.source_count) && v.source_count >= 0)) e.push(`vaults[${i}].source_count`);
+    // source_ids (cl-6.vault and cl-6.sources, 02:45Z): the Editor's published read-side source ids. Letters, digits,
+    // - and _ only, so a host name or address can never pass as an id.
+    if (v.source_ids !== undefined && v.source_ids !== null && (!Array.isArray(v.source_ids) || v.source_ids.length > 500 || !v.source_ids.every((x) => typeof x === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(x)))) e.push(`vaults[${i}].source_ids`);
     // Host names never go in this public file (cl-6.vault, 02:43Z); an entry that carries them fails the build.
     if (v.source_hosts !== undefined) e.push(`vaults[${i}].source_hosts is not allowed; give source_count`);
     for (const k of ['read_only', 'redistributable']) if (v[k] !== undefined && v[k] !== null && typeof v[k] !== 'boolean') e.push(`vaults[${i}].${k} must be true or false`);
@@ -65,6 +68,7 @@ export function project(doc) {
       redistributable: typeof v.redistributable === 'boolean' ? v.redistributable : null,
       read_only_confirmed: confirmed(v.read_only_confirmed) ? { at: v.read_only_confirmed.at, ref: redact(v.read_only_confirmed.ref) } : null,
       source_count: Number.isInteger(v.source_count) ? v.source_count : null,
+      source_ids: Array.isArray(v.source_ids) ? [...v.source_ids] : [],
       public_read_key: keyShown(doc, v) ? v.public_read_key : 'pending',
     })),
     planned: (doc.planned || []).map((p) => ({ name: redact(p.name), purpose: redact(p.purpose), owner_agent: p.owner_agent ?? null })),
@@ -78,7 +82,7 @@ export function project(doc) {
 // Two capitalised words in a row may be a person's name; same rule and allow-list as every feed.
 import { phraseFlags } from '../lib/names.mjs';
 export const nameFlags = (doc, allowed) => phraseFlags([
-  ...doc.vaults.flatMap((v) => [[v.id, v.name], [v.id, v.purpose]]),
+  ...doc.vaults.flatMap((v) => [[v.id, v.name], [v.id, v.purpose], ...(v.source_ids || []).map((x) => [v.id, x])]),
   ...(doc.planned || []).flatMap((p) => [[`planned: ${p.name}`, p.name], [`planned: ${p.name}`, p.purpose]]),
   ['rule', doc.rule], ['read_keys_note', doc.read_keys_note], ...(doc.not_public || []).flatMap((n) => [['not public', n.name], ['not public', n.note]]),
   ...(doc.library ? [['library', doc.library.purpose]] : []),

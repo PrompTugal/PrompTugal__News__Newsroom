@@ -21,7 +21,11 @@
         "at": "2026-01-01T08:00Z",
         "ref": "fixture commit 0000000"
       },
-      "source_count": 2
+      "source_count": 2,
+      "source_ids": [
+        "fixture-src-1",
+        "fixture_src_2"
+      ]
     }
   ],
   "planned": [

@@ -253,6 +253,7 @@ export function vaultPages(v, source, shell) {
     <dt>Redistributable</dt><dd>${yesNo(x.redistributable)}</dd>
     <dt>Read-only check</dt><dd>${raw(x.read_only_confirmed ? html`${raw(time(x.read_only_confirmed.at))}, <span class="mono">${x.read_only_confirmed.ref}</span>` : 'not yet recorded')}</dd>
     <dt>Sources</dt><dd>${x.source_count === null ? 'not stated' : x.source_count}</dd>
+${raw(x.source_ids.length ? html`    <dt>Source ids</dt><dd>${raw(x.source_ids.map((id) => html`<code>${id}</code>`).join(', '))}</dd>\n` : '')}
     <dt>Read key</dt><dd>${raw(keyCell(v, x))}</dd>
   </dl>
 ${raw(v.read_keys_listed ? '' : html`  <p class="meta">${v.read_keys_note || 'Read keys show as pending until cl-6.vault lists them.'}</p>\n`)}` })]);
