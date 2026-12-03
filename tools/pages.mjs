@@ -238,10 +238,10 @@ ${raw(lib)}` });
 export function howItWorksPage({ decisionsSource, storiesSource, proofSource, config }, shell) {
   const dc = decisionsSource && decisionsSource.commit ? html`, at commit <span class="mono">${decisionsSource.commit.slice(0, 7)}</span>` : '';
   const storiesRow = (src) => src && src.commit
-    ? html`        <tr><th scope="row"><a href="stories.html">Stories</a></th><td data-label="Built from"><code>data/stories</code> in <code>${raw(wbr(src.repo))}</code>, at commit <span class="mono">${src.commit.slice(0, 7)}</span>.</td></tr>`
+    ? html`        <tr><th scope="row"><a href="stories.html">Stories</a></th><td data-label="Built from">Each story's <code>data/<wbr>stories/<wbr>&lt;id&gt;/<wbr>story.json</code> in <code>${raw(wbr(src.repo))}</code> (frozen, being retired), at commit <span class="mono">${src.commit.slice(0, 7)}</span>.</td></tr>`
     : '        <tr><th scope="row"><a href="stories.html">Stories</a></th><td data-label="Built from">Source to come.</td></tr>';
   const proofRow = (src) => src && src.commit
-    ? html`        <tr><th scope="row"><a href="proof.html">Proof</a></th><td data-label="Built from"><code>data/<wbr>query/<wbr>captures.json</code> and <code>data/<wbr>by-place/<wbr>connections.json</code> in the same repository, at commit <span class="mono">${src.commit.slice(0, 7)}</span>.</td></tr>`
+    ? html`        <tr><th scope="row"><a href="proof.html">Proof</a></th><td data-label="Built from"><code>data/<wbr>query/<wbr>captures.json</code> and <code>data/<wbr>by-place/<wbr>connections.json</code> in the same repository, at commit <span class="mono">${src.commit.slice(0, 7)}</span>. Shown as counts per place and per story; host names are never shown.</td></tr>`
     : '        <tr><th scope="row"><a href="proof.html">Proof</a></th><td data-label="Built from">Source to come.</td></tr>';
   const sourcesSite = config.sources_url ? html`on a <a class="external" href="${config.sources_url}">separate site</a>` : 'on a separate site';
   return shell({ path: 'how-it-works.html', title: 'How it works', crumbs: [['index.html', 'Home']],
