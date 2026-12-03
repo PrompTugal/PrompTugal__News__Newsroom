@@ -1,6 +1,7 @@
 // The vaults feed: site/vaults/vaults.json in this repository, kept by cl-6.vault, read at a pinned commit of ours.
 // Shown: the rule, server, update time, each vault's listed fields, planned vaults and the library.
-// Public read keys show as "pending" while read_keys_listed is false (cl-6.security ruling outstanding).
+// Public read-only keys are published (Dinis, recorded by cl-6.security at a75d2da) on the vaults page and on each
+// vault's own page, but only once cl-6.vault sets read_keys_listed to true; until then every key shows "pending".
 import { redact } from '../lib/redact.mjs';
 const AGENT = /^cl-[0-9]+(\.[a-z0-9-]+)+@PrompTugal\.dinis$/;
 const TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z$/;
@@ -17,7 +18,8 @@ export function check(doc) {
   if (typeof doc.read_keys_listed !== 'boolean') e.push('read_keys_listed must be true or false');
   if (!Array.isArray(doc.vaults)) e.push('vaults must be a list');
   (doc.vaults || []).forEach((v, i) => {
-    if (!/^[A-Za-z0-9_-]{1,80}$/.test(v.id || '')) e.push(`vaults[${i}].id`);
+    // The id names the vault's page, site/vaults/<id>.html, so it may not take a name the build already uses.
+    if (!/^[A-Za-z0-9_-]{1,80}$/.test(v.id || '') || ['howto', 'index', 'vaults'].includes(v.id)) e.push(`vaults[${i}].id`);
     if (!str(v.name, 120) || !v.name) e.push(`vaults[${i}].name`);
     if (!str(v.purpose)) e.push(`vaults[${i}].purpose`);
     if (v.owner_agent !== null && !AGENT.test(v.owner_agent || '')) e.push(`vaults[${i}].owner_agent`);
@@ -32,6 +34,8 @@ export function check(doc) {
     if (!str(p.purpose)) e.push(`planned[${i}].purpose`);
     if (p.owner_agent !== null && p.owner_agent !== undefined && !AGENT.test(p.owner_agent)) e.push(`planned[${i}].owner_agent`);
   });
+  if (doc.read_keys_note !== undefined && !str(doc.read_keys_note, 600)) e.push('read_keys_note');
+  if (doc.not_public !== undefined && (!Array.isArray(doc.not_public) || !doc.not_public.every((n) => n && str(n.name, 120) && n.name && (n.note === undefined || n.note === null || str(n.note, 400))))) e.push('not_public must be a list of {name, note}');
   if (doc.library !== undefined) {
     const l = doc.library;
     if (!l || !str(l.name, 120) || !str(l.purpose) || !Array.isArray(l.item_fields) || !l.item_fields.every((x) => /^[a-z0-9_]{1,40}$/.test(x)) || !/^[a-z-]{1,30}$/.test(l.status || '')) e.push('library');
@@ -49,6 +53,9 @@ export function project(doc) {
       public_read_key: doc.read_keys_listed ? (v.public_read_key ?? null) : 'pending',
     })),
     planned: (doc.planned || []).map((p) => ({ name: redact(p.name), purpose: redact(p.purpose), owner_agent: p.owner_agent ?? null })),
+    read_keys_note: typeof doc.read_keys_note === 'string' ? redact(doc.read_keys_note) : null,
+    // Vaults that are not public: name and note only, never an id or a key (cl-6.vault, 02:38Z).
+    not_public: (doc.not_public || []).map((n) => ({ name: redact(n.name), note: n.note ? redact(n.note) : null })),
     library: doc.library ? { name: redact(doc.library.name), purpose: redact(doc.library.purpose), item_fields: [...doc.library.item_fields], status: doc.library.status } : null,
   };
 }
@@ -58,5 +65,6 @@ import { phraseFlags } from '../lib/names.mjs';
 export const nameFlags = (doc, allowed) => phraseFlags([
   ...doc.vaults.flatMap((v) => [[v.id, v.name], [v.id, v.purpose]]),
   ...(doc.planned || []).flatMap((p) => [[`planned: ${p.name}`, p.name], [`planned: ${p.name}`, p.purpose]]),
-  ['rule', doc.rule], ...(doc.library ? [['library', doc.library.purpose]] : []),
+  ['rule', doc.rule], ['read_keys_note', doc.read_keys_note], ...(doc.not_public || []).flatMap((n) => [['not public', n.name], ['not public', n.note]]),
+  ...(doc.library ? [['library', doc.library.purpose]] : []),
 ], allowed);

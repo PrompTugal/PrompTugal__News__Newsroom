@@ -55,6 +55,18 @@ test('vaults page: empty list, custodians only when the file names them', async 
   assert.doesNotMatch(vaultsPage({ ...base, custody: 'kept by someone' }, { id: 'vaults', fixture: 'f' }, shell, { howto: null }), /Custodians/);
 });
 
+test('vaults: read keys appear only once listed, on both pages', async () => {
+  const { vaultsPage, vaultPages } = await import('../tools/pages.mjs');
+  const { page } = await import('../tools/lib/html.mjs');
+  const shell = (o) => page({ ...o, config: {} });
+  const src = { id: 'vaults', fixture: 'f', read_at: '2026-01-01T00:00Z' };
+  const listed = project({ ...doc(), read_keys_listed: true });
+  assert.match(vaultsPage(listed, src, shell, { howto: null }), /<code>fixture-read-key-1<\/code>/);
+  assert.match(vaultPages(listed, src, shell)[0][1], /<code>fixture-read-key-1<\/code>/);
+  assert.doesNotMatch(vaultPages(project(doc()), src, shell)[0][1], /fixture-read-key-1/);
+  for (const id of ['howto', 'index', 'vaults']) assert.ok(check({ ...doc(), vaults: [{ ...doc().vaults[0], id }] }).length, id);
+});
+
 test('end to end on the vaults fixture: build, then gate', () => {
   const root = mkdtempSync(join(tmpdir(), 'nr-'));
   try {
@@ -69,6 +81,14 @@ test('end to end on the vaults fixture: build, then gate', () => {
     assert.match(v, /title="2048 bytes">2\.0 kB/);
     assert.match(v, /<span class="state ok">ok<\/span>/);
     assert.match(v, /No owner yet\./);
+    assert.match(v, /href="vaults\/fixture-vault-1\.html"/);
+    assert.match(v, /Fixture private vault/);
+    assert.doesNotMatch(v, /FIXTURE-HIDDEN/, 'a vault that is not public shows name and note only');
+    const one = readFileSync(join(root, 'site/vaults/fixture-vault-1.html'), 'utf8');
+    assert.match(one, /<span class="state wait">Pending<\/span>/);
+    assert.match(one, /Fixture note: keys show as pending\./);
+    assert.doesNotMatch(one, /fixture-read-key-1|dropped by the projection/);
+    assert.match(one, /aria-current="page">Vaults/);
     assert.match(readFileSync(join(root, 'site/vaults/howto.html'), 'utf8'), /&lt;script&gt;/);
     assert.deepEqual(gate(join(root, 'site')).findings, []);
   } finally { rmSync(root, { recursive: true }); }

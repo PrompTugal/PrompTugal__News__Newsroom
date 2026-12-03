@@ -173,6 +173,7 @@ export function sizeHtml(b) {
   while (x >= 1000 && i < u.length - 1) { x /= 1000; i++; }
   return html`<span title="${b} bytes">${i ? `${x.toFixed(1)} ${u[i]}` : `${b} bytes`}</span>`;
 }
+const keyCell = (v, x) => (v.read_keys_listed && x.public_read_key && x.public_read_key !== 'pending' ? html`<code>${x.public_read_key}</code>` : badge('wait', 'Pending'));
 const healthClass = (h) => (['healthy', 'ok'].includes(h) ? 'ok' : ['failing', 'broken'].includes(h) ? 'stop' : 'idle unknown');
 
 export function vaultsPage(v, source, shell, { howto }) {
@@ -181,14 +182,14 @@ export function vaultsPage(v, source, shell, { howto }) {
   const custodians = m ? m[1].split(/, | and /) : [];
   const pending = v.vaults.filter((x) => !v.read_keys_listed || !x.public_read_key).length;
   const rows = v.vaults.map((x) => html`        <tr id="v-${x.id}">
-          <th scope="row"><span class="mono">${x.id}</span></th>
+          <th scope="row"><a class="mono" href="vaults/${x.id}.html">${x.id}</a></th>
           <td data-label="Name">${x.name}</td>
           <td data-label="Purpose">${x.purpose}</td>
           <td data-label="Owner">${raw(x.owner_agent ? agentA(x.owner_agent) : 'no owner yet')}</td>
           <td data-label="Size" class="num">${raw(sizeHtml(x.size_bytes))}</td>
           <td data-label="Checked (UTC)">${raw(x.last_checked ? time(x.last_checked) : 'not yet checked')}</td>
           <td data-label="Health">${raw(badge(healthClass(x.health), x.health || 'not yet checked'))}</td>
-          <td data-label="Read key">${raw(badge('wait', 'Pending'))}</td>
+          <td data-label="Read key">${raw(keyCell(v, x))}</td>
         </tr>`).join('\n');
   const table = v.vaults.length ? `  <div class="table-scroll">
     <table class="stack">
@@ -202,6 +203,8 @@ ${rows}
     </table>
   </div>` : '  <p class="empty">No vaults yet.</p>';
   const planned = v.planned.length ? `  <ul class="links pages">\n${v.planned.map((p) => html`    <li>${p.name} <span class="meta">${p.purpose}. ${raw(p.owner_agent ? html`Owner ${raw(agentA(p.owner_agent))}.` : 'No owner yet.')}</span></li>`).join('\n')}\n  </ul>` : '  <p class="empty">None planned.</p>';
+  const notPublic = v.not_public.length ? `  <h2 id="not-public">Not public</h2>
+  <ul class="links pages">\n${v.not_public.map((n) => html`    <li>${n.name}${raw(n.note ? html` <span class="meta">${n.note}</span>` : '')}</li>`).join('\n')}\n  </ul>\n` : '';
   const lib = v.library ? html`  <aside class="note" aria-labelledby="h-library-status">
     <p id="h-library-status">${raw(badge(v.library.status === 'planned' ? 'wait' : 'idle', v.library.status.charAt(0).toUpperCase() + v.library.status.slice(1)))}</p>
     <p>${v.library.purpose}</p>
@@ -230,8 +233,23 @@ ${raw(table)}
   <h2 id="planned">Planned</h2>
 ${raw(planned)}
 
-  <h2 id="library">The library</h2>
+${raw(notPublic)}  <h2 id="library">The library</h2>
 ${raw(lib)}` });
+}
+
+// One page per vault (cl-6.vault, 02:38Z): only the listed fields of that vault's entry.
+export function vaultPages(v, source, shell) {
+  return v.vaults.map((x) => [`vaults/${x.id}.html`, shell({ path: `vaults/${x.id}.html`, title: x.name, crumbs: [['index.html', 'Home'], ['vaults.html', 'Vaults']], sources: [source],
+    description: html`Vault ${x.id}: purpose, owner, size, last check, health and read key.`, body: html`  <p class="lead">${x.purpose}</p>
+  <dl class="facts">
+    <dt>ID</dt><dd><span class="mono">${x.id}</span></dd>
+    <dt>Owner</dt><dd>${raw(x.owner_agent ? html`<a class="mono" href="../team/${shortId(x.owner_agent)}.html" title="${x.owner_agent}">${shortId(x.owner_agent)}</a>` : 'no owner yet')}</dd>
+    <dt>Size</dt><dd>${raw(sizeHtml(x.size_bytes))}</dd>
+    <dt>Last checked</dt><dd>${raw(x.last_checked ? time(x.last_checked) : 'not yet checked')}</dd>
+    <dt>Health</dt><dd>${raw(badge(healthClass(x.health), x.health || 'not yet checked'))}</dd>
+    <dt>Read key</dt><dd>${raw(keyCell(v, x))}</dd>
+  </dl>
+${raw(v.read_keys_listed ? '' : html`  <p class="meta">${v.read_keys_note || 'Read keys show as pending until cl-6.vault lists them.'}</p>\n`)}` })]);
 }
 
 // ---------- How it works (designer rev 7): fixed text; the Decisions commit comes from the feed actually read ----------

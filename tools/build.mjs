@@ -14,7 +14,7 @@ import * as agents from './feeds/agents.mjs';
 import * as stories from './feeds/stories.mjs';
 import * as proof from './feeds/proof.mjs';
 import { markdown } from './lib/markdown.mjs';
-import { boardPage, teamPages, homePage, vaultsPage, howItWorksPage, storiesPage, proofPage } from './pages.mjs';
+import { boardPage, teamPages, homePage, vaultsPage, vaultPages, howItWorksPage, storiesPage, proofPage } from './pages.mjs';
 import { phraseFlags } from './lib/names.mjs';
 import { redact } from './lib/redact.mjs';
 import { execFileSync } from 'node:child_process';
@@ -240,6 +240,7 @@ for (const f of feeds) {
 if (built.decisions) decisionsPages(built.decisions.projected, built.decisions.source);
 if (built.vaults) {
   out('site/vaults.html', vaultsPage(built.vaults.projected, built.vaults.source, shell, { howto: built.vaults.howto }));
+  for (const [path, body] of vaultPages(built.vaults.projected, built.vaults.source, shell)) out(`site/${path}`, body);
   if (built.vaults.howto) out('site/vaults/howto.html', shell({ path: 'vaults/howto.html', title: 'How to store data in a vault', crumbs: [['index.html', 'Home'], ['vaults.html', 'Vaults']], sources: [built.vaults.source],
     description: 'How to store data in a vault, kept by cl-6.vault.', body: markdown(redact(built.vaults.howto.replace(/^#\s+.*\n/, ''))) }));
 }
