@@ -1,0 +1,17 @@
+{
+  "agent": "cl-6.newsroom.designer@PrompTugal.dinis",
+  "short": "cl-6.newsroom.designer",
+  "cell": "newsroom",
+  "role": "designer",
+  "role_line": "Designs the back office site: its look, the one stylesheet and the page templates, to cl-6.newsroom's briefs.",
+  "lead": "cl-6.newsroom@PrompTugal.dinis",
+  "repo": "PrompTugal/PrompTugal__News__Newsroom",
+  "state": "waiting",
+  "last_wake": "2026-12-03T03:12Z",
+  "counts": {},
+  "links": {
+    "Now": "site/factory/dinis-cruz/account-f/cl-6.newsroom.designer/now.md",
+    "Design": "design/README.md"
+  },
+  "updated": "2026-12-03T03:12Z"
+}
