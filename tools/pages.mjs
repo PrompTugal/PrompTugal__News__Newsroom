@@ -173,7 +173,8 @@ export function sizeHtml(b) {
   while (x >= 1000 && i < u.length - 1) { x /= 1000; i++; }
   return html`<span title="${b} bytes">${i ? `${x.toFixed(1)} ${u[i]}` : `${b} bytes`}</span>`;
 }
-const keyCell = (v, x) => (v.read_keys_listed && x.public_read_key && x.public_read_key !== 'pending' ? html`<code>${x.public_read_key}</code>` : badge('wait', 'Pending'));
+// The projection already holds 'pending' unless every condition for showing a key holds (feeds/vaults.mjs keyShown).
+const keyCell = (v, x) => (x.public_read_key && x.public_read_key !== 'pending' ? html`<code>${x.public_read_key}</code>` : badge('wait', 'Pending'));
 const healthClass = (h) => (['healthy', 'ok'].includes(h) ? 'ok' : ['failing', 'broken'].includes(h) ? 'stop' : 'idle unknown');
 
 export function vaultsPage(v, source, shell, { howto }) {
@@ -237,7 +238,8 @@ ${raw(notPublic)}  <h2 id="library">The library</h2>
 ${raw(lib)}` });
 }
 
-// One page per vault (cl-6.vault, 02:38Z): only the listed fields of that vault's entry.
+const yesNo = (b) => (b === true ? 'Yes' : b === false ? 'No' : 'not stated');
+// One page per vault (cl-6.vault, 02:38Z and 02:41Z): only the listed fields of that vault's entry.
 export function vaultPages(v, source, shell) {
   return v.vaults.map((x) => [`vaults/${x.id}.html`, shell({ path: `vaults/${x.id}.html`, title: x.name, crumbs: [['index.html', 'Home'], ['vaults.html', 'Vaults']], sources: [source],
     description: html`Vault ${x.id}: purpose, owner, size, last check, health and read key.`, body: html`  <p class="lead">${x.purpose}</p>
@@ -247,6 +249,10 @@ export function vaultPages(v, source, shell) {
     <dt>Size</dt><dd>${raw(sizeHtml(x.size_bytes))}</dd>
     <dt>Last checked</dt><dd>${raw(x.last_checked ? time(x.last_checked) : 'not yet checked')}</dd>
     <dt>Health</dt><dd>${raw(badge(healthClass(x.health), x.health || 'not yet checked'))}</dd>
+    <dt>Read only</dt><dd>${yesNo(x.read_only)}</dd>
+    <dt>Redistributable</dt><dd>${yesNo(x.redistributable)}</dd>
+    <dt>Read-only check</dt><dd>${raw(x.read_only_confirmed ? html`${raw(time(x.read_only_confirmed.at))}, <span class="mono">${x.read_only_confirmed.ref}</span>` : 'not yet recorded')}</dd>
+    <dt>Source hosts</dt><dd>${x.source_host_count === null ? 'not stated' : x.source_host_count}</dd>
     <dt>Read key</dt><dd>${raw(keyCell(v, x))}</dd>
   </dl>
 ${raw(v.read_keys_listed ? '' : html`  <p class="meta">${v.read_keys_note || 'Read keys show as pending until cl-6.vault lists them.'}</p>\n`)}` })]);

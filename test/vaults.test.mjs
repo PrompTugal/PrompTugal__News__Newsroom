@@ -16,8 +16,8 @@ test('vaults: schema, projection, pending read keys', () => {
   assert.deepEqual(check(doc()), []);
   const p = project(doc());
   assert.equal(p.vaults[0].public_read_key, 'pending');
-  assert.equal(project({ ...doc(), read_keys_listed: true }).vaults[0].public_read_key, 'fixture-read-key-1');
-  assert.deepEqual(Object.keys(p.vaults[0]).sort(), ['health', 'id', 'last_checked', 'name', 'owner_agent', 'public_read_key', 'purpose', 'size_bytes']);
+  assert.equal(project({ ...doc(), read_keys_listed: true }).vaults[0].public_read_key, 'fixture-read-key-1', 'fixture entry meets every condition');
+  assert.deepEqual(Object.keys(p.vaults[0]).sort(), ['health', 'id', 'last_checked', 'name', 'owner_agent', 'public_read_key', 'purpose', 'read_only', 'read_only_confirmed', 'redistributable', 'size_bytes', 'source_host_count']);
   assert.ok(!JSON.stringify(p).includes('dropped by the projection'));
   assert.equal(p.custody, 'not shown', 'custody is carried only to name custodians; the page never prints it');
   assert.match(p.vaults[0].purpose, /\[amount removed\]/);
@@ -55,16 +55,28 @@ test('vaults page: empty list, custodians only when the file names them', async 
   assert.doesNotMatch(vaultsPage({ ...base, custody: 'kept by someone' }, { id: 'vaults', fixture: 'f' }, shell, { howto: null }), /Custodians/);
 });
 
-test('vaults: read keys appear only once listed, on both pages', async () => {
+test('vaults: a read key appears only when every condition holds, on both pages', async () => {
   const { vaultsPage, vaultPages } = await import('../tools/pages.mjs');
   const { page } = await import('../tools/lib/html.mjs');
   const shell = (o) => page({ ...o, config: {} });
   const src = { id: 'vaults', fixture: 'f', read_at: '2026-01-01T00:00Z' };
-  const listed = project({ ...doc(), read_keys_listed: true });
-  assert.match(vaultsPage(listed, src, shell, { howto: null }), /<code>fixture-read-key-1<\/code>/);
-  assert.match(vaultPages(listed, src, shell)[0][1], /<code>fixture-read-key-1<\/code>/);
-  assert.doesNotMatch(vaultPages(project(doc()), src, shell)[0][1], /fixture-read-key-1/);
+  const KEY = /fixture-read-key-1/;
+  const withEntry = (patch, top = {}) => project({ ...doc(), read_keys_listed: true, ...top, vaults: [{ ...doc().vaults[0], ...patch }] });
+  const all = withEntry({});
+  assert.match(vaultsPage(all, src, shell, { howto: null }), /<code>fixture-read-key-1<\/code>/);
+  assert.match(vaultPages(all, src, shell)[0][1], /<code>fixture-read-key-1<\/code>/);
+  assert.match(vaultPages(all, src, shell)[0][1], /Read-only check<\/dt><dd><time[^>]*>1 Jan 2026, 08:00 UTC<\/time>, <span class="mono">fixture commit 0000000/);
+  for (const [why, p] of [['not listed', withEntry({}, { read_keys_listed: false })], ['not read-only', withEntry({ read_only: false })], ['not redistributable', withEntry({ redistributable: false })],
+    ['no check recorded', withEntry({ read_only_confirmed: null })], ['check without ref', withEntry({ read_only_confirmed: { at: '2026-01-01T08:00Z' } })], ['read_only missing', withEntry({ read_only: undefined })]]) {
+    assert.equal(p.vaults[0].public_read_key, 'pending', why);
+    assert.doesNotMatch(vaultsPage(p, src, shell, { howto: null }) + vaultPages(p, src, shell)[0][1], KEY, why);
+  }
+  const one = vaultPages(all, src, shell)[0][1];
+  assert.match(one, /Source hosts<\/dt><dd>1<\/dd>/);
+  assert.doesNotMatch(one, /fixture\.example\.org/, 'source host names are never shown');
   for (const id of ['howto', 'index', 'vaults']) assert.ok(check({ ...doc(), vaults: [{ ...doc().vaults[0], id }] }).length, id);
+  for (const bad of [{ source_hosts: ['not a host'] }, { read_only: 'yes' }, { read_only_confirmed: { at: 'today', ref: 'x' } }])
+    assert.ok(check({ ...doc(), vaults: [{ ...doc().vaults[0], ...bad }] }).length, JSON.stringify(bad));
 });
 
 test('end to end on the vaults fixture: build, then gate', () => {

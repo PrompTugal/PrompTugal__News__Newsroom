@@ -7,6 +7,12 @@ const AGENT = /^cl-[0-9]+(\.[a-z0-9-]+)+@PrompTugal\.dinis$/;
 const TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z$/;
 const HOST = /^[a-z0-9.-]+\.[a-z]{2,}$/;
 const str = (v, max = 400) => typeof v === 'string' && v.length <= max;
+// read_only_confirmed (cl-6.newsroom, 02:50Z): when and on what record a key was confirmed read-only.
+const confirmed = (c) => c && typeof c === 'object' && TIME.test(c.at || '') && typeof c.ref === 'string' && /^[A-Za-z0-9 .,:@\/#_-]{3,200}$/.test(c.ref);
+
+// A key is shown only when every condition holds: the file lists keys, the entry says read-only and
+// redistributable, the read-only check is recorded, and a key is there. Anything else shows "pending".
+export const keyShown = (doc, v) => doc.read_keys_listed === true && v.read_only === true && v.redistributable === true && confirmed(v.read_only_confirmed) && typeof v.public_read_key === 'string';
 
 export function check(doc) {
   const e = [];
@@ -27,6 +33,9 @@ export function check(doc) {
     if (v.last_checked != null && !TIME.test(v.last_checked)) e.push(`vaults[${i}].last_checked`);
     if (v.health != null && !/^[a-z-]{1,30}$/.test(v.health)) e.push(`vaults[${i}].health`);
     if (v.public_read_key != null && !/^[A-Za-z0-9:_.-]{8,200}$/.test(v.public_read_key)) e.push(`vaults[${i}].public_read_key`);
+    if (v.source_hosts !== undefined && (!Array.isArray(v.source_hosts) || !v.source_hosts.every((h) => HOST.test(h)))) e.push(`vaults[${i}].source_hosts`);
+    for (const k of ['read_only', 'redistributable']) if (v[k] !== undefined && v[k] !== null && typeof v[k] !== 'boolean') e.push(`vaults[${i}].${k} must be true or false`);
+    if (v.read_only_confirmed != null && !confirmed(v.read_only_confirmed)) e.push(`vaults[${i}].read_only_confirmed must be {at: UTC time, ref: reference}`);
   });
   if (doc.planned !== undefined && !Array.isArray(doc.planned)) e.push('planned must be a list');
   (doc.planned || []).forEach((p, i) => {
@@ -50,7 +59,11 @@ export function project(doc) {
     vaults: doc.vaults.map((v) => ({
       id: v.id, name: redact(v.name), purpose: redact(v.purpose), owner_agent: v.owner_agent ?? null,
       size_bytes: v.size_bytes ?? null, last_checked: v.last_checked ?? null, health: v.health ?? null,
-      public_read_key: doc.read_keys_listed ? (v.public_read_key ?? null) : 'pending',
+      read_only: typeof v.read_only === 'boolean' ? v.read_only : null,
+      redistributable: typeof v.redistributable === 'boolean' ? v.redistributable : null,
+      read_only_confirmed: confirmed(v.read_only_confirmed) ? { at: v.read_only_confirmed.at, ref: redact(v.read_only_confirmed.ref) } : null,
+      source_host_count: Array.isArray(v.source_hosts) ? v.source_hosts.length : null, // counts only, never host names
+      public_read_key: keyShown(doc, v) ? v.public_read_key : 'pending',
     })),
     planned: (doc.planned || []).map((p) => ({ name: redact(p.name), purpose: redact(p.purpose), owner_agent: p.owner_agent ?? null })),
     read_keys_note: typeof doc.read_keys_note === 'string' ? redact(doc.read_keys_note) : null,
