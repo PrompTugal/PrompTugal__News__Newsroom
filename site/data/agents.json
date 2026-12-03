@@ -3,16 +3,16 @@
     "id": "agents",
     "self": true,
     "path": "site/factory/dinis-cruz/account-f",
-    "commit": "5903393bb9f966236d15f238d37020a7e3e5f756",
-    "read_at": "2026-12-03T03:09Z"
+    "commit": "8091f0dfad542f797232592ea8eca69e08325e65",
+    "read_at": "2026-12-03T03:10Z"
   },
   "data": {
-    "total": 2,
+    "total": 3,
     "cells": [
       "newsroom"
     ],
     "byState": {
-      "awake": 2,
+      "awake": 3,
       "waiting": 0,
       "blocked": 0,
       "idle": 0,
@@ -32,15 +32,40 @@
         "links": [
           {
             "label": "Role",
-            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/5903393bb9f966236d15f238d37020a7e3e5f756/site/factory/dinis-cruz/account-f/cl-6.newsroom/role.md"
+            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/8091f0dfad542f797232592ea8eca69e08325e65/site/factory/dinis-cruz/account-f/cl-6.newsroom/role.md"
           },
           {
             "label": "Now",
-            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/5903393bb9f966236d15f238d37020a7e3e5f756/site/factory/dinis-cruz/account-f/cl-6.newsroom/now.md"
+            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/8091f0dfad542f797232592ea8eca69e08325e65/site/factory/dinis-cruz/account-f/cl-6.newsroom/now.md"
           },
           {
             "label": "Plan",
-            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/5903393bb9f966236d15f238d37020a7e3e5f756/plan/back-office-plan.md"
+            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/8091f0dfad542f797232592ea8eca69e08325e65/plan/back-office-plan.md"
+          }
+        ]
+      },
+      {
+        "agent": "cl-6.newsroom.dev@PrompTugal.dinis",
+        "short": "cl-6.newsroom.dev",
+        "cell": "newsroom",
+        "role": "builder",
+        "role_line": "Builds the back office site: the build, the gate, the feeds and the pages, to cl-6.newsroom's plan and cl-6.newsroom.designer's design.",
+        "lead": "cl-6.newsroom@PrompTugal.dinis",
+        "state": "awake",
+        "last_wake": "2026-12-03T03:10Z",
+        "counts": [],
+        "links": [
+          {
+            "label": "Now",
+            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/8091f0dfad542f797232592ea8eca69e08325e65/site/factory/dinis-cruz/account-f/cl-6.newsroom.dev/now.md"
+          },
+          {
+            "label": "Build",
+            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/8091f0dfad542f797232592ea8eca69e08325e65/tools/build.mjs"
+          },
+          {
+            "label": "Gate",
+            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/8091f0dfad542f797232592ea8eca69e08325e65/tools/gate.mjs"
           }
         ]
       },
@@ -66,19 +91,19 @@
         "links": [
           {
             "label": "Role",
-            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/5903393bb9f966236d15f238d37020a7e3e5f756/site/factory/dinis-cruz/account-f/cl-6.vault/role.md"
+            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/8091f0dfad542f797232592ea8eca69e08325e65/site/factory/dinis-cruz/account-f/cl-6.vault/role.md"
           },
           {
             "label": "Now",
-            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/5903393bb9f966236d15f238d37020a7e3e5f756/site/factory/dinis-cruz/account-f/cl-6.vault/now.md"
+            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/8091f0dfad542f797232592ea8eca69e08325e65/site/factory/dinis-cruz/account-f/cl-6.vault/now.md"
           },
           {
             "label": "Registry",
-            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/5903393bb9f966236d15f238d37020a7e3e5f756/site/vaults/vaults.json"
+            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/8091f0dfad542f797232592ea8eca69e08325e65/site/vaults/vaults.json"
           },
           {
             "label": "How-to",
-            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/5903393bb9f966236d15f238d37020a7e3e5f756/site/vaults/howto.md"
+            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/8091f0dfad542f797232592ea8eca69e08325e65/site/vaults/howto.md"
           }
         ]
       }
