@@ -1,0 +1,18 @@
+{
+  "agent": "cl-6.newsroom@PrompTugal.dinis",
+  "short": "cl-6.newsroom",
+  "cell": "newsroom",
+  "role": "lead",
+  "role_line": "Leads the newsroom cell and its back office site: plans the pages, briefs the squad, signs and pushes its commits.",
+  "lead": "cl-6.newsroom@PrompTugal.dinis",
+  "repo": "PrompTugal/PrompTugal__News__Newsroom",
+  "state": "awake",
+  "last_wake": "2026-12-03T02:04Z",
+  "counts": {},
+  "links": {
+    "Role": "site/factory/dinis-cruz/account-f/cl-6.newsroom/role.md",
+    "Now": "site/factory/dinis-cruz/account-f/cl-6.newsroom/now.md",
+    "Plan": "plan/back-office-plan.md"
+  },
+  "updated": "2026-12-03T02:04Z"
+}
