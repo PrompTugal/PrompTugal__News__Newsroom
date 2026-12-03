@@ -1,6 +1,6 @@
 /* PrompTugal.news back office: the one stylesheet.
    No external fonts or scripts. Light and dark via prefers-color-scheme.
-   Design: cl-6.newsroom.designer. Rev 4 (Decisions), 3 Dec 2026. */
+   Design: cl-6.newsroom.designer. Rev 5 (Home, Team index), 3 Dec 2026. */
 
 /* ---------- Tokens ---------- */
 :root {
@@ -77,7 +77,9 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: var(--step-0)/var(--lh-body) var(--font-sans);
+  min-height: 100vh; display: flex; flex-direction: column;   /* footer sits at the foot of short pages */
 }
+body > main { flex: 1 0 auto; width: 100%; }
 h1, h2, h3 { line-height: var(--lh-head); margin: var(--s6) 0 var(--s3); font-weight: 650; }
 h1 { font-size: var(--step-3); margin-top: var(--s5); }
 h2 { font-size: var(--step-2); }
@@ -152,6 +154,12 @@ main { padding-bottom: var(--s7); }
 .counts li { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--s3) var(--s4); max-width: none; }
 .counts .n { display: block; font-size: var(--step-2); font-weight: 650; font-variant-numeric: tabular-nums; line-height: 1.2; }
 .counts .label { font-size: var(--step--1); color: var(--ink-2); }
+/* Linked tiles (Home): the whole tile is the link; the label carries the link colour and underline */
+.counts.tiles li { padding: 0; }
+.counts.tiles a { display: block; height: 100%; padding: var(--s3) var(--s4); color: var(--ink); text-decoration: none; border-radius: var(--radius); }
+.counts.tiles a:visited { color: var(--ink); }
+.counts.tiles a .label { color: var(--link); text-decoration: underline; text-underline-offset: 0.15em; }
+.counts.tiles a:hover { box-shadow: inset 0 -3px 0 var(--accent); }
 
 /* ---------- Tables (Board, Decisions, Stories) ---------- */
 .table-scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); margin-bottom: var(--s4); }
@@ -202,6 +210,7 @@ tbody th .slug { white-space: normal; display: inline-block; min-width: 10rem; m
 .links { list-style: none; padding: 0; }
 .links li { padding: var(--s2) 0; border-top: 1px solid var(--rule); }
 .links li:last-child { border-bottom: 1px solid var(--rule); }
+.links.pages .meta { display: block; }              /* Home page list: description under each link */
 
 /* ---------- Footer ---------- */
 .foot { border-top: 1px solid var(--rule); background: var(--surface); font-size: var(--step--1); color: var(--ink-2); }

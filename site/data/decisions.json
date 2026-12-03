@@ -1,0 +1,567 @@
+{
+  "source": {
+    "id": "decisions",
+    "repo": "SovereignWebsite/Site__Agent__Decisions",
+    "path": "site/factory/dinis-cruz/account-f/records",
+    "commit": "9bccbba541f0339bbb36127313824af622a36340",
+    "read_at": "2026-12-03T01:56Z"
+  },
+  "data": {
+    "total": 58,
+    "counts": {
+      "held": 5,
+      "in-force": 46,
+      "done": 1,
+      "waiting": 1,
+      "direction": 1,
+      "superseded": 2,
+      "paused": 2
+    },
+    "open": [
+      {
+        "id": "2026-11-26__abp-p11-h",
+        "kind": "abp-relaxation",
+        "status": "held",
+        "at": "2026-11-26T16:30:48Z",
+        "item": "P11 h",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p11-h.json"
+      },
+      {
+        "id": "2026-11-26__abp-a4-infra",
+        "kind": "abp-relaxation",
+        "status": "held",
+        "at": "2026-11-26T16:36:04Z",
+        "item": "A4 / P14",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-a4-infra.json"
+      },
+      {
+        "id": "2026-11-26__abp-p10",
+        "kind": "abp-relaxation",
+        "status": "held",
+        "at": "2026-11-26T16:36:04Z",
+        "item": "P10",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p10.json"
+      },
+      {
+        "id": "2026-11-26__abp-p3",
+        "kind": "abp-relaxation",
+        "status": "held",
+        "at": "2026-11-26T16:36:04Z",
+        "item": "P3",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p3.json"
+      },
+      {
+        "id": "2026-11-26__abp-p5-p11a",
+        "kind": "abp-relaxation",
+        "status": "held",
+        "at": "2026-11-26T16:36:04Z",
+        "item": "P5 and P11 a",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p5-p11a.json"
+      },
+      {
+        "id": "2026-11-27__strikes-site-publish",
+        "kind": "abp-relaxation",
+        "status": "waiting",
+        "at": "2026-11-27T01:25:56Z",
+        "item": "cl-6.place.london writes to PrompTugal/PrompTugal__Agent__Place__London__Strikes",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-27__strikes-site-publish.json"
+      },
+      {
+        "id": "2026-12-01__place-london-continue",
+        "kind": "agent-continue",
+        "status": "paused",
+        "at": "2026-12-01T00:28Z",
+        "item": "London place agents continue after 2026-11-26__place-london-start lapsed",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-01__place-london-continue.json"
+      },
+      {
+        "id": "2026-12-01__homepage-cell-direction",
+        "kind": "direction",
+        "status": "direction",
+        "at": "2026-12-01T02:49Z",
+        "item": "Agile cells, a homepage cell, a homepage review, our published video on the homepage, a video-making agent",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-01__homepage-cell-direction.json"
+      },
+      {
+        "id": "2026-12-01__london-start-and-news-london",
+        "kind": "agent-start",
+        "status": "paused",
+        "at": "2026-12-01T22:17Z",
+        "item": "Start cl-6.london; cl-6.place.london leads PrompTugal__News__London",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-01__london-start-and-news-london.json"
+      }
+    ],
+    "inForce": [
+      {
+        "id": "2026-12-03__vault-deleted-public-only",
+        "kind": "owner-direction",
+        "status": "in-force",
+        "at": "2026-12-03T01:50Z",
+        "item": "No private vaults: delete the private vault; share data only in public vaults; publish a page on the website listing every vault we share",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__vault-deleted-public-only.json"
+      },
+      {
+        "id": "2026-12-03__london-paused",
+        "kind": "owner-direction",
+        "status": "in-force",
+        "at": "2026-12-03T01:50Z",
+        "item": "Stop all London work for now, data collection included; focus on getting Portugal done properly",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__london-paused.json"
+      },
+      {
+        "id": "2026-12-03__knowledge-cell-start",
+        "kind": "agent-start",
+        "status": "in-force",
+        "at": "2026-12-03T01:50Z",
+        "item": "Start a knowledge cell on Opus: cl-6.knowledge (lead), cl-6.knowledge.designer and cl-6.knowledge.dev, repository AgileCell__Sites__PrompTugal-Knowledge",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__knowledge-cell-start.json"
+      },
+      {
+        "id": "2026-12-03__facts-own-words",
+        "kind": "owner-direction",
+        "status": "in-force",
+        "at": "2026-12-03T01:42Z",
+        "item": "Facts from sources whose terms do not allow copying may be used, restated in our own words with a link",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__facts-own-words.json"
+      },
+      {
+        "id": "2026-12-03__library-in-place",
+        "kind": "owner-direction",
+        "status": "in-force",
+        "at": "2026-12-03T01:38Z",
+        "item": "Keep PrompTugal__News__Library and refactor it in place; no rename, no new repository",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__library-in-place.json"
+      },
+      {
+        "id": "2026-12-03__the-library",
+        "kind": "owner-direction",
+        "status": "in-force",
+        "at": "2026-12-03T01:36Z",
+        "item": "The collection of licensed source material is 'the Library'; 'the Archive' is for our own past editions; the library agent's reach is widened to it",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__the-library.json"
+      },
+      {
+        "id": "2026-12-03__source-archive-and-licence-rule",
+        "kind": "owner-direction",
+        "status": "in-force",
+        "at": "2026-12-03T01:34Z",
+        "item": "The vault is our evidence archive of what we collected; only sources whose terms allow copying and distribution are used",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__source-archive-and-licence-rule.json"
+      },
+      {
+        "id": "2026-12-03__vault-key-custody",
+        "kind": "owner-direction",
+        "status": "in-force",
+        "at": "2026-12-03T01:31Z",
+        "item": "Vault keys held by the maestro and cl-6.vault, not Dinis; read keys public; cl-6.vault named in the newsroom squad, on Opus",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__vault-key-custody.json"
+      },
+      {
+        "id": "2026-12-03__back-office-split-and-seeding",
+        "kind": "owner-direction",
+        "status": "in-force",
+        "at": "2026-12-03T01:29Z",
+        "item": "Home logistics and working pages move to the back office; admin domain later; seeding order for the four new repositories",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__back-office-split-and-seeding.json"
+      },
+      {
+        "id": "2026-12-03__data-vault-and-our-articles",
+        "kind": "owner-direction",
+        "status": "in-force",
+        "at": "2026-12-03T01:28Z",
+        "item": "Collected data into a vault; content pages one or two levels deep stay on our own domain, with sources quoted as references",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__data-vault-and-our-articles.json"
+      },
+      {
+        "id": "2026-12-03__squads-named-start",
+        "kind": "agent-start",
+        "status": "in-force",
+        "at": "2026-12-03T01:22Z",
+        "item": "Name and start ten squad agents on Opus: four leads, three designers, three builders",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__squads-named-start.json"
+      },
+      {
+        "id": "2026-12-03__official-sources-wikidata-vault",
+        "kind": "owner-direction",
+        "status": "in-force",
+        "at": "2026-12-03T01:17Z",
+        "item": "Go with the official sources we have; Wikidata through a vault; dados.gov.pt wanted, by a lawful route",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__official-sources-wikidata-vault.json"
+      },
+      {
+        "id": "2026-12-03__site-v2-and-cells-start",
+        "kind": "agent-start",
+        "status": "in-force",
+        "at": "2026-12-03T01:10Z",
+        "item": "Build the site as PrompTugal__News__Website__v2 in parallel; a separate newsroom back office; cells for the site, back office and data collection, on Opus",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__site-v2-and-cells-start.json"
+      },
+      {
+        "id": "2026-12-03__sources-homepage-scouts",
+        "kind": "owner-direction",
+        "status": "in-force",
+        "at": "2026-12-03T00:46Z",
+        "item": "Homepage map first and in-page YouTube player; drop sources we cannot access legally; 10 to 30 stories nationwide, more agents allowed",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__sources-homepage-scouts.json"
+      },
+      {
+        "id": "2026-12-03__decisions-6-decides",
+        "kind": "delegation",
+        "status": "in-force",
+        "at": "2026-12-03T00:46Z",
+        "item": "cl-6.decisions decides account 6's routine asks with a panel of five",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__decisions-6-decides.json"
+      },
+      {
+        "id": "2026-12-02__realtime-mode-direction",
+        "kind": "owner-direction",
+        "status": "in-force",
+        "at": "2026-12-02T13:04Z",
+        "item": "Real-time mode for account 6: approved for the maestro and one or more conductors; the tree of scheduled and real-time agents still to approve",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-02__realtime-mode-direction.json"
+      },
+      {
+        "id": "2026-12-02__site-start",
+        "kind": "agent-start",
+        "status": "in-force",
+        "at": "2026-12-02T12:26Z",
+        "item": "Start cl-6.site@PrompTugal.dinis on Sonnet, its own home",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-02__site-start.json"
+      },
+      {
+        "id": "2026-12-02__site-agent-role",
+        "kind": "owner-direction",
+        "status": "in-force",
+        "at": "2026-12-02T12:06Z",
+        "item": "A new agent for the rest of the site, cl-6.site@PrompTugal.dinis; cl-6.homepage stays on the home page",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-02__site-agent-role.json"
+      },
+      {
+        "id": "2026-12-02__reader-start",
+        "kind": "agent-start",
+        "status": "in-force",
+        "at": "2026-12-02T12:06Z",
+        "item": "Start cl-6.reader@PrompTugal.dinis on Sonnet, its own home, for the batch 2 pass",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-02__reader-start.json"
+      },
+      {
+        "id": "2026-12-02__homepage-recycle-and-refresh",
+        "kind": "agent-start",
+        "status": "in-force",
+        "at": "2026-12-02T03:26Z",
+        "item": "Recycle cl-6.homepage into a new session; refresh most agents for the new mode",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-02__homepage-recycle-and-refresh.json"
+      },
+      {
+        "id": "2026-12-02__sourced-local-news-mode",
+        "kind": "owner-direction",
+        "status": "in-force",
+        "at": "2026-12-02T03:08Z",
+        "item": "PrompTugal's new mode: sourced local news, one agent per town, first pass from non-news sources; stop and restart the working sessions in this mode",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-02__sourced-local-news-mode.json"
+      },
+      {
+        "id": "2026-12-02__editor-in-chief-start",
+        "kind": "agent-start",
+        "status": "in-force",
+        "at": "2026-12-02T02:01Z",
+        "item": "Start cl-6.editor@PrompTugal.dinis, named PrompTugal Editor",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-02__editor-in-chief-start.json"
+      },
+      {
+        "id": "2026-12-02__region-leads-algarve-lvt-start",
+        "kind": "agent-start",
+        "status": "in-force",
+        "at": "2026-12-02T02:00Z",
+        "item": "Start cl-6.algarve and cl-6.lvt, Sonnet leads of the Algarve and Lisboa e Vale do Tejo places cells",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-02__region-leads-algarve-lvt-start.json"
+      },
+      {
+        "id": "2026-12-02__search-start",
+        "kind": "agent-start",
+        "status": "in-force",
+        "at": "2026-12-02T01:35Z",
+        "item": "Start cl-6.search@PrompTugal.dinis, the only agent that calls Vertex AI Search",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-02__search-start.json"
+      },
+      {
+        "id": "2026-12-01__places-cells-and-admin",
+        "kind": "decision",
+        "status": "in-force",
+        "at": "2026-12-01T23:01Z",
+        "item": "Places as a cell of cells; admin site to watch the sessions",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-01__places-cells-and-admin.json"
+      },
+      {
+        "id": "2026-12-01__places-loule-faro-lisboa-start",
+        "kind": "agent-start",
+        "status": "in-force",
+        "at": "2026-12-01T22:23Z",
+        "item": "Start Sonnet place sessions for Loulé, Faro and Lisbon, each on a schedule",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-01__places-loule-faro-lisboa-start.json"
+      },
+      {
+        "id": "2026-12-01__cells-homepage-video-start",
+        "kind": "agent-start",
+        "status": "in-force",
+        "at": "2026-12-01T20:59Z",
+        "item": "Start the homepage cell, the video cell and a Higgsfield desk (card homepage-cell-start, part 1)",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-01__cells-homepage-video-start.json"
+      },
+      {
+        "id": "2026-12-01__observability-role-holder",
+        "kind": "role-holder",
+        "status": "in-force",
+        "at": "2026-12-01T02:39Z",
+        "item": "Who holds [address removed] (s8-key card, observability part)",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-01__observability-role-holder.json"
+      },
+      {
+        "id": "2026-12-01__social-promptugal-start",
+        "kind": "agent-start",
+        "status": "in-force",
+        "at": "2026-12-01T00:37Z",
+        "item": "cl-6.social@PrompTugal.dinis",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-01__social-promptugal-start.json"
+      },
+      {
+        "id": "2026-11-27__place-london-strikes-session",
+        "kind": "session-start",
+        "status": "in-force",
+        "at": "2026-11-27T10:39:03Z",
+        "item": "a session for role cl-6.place.london with PrompTugal/PrompTugal__Agent__Place__London__Strikes as its source",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-27__place-london-strikes-session.json"
+      },
+      {
+        "id": "2026-11-27__dinis-four-actions",
+        "kind": "owner-direction",
+        "status": "in-force",
+        "at": "2026-11-27T10:35:34Z",
+        "item": "Strikes repository attach; IaC #34 to #37; one place for Dinis's questions; an editor-in-chief",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-27__dinis-four-actions.json"
+      },
+      {
+        "id": "2026-11-27__human-provenance-admin-crm",
+        "kind": "owner-direction",
+        "status": "in-force",
+        "at": "2026-11-27T00:57:40Z",
+        "item": "F50 (editor) and new work: human review provenance, person sign-in, feedback lane, admin section, CRM with Gmail",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-27__human-provenance-admin-crm.json"
+      },
+      {
+        "id": "2026-11-26__abp-london-registry",
+        "kind": "abp-relaxation",
+        "status": "in-force",
+        "at": "2026-11-26T17:43:53Z",
+        "item": "London entry in the place registry",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-london-registry.json"
+      },
+      {
+        "id": "2026-11-26__abp-p9",
+        "kind": "abp-relaxation",
+        "status": "in-force",
+        "at": "2026-11-26T16:55:26Z",
+        "item": "P9",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p9.json"
+      },
+      {
+        "id": "2026-11-26__abp-p4",
+        "kind": "abp-relaxation",
+        "status": "in-force",
+        "at": "2026-11-26T16:36:04Z",
+        "item": "P4",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p4.json"
+      },
+      {
+        "id": "2026-11-26__abp-p2",
+        "kind": "abp-relaxation",
+        "status": "in-force",
+        "at": "2026-11-26T16:36:04Z",
+        "item": "P2",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p2.json"
+      },
+      {
+        "id": "2026-11-26__abp-p11g",
+        "kind": "abp-relaxation",
+        "status": "in-force",
+        "at": "2026-11-26T16:36:04Z",
+        "item": "P11 g",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p11g.json"
+      },
+      {
+        "id": "2026-11-26__social-start",
+        "kind": "agent-start",
+        "status": "in-force",
+        "at": "2026-11-26T16:34:13Z",
+        "item": "D-SOCIAL-START",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-26__social-start.json"
+      },
+      {
+        "id": "2026-11-26__abp-p11-c",
+        "kind": "abp-relaxation",
+        "status": "in-force",
+        "at": "2026-11-26T16:30:48Z",
+        "item": "P11 c",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p11-c.json"
+      },
+      {
+        "id": "2026-11-26__strikes-site",
+        "kind": "new-site",
+        "status": "in-force",
+        "at": "2026-11-26T16:29:59Z",
+        "item": "D-STRIKES-SITE",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-26__strikes-site.json"
+      },
+      {
+        "id": "2026-11-26__s9-retire-keys",
+        "kind": "key-retirement",
+        "status": "in-force",
+        "at": "2026-11-26T16:29:59Z",
+        "item": "D-S9",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-26__s9-retire-keys.json"
+      },
+      {
+        "id": "2026-11-26__place-london-start",
+        "kind": "agent-start",
+        "status": "in-force",
+        "at": "2026-11-26T16:29:59Z",
+        "item": "D-PLACE-LONDON-START",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-26__place-london-start.json"
+      },
+      {
+        "id": "2026-11-26__abp-p8",
+        "kind": "abp-relaxation",
+        "status": "in-force",
+        "at": "2026-11-26T16:29:59Z",
+        "item": "P8",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p8.json"
+      },
+      {
+        "id": "2026-11-26__abp-cover-all",
+        "kind": "abp-coverage",
+        "status": "in-force",
+        "at": "2026-11-26T16:12:15Z",
+        "item": "D-ABP-COVER-ALL",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-cover-all.json"
+      },
+      {
+        "id": "2026-11-26__conductor-reset",
+        "kind": "session-reset",
+        "status": "in-force",
+        "at": "2026-11-26T16:07:36Z",
+        "item": "D-CONDUCTOR-RESET (cl-6.conductor@PrompTugal.dinis)",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-26__conductor-reset.json"
+      },
+      {
+        "id": "2026-11-26__abp-p11-c-pin",
+        "kind": "abp-relaxation",
+        "status": "in-force",
+        "at": "2026-11-26T15:58:11Z",
+        "item": "P11 c (precondition)",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p11-c-pin.json"
+      }
+    ],
+    "past": [
+      {
+        "id": "2026-12-03__library-websummit-edition",
+        "kind": "owner-direction",
+        "status": "superseded",
+        "at": "2026-12-03T01:37Z",
+        "item": "Rename PrompTugal__News__Library to its Web Summit edition and start a new Library repository",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__library-websummit-edition.json"
+      },
+      {
+        "id": "2026-12-01__london-cell-words",
+        "kind": "direction",
+        "status": "superseded",
+        "at": "2026-12-01T21:54Z",
+        "item": "Start cl-6.london (lead of the London data cell) and a data repository PrompTugal__News__Data__London",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-01__london-cell-words.json"
+      },
+      {
+        "id": "2026-11-27__news-data-pr1-merge",
+        "kind": "merge-approval",
+        "status": "done",
+        "at": "2026-11-27T00:52:51Z",
+        "item": "PrompTugal/PrompTugal__News__Data pull request #1 (key/cl-6.data)",
+        "signed": true,
+        "link": "https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-27__news-data-pr1-merge.json"
+      }
+    ],
+    "kinds": [
+      "abp-coverage",
+      "abp-relaxation",
+      "agent-continue",
+      "agent-start",
+      "decision",
+      "delegation",
+      "direction",
+      "key-retirement",
+      "merge-approval",
+      "new-site",
+      "owner-direction",
+      "role-holder",
+      "session-reset",
+      "session-start"
+    ],
+    "unknownStatus": [],
+    "refused": []
+  }
+}
