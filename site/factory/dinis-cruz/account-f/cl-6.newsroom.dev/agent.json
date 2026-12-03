@@ -1,0 +1,18 @@
+{
+  "agent": "cl-6.newsroom.dev@PrompTugal.dinis",
+  "short": "cl-6.newsroom.dev",
+  "cell": "newsroom",
+  "role": "builder",
+  "role_line": "Builds the back office site: the build, the gate, the feeds and the pages, to cl-6.newsroom's plan and cl-6.newsroom.designer's design.",
+  "lead": "cl-6.newsroom@PrompTugal.dinis",
+  "repo": "PrompTugal/PrompTugal__News__Newsroom",
+  "state": "awake",
+  "last_wake": "2026-12-03T03:10Z",
+  "counts": {},
+  "links": {
+    "Now": "site/factory/dinis-cruz/account-f/cl-6.newsroom.dev/now.md",
+    "Build": "tools/build.mjs",
+    "Gate": "tools/gate.mjs"
+  },
+  "updated": "2026-12-03T03:10Z"
+}
