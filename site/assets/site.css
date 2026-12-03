@@ -1,6 +1,6 @@
 /* PrompTugal.news back office: the one stylesheet.
    No external fonts or scripts. Light and dark via prefers-color-scheme.
-   Design: cl-6.newsroom.designer. Rev 5 (Home, Team index), 3 Dec 2026. */
+   Design: cl-6.newsroom.designer. Rev 7 (Vaults, How it works final), 3 Dec 2026. */
 
 /* ---------- Tokens ---------- */
 :root {
@@ -92,6 +92,8 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 code, .mono { font-family: var(--font-mono); font-size: 0.92em; }
 code { background: var(--sunk); padding: 0 0.25em; border-radius: var(--radius); }
+pre { overflow-x: auto; max-width: 100%; background: var(--sunk); padding: var(--s3) var(--s4); border-radius: var(--radius); font-size: var(--step--1); line-height: 1.5; }
+pre code { background: none; padding: 0; }
 hr { border: 0; border-top: 1px solid var(--rule); margin: var(--s6) 0; }
 
 .skip { position: absolute; left: -999px; top: var(--s2); }
@@ -169,21 +171,21 @@ th, td { text-align: left; padding: var(--s2) var(--s3); border-top: 1px solid v
 thead th { background: var(--sunk); font-size: var(--step--1); color: var(--ink-2); font-weight: 600; border-top: 0; }
 td.num, th.num { text-align: right; }
 tbody th { font-weight: 500; }                       /* row headers: the agent name */
-tbody th .mono, td time { white-space: nowrap; }   /* ids and times never break */
+table .mono, td time, td.num { white-space: nowrap; }   /* ids, times and sizes never break */
 tbody th .slug { white-space: normal; display: inline-block; min-width: 10rem; max-width: 16rem; } /* long record slugs wrap at hyphens */
 .slug .date { white-space: nowrap; }                 /* but never inside the date */
 @media (min-width: 40.01rem) { td[data-label="Item"] { min-width: 12rem; } }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-/* Stacked table: on phones each row becomes a small card; cells need data-label="Column name" */
+/* Stacked table: on phones each row becomes a small card; cells need data-label="Column name" (one line, 15 characters at most) */
 @media (max-width: 40rem) {
   table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   table.stack, table.stack tbody, table.stack tr, table.stack th, table.stack td { display: block; width: 100%; }
   table.stack tr { border-top: 1px solid var(--rule); padding: var(--s2) 0; }
   table.stack tbody tr:first-child { border-top: 0; }
   table.stack th, table.stack td { border: 0; padding: var(--s1) var(--s4); }
-  table.stack td[data-label] { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--s3); justify-items: start; }
-  table.stack td[data-label]::before { content: attr(data-label); color: var(--ink-2); font-size: var(--step--1); padding-top: 0.15em; }
+  table.stack td[data-label] { position: relative; padding-left: calc(var(--s4) + 7.5rem + var(--s3)); text-align: left; }
+  table.stack td[data-label]::before { content: attr(data-label); position: absolute; left: var(--s4); width: 7.5rem; color: var(--ink-2); font-size: var(--step--1); padding-top: 0.15em; }
   table.stack tbody th { font-weight: 650; }
 }
 
@@ -205,6 +207,16 @@ tbody th .slug { white-space: normal; display: inline-block; min-width: 10rem; m
 .graph .node.stop { fill: var(--stop-bg); stroke: var(--stop); }
 .graph .node.idle { fill: var(--idle-bg); stroke: var(--idle); stroke-dasharray: 4 3; }
 .graph figcaption { font-size: var(--step--1); color: var(--ink-2); margin-top: var(--s2); }
+.graph.flow svg { max-width: 40rem; }                /* How it works: wider flow diagram */
+.graph.flow text { fill: var(--ink); }
+@media (max-width: 40rem) { .graph.flow { display: none; } }   /* phones: the numbered list under it says the same */
+
+/* ---------- Prose helpers (How it works, Vaults) ---------- */
+.steps { padding-left: 1.4em; }
+.steps li { margin-bottom: var(--s2); }
+.note { background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: var(--s3) var(--s4); max-width: var(--measure); margin: 0 0 var(--s4); }
+.note p:last-child { margin-bottom: 0; }
+.empty { background: var(--surface); border: 1px dashed var(--rule); border-radius: var(--radius); padding: var(--s4); color: var(--ink-2); max-width: var(--measure); }   /* empty list or table */
 
 /* ---------- Link lists ---------- */
 .links { list-style: none; padding: 0; }

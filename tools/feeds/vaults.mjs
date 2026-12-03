@@ -42,7 +42,7 @@ export function check(doc) {
 export function project(doc) {
   return {
     fixture: doc.fixture === true,
-    maintainer: doc.maintainer, server: doc.server, updated: doc.updated, rule: redact(doc.rule), read_keys_listed: doc.read_keys_listed,
+    maintainer: doc.maintainer, custody: typeof doc.custody === 'string' ? redact(doc.custody) : null, server: doc.server, updated: doc.updated, rule: redact(doc.rule), read_keys_listed: doc.read_keys_listed,
     vaults: doc.vaults.map((v) => ({
       id: v.id, name: redact(v.name), purpose: redact(v.purpose), owner_agent: v.owner_agent ?? null,
       size_bytes: v.size_bytes ?? null, last_checked: v.last_checked ?? null, health: v.health ?? null,

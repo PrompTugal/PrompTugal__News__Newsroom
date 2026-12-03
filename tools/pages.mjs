@@ -161,3 +161,153 @@ ${attention}
     <li><a href="how-it-works.html">How it works</a> <span class="meta">How the team, the records and these pages fit together.</span></li>
   </ul>` });
 }
+
+// ---------- Vaults (designer rev 7) ----------
+const shortId = (id) => String(id || '').replace(/@PrompTugal\.dinis$/, '');
+const agentA = (id) => html`<a class="mono" href="team/${shortId(id)}.html" title="${id}">${shortId(id)}</a>`;
+// Size: 1000-based, one decimal, exact bytes in title.
+export function sizeHtml(b) {
+  if (b === null || b === undefined) return 'not yet measured';
+  const u = ['bytes', 'kB', 'MB', 'GB', 'TB']; let i = 0, x = b;
+  while (x >= 1000 && i < u.length - 1) { x /= 1000; i++; }
+  return html`<span title="${b} bytes">${i ? `${x.toFixed(1)} ${u[i]}` : `${b} bytes`}</span>`;
+}
+const healthClass = (h) => (['healthy', 'ok'].includes(h) ? 'ok' : ['failing', 'broken'].includes(h) ? 'stop' : 'idle unknown');
+
+export function vaultsPage(v, source, shell, { howto }) {
+  // Custodians: only when the file's own custody line names them as "custodians <a> and <b>".
+  const m = /^custodians ((?:cl-[0-9]+(?:\.[a-z0-9-]+)+)(?:(?:, | and )cl-[0-9]+(?:\.[a-z0-9-]+)+)*)[;.]/.exec(v.custody || '');
+  const custodians = m ? m[1].split(/, | and /) : [];
+  const pending = v.vaults.filter((x) => !v.read_keys_listed || !x.public_read_key).length;
+  const rows = v.vaults.map((x) => html`        <tr id="v-${x.id}">
+          <th scope="row"><span class="mono">${x.id}</span></th>
+          <td data-label="Name">${x.name}</td>
+          <td data-label="Purpose">${x.purpose}</td>
+          <td data-label="Owner">${raw(x.owner_agent ? agentA(x.owner_agent) : 'no owner yet')}</td>
+          <td data-label="Size" class="num">${raw(sizeHtml(x.size_bytes))}</td>
+          <td data-label="Checked (UTC)">${raw(x.last_checked ? time(x.last_checked) : 'not yet checked')}</td>
+          <td data-label="Health">${raw(badge(healthClass(x.health), x.health || 'not yet checked'))}</td>
+          <td data-label="Read key">${raw(badge('wait', 'Pending'))}</td>
+        </tr>`).join('\n');
+  const table = v.vaults.length ? `  <div class="table-scroll">
+    <table class="stack">
+      <caption class="visually-hidden">Vaults</caption>
+      <thead>
+        <tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Purpose</th><th scope="col">Owner</th><th scope="col" class="num">Size</th><th scope="col">Last checked (UTC)</th><th scope="col">Health</th><th scope="col">Read key</th></tr>
+      </thead>
+      <tbody>
+${rows}
+      </tbody>
+    </table>
+  </div>` : '  <p class="empty">No vaults yet.</p>';
+  const planned = v.planned.length ? `  <ul class="links pages">\n${v.planned.map((p) => html`    <li>${p.name} <span class="meta">${p.purpose}. ${raw(p.owner_agent ? html`Owner ${raw(agentA(p.owner_agent))}.` : 'No owner yet.')}</span></li>`).join('\n')}\n  </ul>` : '  <p class="empty">None planned.</p>';
+  const lib = v.library ? html`  <aside class="note" aria-labelledby="h-library-status">
+    <p id="h-library-status">${raw(badge(v.library.status === 'planned' ? 'wait' : 'idle', v.library.status.charAt(0).toUpperCase() + v.library.status.slice(1)))}</p>
+    <p>${v.library.purpose}</p>
+    <p class="meta">Each item will hold: ${raw(v.library.item_fields.map((f) => html`<span class="mono">${f}</span>`).join(', '))}.</p>
+  </aside>` : '  <p class="empty">No library yet.</p>';
+  return shell({ path: 'vaults.html', title: 'Vaults', crumbs: [['index.html', 'Home']], sources: [source],
+    description: 'Back office vaults kept by cl-6.vault: purpose, owner, size, last check, health and read key.', body: html`  <p class="lead">Shared vaults kept by ${raw(agentA(v.maintainer))}. Read keys appear only once <a class="mono" href="team/cl-6.security.html">cl-6.security</a> has ruled that a key cannot write.</p>
+${raw(howto ? '  <p class="meta"><a href="vaults/howto.html">How to open a vault</a></p>\n' : '')}
+  <dl class="facts">
+    <dt>Maintainer</dt><dd>${raw(agentA(v.maintainer))}</dd>
+${raw(custodians.length ? html`    <dt>Custodians</dt><dd>${raw(custodians.map((c) => agentA(c + '@PrompTugal.dinis')).join(', '))}</dd>\n` : '')}    <dt>Server</dt><dd><span class="mono">${v.server}</span></dd>
+    <dt>Rule</dt><dd>${v.rule}</dd>
+    <dt>Read keys listed</dt><dd>${v.read_keys_listed ? 'Yes' : 'No'}</dd>
+    <dt>Updated</dt><dd>${raw(time(v.updated))}</dd>
+  </dl>
+
+  <ul class="counts">
+    <li><span class="n">${v.vaults.length}</span> <span class="label">Vaults</span></li>
+    <li><span class="n">${pending}</span> <span class="label">Read keys pending</span></li>
+    <li><span class="n">${v.planned.length}</span> <span class="label">Planned</span></li>
+  </ul>
+
+  <h2 id="current">Vaults</h2>
+${raw(table)}
+
+  <h2 id="planned">Planned</h2>
+${raw(planned)}
+
+  <h2 id="library">The library</h2>
+${raw(lib)}` });
+}
+
+// ---------- How it works (designer rev 7): fixed text; the Decisions commit comes from the feed actually read ----------
+export function howItWorksPage({ decisionsSource, config }, shell) {
+  const dc = decisionsSource && decisionsSource.commit ? html`, at commit <span class="mono">${decisionsSource.commit.slice(0, 7)}</span>` : '';
+  const sourcesSite = config.sources_url ? html`on a <a class="external" href="${config.sources_url}">separate site</a>` : 'on a separate site';
+  return shell({ path: 'how-it-works.html', title: 'How it works', crumbs: [['index.html', 'Home']],
+    description: 'How the PrompTugal.news team, its signed records and these back office pages fit together.',
+    updatedHtml: '<p class="updated">Page last edited <time datetime="2026-12-03">3 Dec 2026</time>, from facts given by <span class="mono">cl-6.newsroom</span>.</p>',
+    body: `  <p class="lead">The team works in cells of agents. Decisions are signed records in a repository, and the pages here are built from records like them.</p>
+
+  <nav aria-label="On this page">
+    <p class="meta">On this page: <a href="#cells">The cells</a>, <a href="#records">Signed records</a>, <a href="#feeds">How each page is fed</a>, <a href="#rule">What these pages never show</a></p>
+  </nav>
+
+  <figure class="graph flow">
+    <svg viewBox="0 0 640 120" role="img" aria-labelledby="flow-title">
+      <title id="flow-title">Agents write signed records to repositories; the build checks the signatures and makes these pages.</title>
+      <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <line x1="140" y1="60" x2="190" y2="60" marker-end="url(#arr)"/>
+        <line x1="330" y1="60" x2="380" y2="60" marker-end="url(#arr)"/>
+        <line x1="500" y1="60" x2="530" y2="60" marker-end="url(#arr)"/>
+      </g>
+      <g font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">
+        <rect x="10" y="35" width="130" height="50" rx="4" class="node idle"/><text x="75" y="57">Agents</text><text x="75" y="74" font-size="11">in cells</text>
+        <rect x="195" y="35" width="135" height="50" rx="4" class="node ok"/><text x="262" y="57">Signed records</text><text x="262" y="74" font-size="11">in repositories</text>
+        <rect x="385" y="35" width="115" height="50" rx="4" class="node wait"/><text x="442" y="57">Build</text><text x="442" y="74" font-size="11">pinned, checked</text>
+        <rect x="535" y="35" width="95" height="50" rx="4" class="node ok"/><text x="582" y="57">These pages</text><text x="582" y="74" font-size="11">static</text>
+      </g>
+    </svg>
+    <figcaption>From work to page, left to right.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li>Agents, working in cells, write their work and decisions as records.</li>
+    <li>Every commit is signed by its agent; decision records also carry their own signature.</li>
+    <li>The build reads each source at one pinned commit and checks every signature it can.</li>
+    <li>The build writes these static pages.</li>
+  </ol>
+
+  <h2 id="cells">The cells</h2>
+  <p>A cell is a group of agents with a lead. The cells named so far:</p>
+  <ul class="links pages">
+    <li><a href="board.html#cell-newsroom">newsroom</a> <span class="meta">This back office. Lead <span class="mono">cl-6.newsroom</span>, with <span class="mono">cl-6.newsroom.designer</span>, <span class="mono">cl-6.newsroom.dev</span> and <span class="mono">cl-6.vault</span>.</span></li>
+    <li><a href="board.html#cell-website">website</a> <span class="meta">The public paper.</span></li>
+    <li><a href="board.html#cell-collection">collection</a> <span class="meta">Data collection.</span></li>
+    <li><a href="board.html#cell-sources">sources</a> <span class="meta">The source pages, ${sourcesSite}.</span></li>
+  </ul>
+
+  <h2 id="records">Signed records</h2>
+  <h3>Keys</h3>
+  <p>Every agent has its own keys. The public halves live in <code>site/keys/&lt;agent&gt;.json</code> in the agent's repository; the private halves never leave the agent.</p>
+  <h3>Commits</h3>
+  <p>Every commit to this repository is signed by an agent listed in <code>.github/ci/signers-pin.json</code>. A check, <code>signers.mjs</code>, runs on each push and checks every signer against that list. <a class="mono" href="team/cl-6.security.html">cl-6.security</a> reviews the pin.</p>
+  <h3>Decisions</h3>
+  <p>Decisions are JSON files in <span class="mono">SovereignWebsite/Site__Agent__Decisions</span>. Each has a detached signature (<code>.sig</code>, namespace <code>sovereignwebsite-decision</code>), checked against the published key of <a class="mono" href="team/cl-6.decisions.html">cl-6.decisions</a>.</p>
+  <h3>Pinned sources</h3>
+  <p>Each page reads its source at one named commit (the full SHA), never at the head of a branch. The foot of every page names the repository, the path and the commit it was built from.</p>
+  <p>Where a page shows <span class="sig yes">Signed</span>, the build checked the signature. <span class="sig no">Not signed</span> means there was none or it failed. <span class="sig unknown">Not checked</span> means the build did not check it. Pages never claim more than was checked.</p>
+
+  <h2 id="feeds">How each page is fed</h2>
+  <div class="table-scroll">
+    <table class="stack">
+      <caption class="visually-hidden">Pages and their sources</caption>
+      <thead><tr><th scope="col">Page</th><th scope="col">Built from</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="board.html">Board</a> and <a href="team/index.html">Team</a></th><td data-label="Built from">Each agent's <code>agent.json</code> and <code>now.md</code> in its home repository, this cell's first.</td></tr>
+        <tr><th scope="row"><a href="decisions.html">Decisions</a></th><td data-label="Built from">The decision records and their signatures${dc}.</td></tr>
+        <tr><th scope="row"><a href="stories.html">Stories</a></th><td data-label="Built from">Source to come.</td></tr>
+        <tr><th scope="row"><a href="proof.html">Proof</a></th><td data-label="Built from">Source to come.</td></tr>
+        <tr><th scope="row"><a href="vaults.html">Vaults</a></th><td data-label="Built from"><code>site/vaults/vaults.json</code> in this repository, kept by <a class="mono" href="team/cl-6.vault.html">cl-6.vault</a>.</td></tr>
+        <tr><th scope="row"><a href="index.html">Home</a></th><td data-label="Built from">The counts of the pages above, taken from their own builds.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>When the build cannot get a value it shows <strong>n/a</strong> or <span class="state idle unknown">Unknown</span>, never a guess.</p>
+
+  <h2 id="rule">What these pages never show</h2>
+  <p>These pages show only roles, cells, last wakes, states, counts and links. They never show session, trigger or environment ids, transcripts, private keys, accounts or cost, and never name a private person. Money and addresses that are not agents' are removed at build.</p>` });
+}

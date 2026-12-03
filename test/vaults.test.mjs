@@ -19,7 +19,7 @@ test('vaults: schema, projection, pending read keys', () => {
   assert.equal(project({ ...doc(), read_keys_listed: true }).vaults[0].public_read_key, 'fixture-read-key-1');
   assert.deepEqual(Object.keys(p.vaults[0]).sort(), ['health', 'id', 'last_checked', 'name', 'owner_agent', 'public_read_key', 'purpose', 'size_bytes']);
   assert.ok(!JSON.stringify(p).includes('dropped by the projection'));
-  assert.ok(!JSON.stringify(p).includes('not shown'), 'custody is not carried');
+  assert.equal(p.custody, 'not shown', 'custody is carried only to name custodians; the page never prints it');
   assert.match(p.vaults[0].purpose, /\[amount removed\]/);
   for (const patch of [{ maintainer: 'someone@example.com' }, { server: 'http://x' }, { read_keys_listed: 'no' }, { vaults: [{ id: '../x', name: 'n', purpose: 'p', owner_agent: null }] }])
     assert.ok(check({ ...doc(), ...patch }).length, JSON.stringify(patch));
@@ -44,6 +44,17 @@ test('name check: overlapping pairs, same line only, no repeats', () => {
   assert.equal(phraseFlags([['x', 'Vertex AI and Vertex AI']]).length, 1);
 });
 
+test('vaults page: empty list, custodians only when the file names them', async () => {
+  const { vaultsPage } = await import('../tools/pages.mjs');
+  const { page } = await import('../tools/lib/html.mjs');
+  const shell = (o) => page({ ...o, config: {} });
+  const base = { ...project(doc()), vaults: [] };
+  const h = vaultsPage({ ...base, custody: 'custodians cl-6.vault and cl-6.maestro; rules elsewhere' }, { id: 'vaults', fixture: 'f', read_at: '2026-01-01T00:00Z' }, shell, { howto: null });
+  assert.match(h, /<p class="empty">No vaults yet\.<\/p>/);
+  assert.match(h, /Custodians<\/dt><dd><a class="mono" href="team\/cl-6\.vault\.html"[^>]*>cl-6\.vault<\/a>, <a class="mono" href="team\/cl-6\.maestro\.html"/);
+  assert.doesNotMatch(vaultsPage({ ...base, custody: 'kept by someone' }, { id: 'vaults', fixture: 'f' }, shell, { howto: null }), /Custodians/);
+});
+
 test('end to end on the vaults fixture: build, then gate', () => {
   const root = mkdtempSync(join(tmpdir(), 'nr-'));
   try {
@@ -52,7 +63,12 @@ test('end to end on the vaults fixture: build, then gate', () => {
     assert.equal(r.status, 0, r.stderr);
     const v = readFileSync(join(root, 'site/vaults.html'), 'utf8');
     assert.match(v, /aria-current="page">Vaults/);
-    assert.match(v, /<code>pending<\/code>/);
+    assert.match(v, /<span class="state wait">Pending<\/span>/);
+    assert.doesNotMatch(v, /fixture-read-key-1/, 'never print a key');
+    assert.doesNotMatch(v, /not shown/, 'custody text is not printed');
+    assert.match(v, /title="2048 bytes">2\.0 kB/);
+    assert.match(v, /<span class="state ok">ok<\/span>/);
+    assert.match(v, /No owner yet\./);
     assert.match(readFileSync(join(root, 'site/vaults/howto.html'), 'utf8'), /&lt;script&gt;/);
     assert.deepEqual(gate(join(root, 'site')).findings, []);
   } finally { rmSync(root, { recursive: true }); }

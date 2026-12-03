@@ -22,7 +22,7 @@ export const wbr = (s) => esc(s).replace(/(\/|__)/g, '$1<wbr>');
 
 export const badge = (cls, word) => html`<span class="state ${cls}">${word}</span>`;
 
-export function page({ path, title, documentTitle = null, description = '', crumbs = [], body, sources = [], builtAt, config = {} }) {
+export function page({ path, title, documentTitle = null, description = '', crumbs = [], body, sources = [], builtAt, config = {}, updatedHtml = null }) {
   const depth = path.split('/').length - 1;
   const up = '../'.repeat(depth);
   const current = path.startsWith('team/') ? 'team/index.html' : path.startsWith('decisions/') ? 'decisions.html' : path.startsWith('vaults/') ? 'vaults.html' : path;
@@ -31,11 +31,15 @@ export function page({ path, title, documentTitle = null, description = '', crum
   const toPaper = config.paper_url ? html`\n    <a class="to-paper" href="${config.paper_url}">Go to the paper</a>` : '';
   const crumb = crumbs.length ? `<p class="crumbs">${[...crumbs.map(([h, t]) => html`<a href="${up + h}">${t}</a>`), esc(title)].join(' / ')}</p>\n  ` : '';
   const fixture = sources.some((s) => s.fixture) ? '<p class="placeholder-note"><strong>Fixture.</strong> This page is built from a hand-written fixture. Nothing on it is real.</p>\n  ' : '';
-  const from = sources.map((s) => s.fixture
-    ? html`${s.id}: fixture ${s.fixture}`
-    : s.self ? html`${s.id}: ${raw(wbr(s.path))} in this repository at <code>${s.commit.slice(0, 7)}</code>, read ${raw(time(s.read_at))}`
-    : html`${s.id}: <a class="external" href="https://github.com/${s.repo}/tree/${s.commit}/${s.path}">${raw(wbr(`${s.repo}/${s.path}`))}</a> at <code>${s.commit.slice(0, 7)}</code>, read ${raw(time(s.read_at))}`);
-  const updated = `<p class="updated">Page built ${builtAt ? time(builtAt) : ''}${from.length ? ` from ${from.join('; ')}` : ''}.</p>`;
+  // The source line (designer rev 7): "from {repo} {path} at {short commit, linked}" for each source read.
+  const from = sources.map((s) => {
+    if (s.fixture) return html`fixture <span class="mono">${raw(wbr(s.fixture))}</span>`;
+    const repo = s.self ? config.repo : s.repo;
+    return html`<span class="mono">${raw(wbr(repo || ''))}</span> <span class="mono">${raw(wbr(s.path))}</span> at <a class="mono" href="https://github.com/${repo}/tree/${s.commit}/${s.path}">${s.commit.slice(0, 7)}</a>`;
+  });
+  // Stamp: when the data was read (the latest read_at of this page's sources), not when the build ran.
+  const stamp = sources.map((s) => s.read_at).filter(Boolean).sort().pop() || builtAt;
+  const updated = updatedHtml ?? `<p class="updated">Page built ${stamp ? time(stamp) : ''}${from.length ? ` from ${from.join('; ')}` : ''}.</p>`;
   const footPaper = config.paper_url && config.paper_name ? html`; the paper is at <a href="${config.paper_url}">${config.paper_name}</a>` : '';
   const footSources = config.sources_url ? html`\n    <p><a href="${config.sources_url}">Sources</a>: the source pages kept by cl-6.sources.</p>` : '';
   return `<!doctype html>

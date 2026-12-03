@@ -26,8 +26,7 @@ export function markdown(src, { headingOffset = 0 } = {}) {
       flushPara(); flushList();
       const code = [];
       for (i++; i < lines.length && !/^```\s*$/.test(lines[i]); i++) code.push(lines[i]);
-      // .table-scroll gives code blocks their own sideways scroll, so phones never scroll the page.
-      out.push(`<div class="table-scroll"><pre><code${fence[1] ? ` class="language-${fence[1]}"` : ''}>${esc(code.join('\n'))}</code></pre></div>`);
+      out.push(`<pre><code${fence[1] ? ` class="language-${fence[1]}"` : ''}>${esc(code.join('\n'))}</code></pre>`);
       continue;
     }
     const h = /^(#{1,4})\s+(.*)$/.exec(line);

@@ -12,7 +12,7 @@ import * as decisions from './feeds/decisions.mjs';
 import * as vaults from './feeds/vaults.mjs';
 import * as agents from './feeds/agents.mjs';
 import { markdown } from './lib/markdown.mjs';
-import { boardPage, teamPages, homePage } from './pages.mjs';
+import { boardPage, teamPages, homePage, vaultsPage, howItWorksPage } from './pages.mjs';
 import { phraseFlags } from './lib/names.mjs';
 import { redact } from './lib/redact.mjs';
 import { execFileSync } from 'node:child_process';
@@ -27,7 +27,7 @@ const fail = (m) => { console.error(`build: ${m}`); process.exit(1); };
 const readJson = (rel) => JSON.parse(readFileSync(join(ROOT, rel), 'utf8'));
 const out = (rel, body) => { const p = join(ROOT, rel); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, body); };
 const config = readJson('site.config.json');
-const builtAt = new Date().toISOString().slice(0, 16) + 'Z';
+let builtAt = null; // set below to the latest read_at of all feeds, so a rebuild of the same data changes nothing
 
 // Where a feed's files come from: the source repository at the pinned commit, or (tests only) a local fixture
 // folder laid out like that repository.
@@ -178,46 +178,10 @@ ${sectionHtml('past', 'Done or superseded', 'Carried out, or replaced by a later
   for (const k of p.kinds) out(`site/decisions/kind-${k}.html`, page1(k));
 }
 
-// Vaults (cl-6.vault's data and howto; shell and site.css as every page).
-function size(b) { if (b == null) return 'not yet measured'; const u = ['B', 'KB', 'MB', 'GB']; let i = 0; while (b >= 1024 && i < 3) { b /= 1024; i++; } return `${b.toFixed(i ? 1 : 0)} ${u[i]}`; }
-function vaultsPages(v, source, howto) {
-  const rows = v.vaults.map((x) => html`      <tr id="v-${x.id}">
-        <th scope="row">${x.name}</th>
-        <td data-label="Id"><span class="mono">${x.id}</span></td>
-        <td data-label="Purpose">${x.purpose}</td>
-        <td data-label="Owner">${x.owner_agent ? raw(html`<span class="mono">${x.owner_agent}</span>`) : 'none'}</td>
-        <td data-label="Size">${size(x.size_bytes)}</td>
-        <td data-label="Last checked">${raw(x.last_checked ? time(x.last_checked) : 'not yet checked')}</td>
-        <td data-label="Health">${x.health || 'not yet checked'}</td>
-        <td data-label="Public read key"><code>${x.public_read_key || 'none'}</code></td>
-      </tr>`);
-  const table = rows.length ? `  <div class="table-scroll">
-    <table class="stack">
-      <caption class="visually-hidden">Vaults</caption>
-      <thead><tr><th scope="col">Name</th><th scope="col">Id</th><th scope="col">Purpose</th><th scope="col">Owner</th><th scope="col">Size</th><th scope="col">Last checked</th><th scope="col">Health</th><th scope="col">Public read key</th></tr></thead>
-      <tbody>
-${rows.join('\n')}
-      </tbody>
-    </table>
-  </div>` : '  <p>No vaults yet.</p>';
-  const planned = v.planned.length ? `  <ul class="links">\n${v.planned.map((p) => html`    <li><strong>${p.name}</strong>: ${p.purpose}${raw(p.owner_agent ? html` (<span class="mono">${p.owner_agent}</span>)` : '')}</li>`).join('\n')}\n  </ul>` : '  <p>None.</p>';
-  const lib = v.library ? html`  <p>${v.library.name}: ${v.library.purpose}. Each item records: ${v.library.item_fields.join(', ')}. Status: ${v.library.status}.</p>` : '  <p>None.</p>';
-  out('site/vaults.html', shell({ path: 'vaults.html', title: 'Vaults', crumbs: [['index.html', 'Home']], sources: [source],
-    description: 'Every vault we keep, shared and listed, with planned vaults and the library.', body: html`  <p class="lead">${v.rule}</p>
-  <p class="meta">Server: ${v.server}. Updated ${raw(time(v.updated))}. Maintained by <span class="mono">${v.maintainer}</span>.${raw(howto ? ' <a href="vaults/howto.html">How to store data in a vault</a>.' : '')}</p>
-${raw(v.read_keys_listed ? '' : '  <p class="meta">Public read keys show as "pending" until cl-6.security rules that a read key cannot write.</p>\n')}  <h2 id="vaults">Vaults <span class="meta">(${v.vaults.length})</span></h2>
-${raw(table)}
-  <h2 id="planned">Planned</h2>
-${raw(planned)}
-  <h2 id="library">The library</h2>
-${raw(lib)}` }));
-  if (howto) out('site/vaults/howto.html', shell({ path: 'vaults/howto.html', title: 'How to store data in a vault', crumbs: [['index.html', 'Home'], ['vaults.html', 'Vaults']], sources: [source],
-    description: 'How to store data in a vault, kept by cl-6.vault.', body: markdown(redact(howto.replace(/^#\s+.*\n/, '')), { headingOffset: 0 }) }));
-}
-
 const PLACEHOLDERS = [['board.html', 'Board'], ['team/index.html', 'Team'], ['stories.html', 'Stories'], ['proof.html', 'Proof'], ['vaults.html', 'Vaults']].filter(([p]) => true);
 
 // ---------- Run ----------
+{ const all = readJson(feedsFile); builtAt = Array.isArray(all) ? all.map((f) => f.read_at).filter(Boolean).sort().pop() || null : null; }
 // Generated output only; site/keys, site/assets and site/vaults belong to others and are never touched.
 for (const p of ['site/data', 'site/decisions', 'site/team']) rmSync(join(ROOT, p), { recursive: true, force: true });
 const feeds = readJson(feedsFile);
@@ -240,15 +204,18 @@ for (const f of feeds) {
 }
 
 if (built.decisions) decisionsPages(built.decisions.projected, built.decisions.source);
-if (built.vaults) vaultsPages(built.vaults.projected, built.vaults.source, built.vaults.howto);
+if (built.vaults) {
+  out('site/vaults.html', vaultsPage(built.vaults.projected, built.vaults.source, shell, { howto: built.vaults.howto }));
+  if (built.vaults.howto) out('site/vaults/howto.html', shell({ path: 'vaults/howto.html', title: 'How to store data in a vault', crumbs: [['index.html', 'Home'], ['vaults.html', 'Vaults']], sources: [built.vaults.source],
+    description: 'How to store data in a vault, kept by cl-6.vault.', body: markdown(redact(built.vaults.howto.replace(/^#\s+.*\n/, ''))) }));
+}
 if (built.agents) {
   out('site/board.html', boardPage(built.agents.projected, built.agents.source, shell));
   for (const [path, body] of teamPages(built.agents.projected, built.agents.source, shell)) out(`site/${path}`, body);
 }
 const fed = { 'vaults.html': built.vaults, 'board.html': built.agents, 'team/index.html': built.agents };
 for (const [path, title] of PLACEHOLDERS.filter(([p]) => !fed[p])) out(`site/${path}`, shell({ path, title, crumbs: [['index.html', 'Home']], body: '  <p>No feed yet.</p>' }));
-out('site/how-it-works.html', shell({ path: 'how-it-works.html', title: 'How it works', crumbs: [['index.html', 'Home']], body:
-  `  <p>This site is static. A build reads a list of feeds, each pinned to one commit of an agent repository, checks each against a schema and keeps only allow-listed fields. A gate then refuses any page carrying session, trigger or environment ids, keys, email addresses, money amounts or oversized files. Each page says which feed and commit it was built from.</p>` }));
+out('site/how-it-works.html', howItWorksPage({ decisionsSource: built.decisions?.source, config }, shell));
 out('site/index.html', homePage({ agents: built.agents?.projected, decisions: built.decisions?.projected, vaults: built.vaults?.projected, sources: Object.values(built).map((b) => b.source) }, shell));
 
 out('review/names.json', JSON.stringify(flags, null, 2) + '\n');
