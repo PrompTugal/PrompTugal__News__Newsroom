@@ -1,6 +1,7 @@
 // Board, Team and Home pages (cl-6.newsroom.designer, Board rev 3, Home and Team index rev 5).
 import { html, raw, esc, time, badge } from './lib/html.mjs';
 import { STATES } from './feeds/agents.mjs';
+import { STATUS as STORY_STATUS } from './feeds/stories.mjs';
 
 const state = (s) => { const [cls, word] = STATES[s] || STATES.unknown; return badge(cls, word); };
 const wake = (t, up = '') => (t ? time(t) : 'not published');
@@ -108,15 +109,15 @@ ${raw(links)}` })]);
 }
 
 // Home: each tile's count comes from that page's own build; "n/a" when the build has no feed for it.
-export function homePage({ agents: ag, decisions: d, vaults: v, sources }, shell) {
+export function homePage({ agents: ag, decisions: d, vaults: v, stories: st, proof: pr, sources }, shell) {
   const n = (x) => (x === null || x === undefined ? 'n/a' : x);
   const tiles = [
     ['board.html', ag ? ag.total : null, 'Agents on the board'],
     ['board.html#summary', ag ? ag.byState.blocked : null, 'Agents blocked'],
     ['decisions.html#open', d ? d.open.length : null, 'Decisions open'],
     ['decisions.html#in-force', d ? d.inForce.length : null, 'Decisions in force'],
-    ['stories.html', null, 'Stories'],
-    ['proof.html', null, 'Stories with proof'],
+    ['stories.html', st ? st.total : null, 'Stories'],
+    ['proof.html', pr ? pr.stories.length : null, 'Stories with proof'],
     ['vaults.html', v ? v.vaults.length : null, 'Vaults'],
   ].map(([h, c, l]) => html`    <li><a href="${h}"><span class="n">${n(c)}</span> <span class="label">${l}</span></a></li>`).join('\n');
   const newest = (a, b) => b.since.localeCompare(a.since);
@@ -310,4 +311,89 @@ export function howItWorksPage({ decisionsSource, config }, shell) {
 
   <h2 id="rule">What these pages never show</h2>
   <p>These pages show only roles, cells, last wakes, states, counts and links. They never show session, trigger or environment ids, transcripts, private keys, accounts or cost, and never name a private person. Money and addresses that are not agents' are removed at build.</p>` });
+}
+
+// ---------- Stories and Proof (no designer template yet: built from the shared components) ----------
+const storyState = (s) => { const [cls, word] = STORY_STATUS[s] || ['idle', s]; return badge(cls, word); };
+const day = (t) => (t ? time(t.length === 10 ? `${t}T00:00Z` : t, { dateOnly: true }) : 'not published');
+
+export function storiesPage(p, source, shell, { proofIds = new Set() } = {}) {
+  const order = Object.keys(STORY_STATUS);
+  const tiles = Object.entries(p.byStatus).sort((a, b) => (order.indexOf(a[0]) + 99 * (order.indexOf(a[0]) < 0)) - (order.indexOf(b[0]) + 99 * (order.indexOf(b[0]) < 0)))
+    .map(([s, n]) => html`    <li><span class="n">${n}</span> <span class="label">${raw(storyState(s))}</span></li>`).join('\n');
+  const rows = p.stories.map((s) => s.withdrawn ? html`        <tr id="s-${s.id}">
+          <th scope="row"><span class="mono">${s.id}</span></th>
+          <td data-label="Status">${raw(badge('idle', s.status))}</td>
+          <td data-label="Beat"></td><td data-label="Assignee"></td><td data-label="First (UTC)"></td><td data-label="Last (UTC)"></td><td data-label="Sources" class="num"></td><td data-label="Reviews" class="num"></td><td data-label="Proof"></td>
+        </tr>` : html`        <tr id="s-${s.id}">
+          <th scope="row"><span class="mono">${s.id}</span></th>
+          <td data-label="Status">${raw(storyState(s.status))}</td>
+          <td data-label="Beat">${s.beat || 'none'}</td>
+          <td data-label="Assignee">${raw(s.assignee && s.assignee.endsWith('@PrompTugal.dinis') ? html`<a class="mono" href="team/${s.assignee.replace(/@.*/, '')}.html">${s.assignee.replace(/@.*/, '')}</a>` : esc(s.assignee || 'none'))}</td>
+          <td data-label="First (UTC)">${raw(day(s.first_at))}</td>
+          <td data-label="Last (UTC)">${raw(day(s.last_at))}</td>
+          <td data-label="Sources" class="num">${s.counts.sources}</td>
+          <td data-label="Reviews" class="num">${s.counts.reviews}</td>
+          <td data-label="Proof">${raw(proofIds.has(s.id) ? html`<a href="proof.html#p-${s.id}">captures</a>` : 'none')}</td>
+        </tr>`).join('\n');
+  return shell({ path: 'stories.html', title: 'Stories', crumbs: [['index.html', 'Home']], sources: [source],
+    description: 'Back office stories: every story on the board, with status, beat, dates and counts.', body: `  <p class="lead">Every story on the board, by id: status, beat, who holds it, when it moved, and how many sources and reviews it has. Titles and text stay on the paper.</p>
+  <ul class="counts">
+    <li><span class="n">${p.total}</span> <span class="label">Stories</span></li>
+${tiles}
+  </ul>
+  <p class="meta">"not an agent address" marks an assignee given as an address that is not an agent id; the address itself is not shown.</p>
+  <div class="table-scroll">
+    <table class="stack">
+      <caption class="visually-hidden">Stories</caption>
+      <thead><tr><th scope="col">ID</th><th scope="col">Status</th><th scope="col">Beat</th><th scope="col">Assignee</th><th scope="col">First (UTC)</th><th scope="col">Last (UTC)</th><th scope="col" class="num">Sources</th><th scope="col" class="num">Reviews</th><th scope="col">Proof</th></tr></thead>
+      <tbody>
+${rows}
+      </tbody>
+    </table>
+  </div>` });
+}
+
+export function proofPage(p, source, shell) {
+  const pct = (x) => (x === null ? 'n/a' : `${x}%`);
+  const t = p.totals;
+  const placeRows = p.places.map((x) => html`        <tr id="place-${x.place}">
+          <th scope="row"><span class="mono">${x.place}</span></th>
+          <td data-label="Captures" class="num">${x.captures}</td>
+          <td data-label="Hosts" class="num">${x.hosts}</td>
+          <td data-label="OK" class="num">${pct(x.ok_rate)}</td>
+          <td data-label="Latest (UTC)">${raw(x.latest ? time(x.latest) : 'none')}</td>
+          <td data-label="Connections" class="num">${x.links}</td>
+        </tr>`).join('\n');
+  const storyRows = p.stories.map((x) => html`        <tr id="p-${x.id}">
+          <th scope="row"><a class="mono" href="stories.html#s-${x.id}">${x.id}</a></th>
+          <td data-label="Captures" class="num">${x.captures}</td>
+          <td data-label="Hosts" class="num">${x.hosts}</td>
+          <td data-label="OK" class="num">${pct(x.ok_rate)}</td>
+          <td data-label="Latest (UTC)">${raw(x.latest ? time(x.latest) : 'none')}</td>
+        </tr>`).join('\n');
+  const table = (caption, head, rows) => rows ? `  <div class="table-scroll">
+    <table class="stack">
+      <caption class="visually-hidden">${caption}</caption>
+      <thead><tr>${head}</tr></thead>
+      <tbody>
+${rows}
+      </tbody>
+    </table>
+  </div>` : '  <p class="empty">None.</p>';
+  return shell({ path: 'proof.html', title: 'Proof', crumbs: [['index.html', 'Home']], sources: [source],
+    description: 'Back office proof: the captures behind each place and story, by count, host, success rate and date.', body: `  <p class="lead">The chain of custody behind the paper: each source page was captured, with its host, time and result, and its screenshot fingerprinted. Shown here as counts per place and per story; addresses, titles and texts are not shown.</p>
+  <ul class="counts">
+    <li><span class="n">${t.captures}</span> <span class="label">Captures</span></li>
+    <li><span class="n">${pct(t.ok_rate)}</span> <span class="label">Captured OK</span></li>
+    <li><span class="n">${t.hosts}</span> <span class="label">Hosts</span></li>
+    <li><span class="n">${t.with_image}</span> <span class="label">With screenshot</span></li>
+    <li><span class="n">${t.links}</span> <span class="label">Connections</span></li>
+  </ul>
+  <p class="meta">Latest capture ${t.latest ? time(t.latest) : 'none'}. Screenshots total ${sizeHtml(t.image_bytes)}, each recorded with its SHA-256.</p>
+  <nav aria-label="On this page"><p class="meta">Jump to: <a href="#by-place">By place</a>, <a href="#by-story">By story</a></p></nav>
+  <h2 id="by-place">By place <span class="meta">(${p.places.length})</span></h2>
+${table('Captures by place', '<th scope="col">Place</th><th scope="col" class="num">Captures</th><th scope="col" class="num">Hosts</th><th scope="col" class="num">OK</th><th scope="col">Latest (UTC)</th><th scope="col" class="num">Connections</th>', placeRows)}
+  <h2 id="by-story">By story <span class="meta">(${p.stories.length})</span></h2>
+${table('Captures by story', '<th scope="col">Story</th><th scope="col" class="num">Captures</th><th scope="col" class="num">Hosts</th><th scope="col" class="num">OK</th><th scope="col">Latest (UTC)</th>', storyRows)}` });
 }

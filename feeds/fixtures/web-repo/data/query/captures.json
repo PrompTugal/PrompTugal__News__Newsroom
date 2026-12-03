@@ -1,0 +1,4 @@
+{"about": "fixture", "vault": {"vault_id": "FIXTURE-VAULT-ID-NEVER-SHOWN"}, "captures": [
+ {"url": "https://fixture.example.org/secret-path", "host": "fixture.example.org", "captured_at": "2026-01-02T10:00:00Z", "ok": true, "status": 200, "title": "FIXTURE CAPTURE TITLE", "image": {"path": "p", "sha256": "0000000000000000000000000000000000000000000000000000000000000001", "bytes": 1500}, "text": {"path": "t"}, "cited_by": [{"kind": "map", "label": "FIXTURE LABEL", "n": 1, "place": "faro"}, {"kind": "article", "label": "L", "article": "fixture-one", "place": null}]},
+ {"url": "https://other.example.org/x", "host": "other.example.org", "captured_at": "2026-01-03T10:00:00Z", "ok": false, "status": 502, "title": "T", "image": null, "cited_by": [{"kind": "map", "label": "L", "n": 2, "place": "faro"}]}
+]}

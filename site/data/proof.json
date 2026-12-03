@@ -1,0 +1,1210 @@
+{
+  "source": {
+    "id": "proof",
+    "repo": "PrompTugal/PrompTugal__News__Website__WebSumit-Edition",
+    "path": "data",
+    "commit": "dbd16714455f4c75731469accf699b39653ea2e5",
+    "read_at": "2026-12-03T02:11Z"
+  },
+  "data": {
+    "totals": {
+      "captures": 1128,
+      "hosts": 351,
+      "ok": 985,
+      "ok_rate": 87,
+      "with_image": 1107,
+      "image_bytes": 181060818,
+      "latest": "2026-11-16T15:32:15Z",
+      "links": 64
+    },
+    "places": [
+      {
+        "place": "albufeira",
+        "captures": 12,
+        "hosts": 7,
+        "ok": 12,
+        "ok_rate": 100,
+        "with_image": 12,
+        "image_bytes": 2392843,
+        "latest": "2026-11-16T00:20:02Z",
+        "links": 3
+      },
+      {
+        "place": "alcoutim",
+        "captures": 30,
+        "hosts": 17,
+        "ok": 28,
+        "ok_rate": 93,
+        "with_image": 27,
+        "image_bytes": 3966472,
+        "latest": "2026-11-16T15:24:47Z",
+        "links": 0
+      },
+      {
+        "place": "algarve",
+        "captures": 56,
+        "hosts": 26,
+        "ok": 54,
+        "ok_rate": 96,
+        "with_image": 56,
+        "image_bytes": 10163816,
+        "latest": "2026-11-16T15:20:14Z",
+        "links": 23
+      },
+      {
+        "place": "aljezur",
+        "captures": 18,
+        "hosts": 10,
+        "ok": 15,
+        "ok_rate": 83,
+        "with_image": 18,
+        "image_bytes": 2996437,
+        "latest": "2026-11-16T15:24:39Z",
+        "links": 0
+      },
+      {
+        "place": "aveiro",
+        "captures": 24,
+        "hosts": 14,
+        "ok": 24,
+        "ok_rate": 100,
+        "with_image": 24,
+        "image_bytes": 4048579,
+        "latest": "2026-11-16T07:28:29Z",
+        "links": 0
+      },
+      {
+        "place": "beja",
+        "captures": 1,
+        "hosts": 1,
+        "ok": 1,
+        "ok_rate": 100,
+        "with_image": 1,
+        "image_bytes": 227036,
+        "latest": "2026-11-15T23:44:40Z",
+        "links": 1
+      },
+      {
+        "place": "braga",
+        "captures": 35,
+        "hosts": 23,
+        "ok": 35,
+        "ok_rate": 100,
+        "with_image": 35,
+        "image_bytes": 6642029,
+        "latest": "2026-11-16T13:31:04Z",
+        "links": 1
+      },
+      {
+        "place": "braganca",
+        "captures": 32,
+        "hosts": 13,
+        "ok": 30,
+        "ok_rate": 94,
+        "with_image": 31,
+        "image_bytes": 5658676,
+        "latest": "2026-11-16T15:27:26Z",
+        "links": 0
+      },
+      {
+        "place": "castelo-branco",
+        "captures": 25,
+        "hosts": 11,
+        "ok": 24,
+        "ok_rate": 96,
+        "with_image": 25,
+        "image_bytes": 4445068,
+        "latest": "2026-11-16T15:27:44Z",
+        "links": 0
+      },
+      {
+        "place": "castro-marim",
+        "captures": 11,
+        "hosts": 7,
+        "ok": 11,
+        "ok_rate": 100,
+        "with_image": 10,
+        "image_bytes": 1756052,
+        "latest": "2026-11-16T00:21:48Z",
+        "links": 1
+      },
+      {
+        "place": "coimbra",
+        "captures": 34,
+        "hosts": 17,
+        "ok": 30,
+        "ok_rate": 88,
+        "with_image": 34,
+        "image_bytes": 4717772,
+        "latest": "2026-11-16T15:27:41Z",
+        "links": 1
+      },
+      {
+        "place": "evora",
+        "captures": 0,
+        "hosts": 0,
+        "ok": 0,
+        "ok_rate": null,
+        "with_image": 0,
+        "image_bytes": 0,
+        "latest": null,
+        "links": 3
+      },
+      {
+        "place": "faro",
+        "captures": 34,
+        "hosts": 8,
+        "ok": 31,
+        "ok_rate": 91,
+        "with_image": 33,
+        "image_bytes": 7100056,
+        "latest": "2026-11-16T15:20:45Z",
+        "links": 33
+      },
+      {
+        "place": "guarda",
+        "captures": 17,
+        "hosts": 7,
+        "ok": 15,
+        "ok_rate": 88,
+        "with_image": 17,
+        "image_bytes": 2750469,
+        "latest": "2026-11-16T15:27:49Z",
+        "links": 0
+      },
+      {
+        "place": "lagoa",
+        "captures": 17,
+        "hosts": 8,
+        "ok": 16,
+        "ok_rate": 94,
+        "with_image": 16,
+        "image_bytes": 3103710,
+        "latest": "2026-11-16T15:23:04Z",
+        "links": 9
+      },
+      {
+        "place": "lagos",
+        "captures": 27,
+        "hosts": 16,
+        "ok": 26,
+        "ok_rate": 96,
+        "with_image": 27,
+        "image_bytes": 4268583,
+        "latest": "2026-11-16T15:23:00Z",
+        "links": 0
+      },
+      {
+        "place": "leiria",
+        "captures": 31,
+        "hosts": 18,
+        "ok": 30,
+        "ok_rate": 97,
+        "with_image": 31,
+        "image_bytes": 5500109,
+        "latest": "2026-11-16T15:32:00Z",
+        "links": 0
+      },
+      {
+        "place": "lisboa",
+        "captures": 29,
+        "hosts": 19,
+        "ok": 25,
+        "ok_rate": 86,
+        "with_image": 29,
+        "image_bytes": 4073280,
+        "latest": "2026-11-16T15:27:07Z",
+        "links": 1
+      },
+      {
+        "place": "loule",
+        "captures": 25,
+        "hosts": 15,
+        "ok": 23,
+        "ok_rate": 92,
+        "with_image": 25,
+        "image_bytes": 4680294,
+        "latest": "2026-11-16T15:20:58Z",
+        "links": 4
+      },
+      {
+        "place": "monchique",
+        "captures": 20,
+        "hosts": 11,
+        "ok": 13,
+        "ok_rate": 65,
+        "with_image": 19,
+        "image_bytes": 2493200,
+        "latest": "2026-11-16T15:24:07Z",
+        "links": 0
+      },
+      {
+        "place": "olhao",
+        "captures": 17,
+        "hosts": 8,
+        "ok": 17,
+        "ok_rate": 100,
+        "with_image": 17,
+        "image_bytes": 2900752,
+        "latest": "2026-11-16T03:24:17Z",
+        "links": 1
+      },
+      {
+        "place": "portalegre",
+        "captures": 1,
+        "hosts": 1,
+        "ok": 1,
+        "ok_rate": 100,
+        "with_image": 1,
+        "image_bytes": 139796,
+        "latest": "2026-11-16T06:26:32Z",
+        "links": 0
+      },
+      {
+        "place": "portimao",
+        "captures": 30,
+        "hosts": 12,
+        "ok": 30,
+        "ok_rate": 100,
+        "with_image": 30,
+        "image_bytes": 6027718,
+        "latest": "2026-11-16T05:21:26Z",
+        "links": 7
+      },
+      {
+        "place": "porto",
+        "captures": 84,
+        "hosts": 20,
+        "ok": 84,
+        "ok_rate": 100,
+        "with_image": 84,
+        "image_bytes": 7559360,
+        "latest": "2026-11-16T12:28:57Z",
+        "links": 0
+      },
+      {
+        "place": "portugal",
+        "captures": 41,
+        "hosts": 27,
+        "ok": 39,
+        "ok_rate": 95,
+        "with_image": 41,
+        "image_bytes": 6227958,
+        "latest": "2026-11-16T15:20:08Z",
+        "links": 13
+      },
+      {
+        "place": "quarteira",
+        "captures": 12,
+        "hosts": 9,
+        "ok": 11,
+        "ok_rate": 92,
+        "with_image": 12,
+        "image_bytes": 2311307,
+        "latest": "2026-11-16T15:21:08Z",
+        "links": 0
+      },
+      {
+        "place": "santarem",
+        "captures": 2,
+        "hosts": 2,
+        "ok": 2,
+        "ok_rate": 100,
+        "with_image": 2,
+        "image_bytes": 312301,
+        "latest": "2026-11-16T15:32:15Z",
+        "links": 1
+      },
+      {
+        "place": "sao-bras-de-alportel",
+        "captures": 22,
+        "hosts": 4,
+        "ok": 9,
+        "ok_rate": 41,
+        "with_image": 22,
+        "image_bytes": 2055431,
+        "latest": "2026-11-16T15:26:58Z",
+        "links": 2
+      },
+      {
+        "place": "silves",
+        "captures": 13,
+        "hosts": 6,
+        "ok": 8,
+        "ok_rate": 62,
+        "with_image": 12,
+        "image_bytes": 1523812,
+        "latest": "2026-11-16T15:21:59Z",
+        "links": 3
+      },
+      {
+        "place": "tavira",
+        "captures": 18,
+        "hosts": 11,
+        "ok": 18,
+        "ok_rate": 100,
+        "with_image": 16,
+        "image_bytes": 2701206,
+        "latest": "2026-11-16T09:18:32Z",
+        "links": 0
+      },
+      {
+        "place": "viana-do-castelo",
+        "captures": 20,
+        "hosts": 9,
+        "ok": 19,
+        "ok_rate": 95,
+        "with_image": 20,
+        "image_bytes": 3082331,
+        "latest": "2026-11-16T15:27:28Z",
+        "links": 1
+      },
+      {
+        "place": "vila-do-bispo",
+        "captures": 16,
+        "hosts": 8,
+        "ok": 15,
+        "ok_rate": 94,
+        "with_image": 13,
+        "image_bytes": 1969692,
+        "latest": "2026-11-16T15:24:41Z",
+        "links": 0
+      },
+      {
+        "place": "vila-real",
+        "captures": 27,
+        "hosts": 10,
+        "ok": 24,
+        "ok_rate": 89,
+        "with_image": 27,
+        "image_bytes": 5078611,
+        "latest": "2026-11-16T15:27:20Z",
+        "links": 1
+      },
+      {
+        "place": "vila-real-de-santo-antonio",
+        "captures": 21,
+        "hosts": 13,
+        "ok": 14,
+        "ok_rate": 67,
+        "with_image": 21,
+        "image_bytes": 2555439,
+        "latest": "2026-11-16T15:22:56Z",
+        "links": 0
+      },
+      {
+        "place": "viseu",
+        "captures": 32,
+        "hosts": 19,
+        "ok": 32,
+        "ok_rate": 100,
+        "with_image": 30,
+        "image_bytes": 5468809,
+        "latest": "2026-11-16T15:27:51Z",
+        "links": 0
+      }
+    ],
+    "stories": [
+      {
+        "id": "alcoutim-ai-path-runs-through-the-guadiana",
+        "captures": 6,
+        "hosts": 4,
+        "ok": 6,
+        "ok_rate": 100,
+        "with_image": 6,
+        "image_bytes": 942556,
+        "latest": "2026-11-16T01:21:42Z"
+      },
+      {
+        "id": "alcoutim-council-in-a-weeding-robot-project",
+        "captures": 5,
+        "hosts": 4,
+        "ok": 5,
+        "ok_rate": 100,
+        "with_image": 4,
+        "image_bytes": 611946,
+        "latest": "2026-11-16T06:22:01Z"
+      },
+      {
+        "id": "algarve-farms-become-ai-and-robot-test-beds",
+        "captures": 2,
+        "hosts": 2,
+        "ok": 2,
+        "ok_rate": 100,
+        "with_image": 2,
+        "image_bytes": 474063,
+        "latest": "2026-11-16T00:16:48Z"
+      },
+      {
+        "id": "algarve-tourism-ai-funded-pilot-and-agentic-warning",
+        "captures": 6,
+        "hosts": 2,
+        "ok": 6,
+        "ok_rate": 100,
+        "with_image": 6,
+        "image_bytes": 1400852,
+        "latest": "2026-11-15T23:35:00Z"
+      },
+      {
+        "id": "authority-checks",
+        "captures": 28,
+        "hosts": 7,
+        "ok": 28,
+        "ok_rate": 100,
+        "with_image": 28,
+        "image_bytes": 6660302,
+        "latest": "2026-11-16T00:07:56Z"
+      },
+      {
+        "id": "BR1",
+        "captures": 1,
+        "hosts": 1,
+        "ok": 1,
+        "ok_rate": 100,
+        "with_image": 1,
+        "image_bytes": 204688,
+        "latest": "2026-11-15T23:56:06Z"
+      },
+      {
+        "id": "BR2",
+        "captures": 1,
+        "hosts": 1,
+        "ok": 1,
+        "ok_rate": 100,
+        "with_image": 1,
+        "image_bytes": 204688,
+        "latest": "2026-11-15T23:56:06Z"
+      },
+      {
+        "id": "BR3",
+        "captures": 11,
+        "hosts": 11,
+        "ok": 11,
+        "ok_rate": 100,
+        "with_image": 11,
+        "image_bytes": 1351328,
+        "latest": "2026-11-16T00:06:35Z"
+      },
+      {
+        "id": "BR4",
+        "captures": 1,
+        "hosts": 1,
+        "ok": 1,
+        "ok_rate": 100,
+        "with_image": 1,
+        "image_bytes": 204688,
+        "latest": "2026-11-15T23:56:06Z"
+      },
+      {
+        "id": "BR6",
+        "captures": 1,
+        "hosts": 1,
+        "ok": 1,
+        "ok_rate": 100,
+        "with_image": 1,
+        "image_bytes": 204688,
+        "latest": "2026-11-15T23:56:06Z"
+      },
+      {
+        "id": "humans-and-ai-vicky-wang",
+        "captures": 1,
+        "hosts": 1,
+        "ok": 0,
+        "ok_rate": 0,
+        "with_image": 1,
+        "image_bytes": 57527,
+        "latest": "2026-11-16T03:29:46Z"
+      },
+      {
+        "id": "lagos-ai-community-not-a-cluster",
+        "captures": 9,
+        "hosts": 4,
+        "ok": 9,
+        "ok_rate": 100,
+        "with_image": 9,
+        "image_bytes": 1762950,
+        "latest": "2026-11-16T01:24:17Z"
+      },
+      {
+        "id": "newsroom-status-four-days-out",
+        "captures": 3,
+        "hosts": 2,
+        "ok": 3,
+        "ok_rate": 100,
+        "with_image": 3,
+        "image_bytes": 598536,
+        "latest": "2026-11-16T00:03:26Z"
+      },
+      {
+        "id": "S1",
+        "captures": 3,
+        "hosts": 1,
+        "ok": 3,
+        "ok_rate": 100,
+        "with_image": 3,
+        "image_bytes": 707754,
+        "latest": "2026-11-16T00:12:58Z"
+      },
+      {
+        "id": "S2",
+        "captures": 4,
+        "hosts": 2,
+        "ok": 4,
+        "ok_rate": 100,
+        "with_image": 4,
+        "image_bytes": 945900,
+        "latest": "2026-11-15T23:58:30Z"
+      },
+      {
+        "id": "S3",
+        "captures": 2,
+        "hosts": 2,
+        "ok": 2,
+        "ok_rate": 100,
+        "with_image": 2,
+        "image_bytes": 340598,
+        "latest": "2026-11-16T00:06:40Z"
+      },
+      {
+        "id": "S4",
+        "captures": 1,
+        "hosts": 1,
+        "ok": 1,
+        "ok_rate": 100,
+        "with_image": 1,
+        "image_bytes": 204688,
+        "latest": "2026-11-15T23:56:06Z"
+      },
+      {
+        "id": "S5",
+        "captures": 3,
+        "hosts": 1,
+        "ok": 3,
+        "ok_rate": 100,
+        "with_image": 3,
+        "image_bytes": 712752,
+        "latest": "2026-11-16T00:09:10Z"
+      },
+      {
+        "id": "S6",
+        "captures": 3,
+        "hosts": 1,
+        "ok": 3,
+        "ok_rate": 100,
+        "with_image": 3,
+        "image_bytes": 694731,
+        "latest": "2026-11-15T23:59:25Z"
+      },
+      {
+        "id": "S7",
+        "captures": 1,
+        "hosts": 1,
+        "ok": 1,
+        "ok_rate": 100,
+        "with_image": 1,
+        "image_bytes": 204688,
+        "latest": "2026-11-15T23:56:06Z"
+      },
+      {
+        "id": "S9",
+        "captures": 1,
+        "hosts": 1,
+        "ok": 1,
+        "ok_rate": 100,
+        "with_image": 1,
+        "image_bytes": 204688,
+        "latest": "2026-11-15T23:56:06Z"
+      },
+      {
+        "id": "S10",
+        "captures": 3,
+        "hosts": 1,
+        "ok": 3,
+        "ok_rate": 100,
+        "with_image": 3,
+        "image_bytes": 715636,
+        "latest": "2026-11-16T00:02:37Z"
+      },
+      {
+        "id": "S11",
+        "captures": 1,
+        "hosts": 1,
+        "ok": 1,
+        "ok_rate": 100,
+        "with_image": 1,
+        "image_bytes": 204688,
+        "latest": "2026-11-15T23:56:06Z"
+      },
+      {
+        "id": "S13",
+        "captures": 1,
+        "hosts": 1,
+        "ok": 1,
+        "ok_rate": 100,
+        "with_image": 1,
+        "image_bytes": 204688,
+        "latest": "2026-11-15T23:56:06Z"
+      },
+      {
+        "id": "S15",
+        "captures": 3,
+        "hosts": 1,
+        "ok": 3,
+        "ok_rate": 100,
+        "with_image": 3,
+        "image_bytes": 712008,
+        "latest": "2026-11-15T23:59:20Z"
+      },
+      {
+        "id": "S16",
+        "captures": 6,
+        "hosts": 5,
+        "ok": 5,
+        "ok_rate": 83,
+        "with_image": 6,
+        "image_bytes": 1105331,
+        "latest": "2026-11-16T03:29:29Z"
+      },
+      {
+        "id": "S17",
+        "captures": 1,
+        "hosts": 1,
+        "ok": 1,
+        "ok_rate": 100,
+        "with_image": 1,
+        "image_bytes": 204688,
+        "latest": "2026-11-15T23:56:06Z"
+      },
+      {
+        "id": "S18",
+        "captures": 3,
+        "hosts": 1,
+        "ok": 3,
+        "ok_rate": 100,
+        "with_image": 3,
+        "image_bytes": 719238,
+        "latest": "2026-11-16T00:08:47Z"
+      },
+      {
+        "id": "S19",
+        "captures": 4,
+        "hosts": 3,
+        "ok": 3,
+        "ok_rate": 75,
+        "with_image": 4,
+        "image_bytes": 663053,
+        "latest": "2026-11-16T03:29:10Z"
+      },
+      {
+        "id": "S20",
+        "captures": 6,
+        "hosts": 3,
+        "ok": 3,
+        "ok_rate": 50,
+        "with_image": 6,
+        "image_bytes": 686186,
+        "latest": "2026-11-16T03:29:55Z"
+      },
+      {
+        "id": "S22",
+        "captures": 6,
+        "hosts": 5,
+        "ok": 5,
+        "ok_rate": 83,
+        "with_image": 6,
+        "image_bytes": 969722,
+        "latest": "2026-11-16T03:29:59Z"
+      },
+      {
+        "id": "S24",
+        "captures": 6,
+        "hosts": 5,
+        "ok": 4,
+        "ok_rate": 67,
+        "with_image": 6,
+        "image_bytes": 956834,
+        "latest": "2026-11-16T03:29:25Z"
+      },
+      {
+        "id": "S25",
+        "captures": 4,
+        "hosts": 2,
+        "ok": 3,
+        "ok_rate": 75,
+        "with_image": 4,
+        "image_bytes": 742592,
+        "latest": "2026-11-16T03:30:15Z"
+      },
+      {
+        "id": "S26",
+        "captures": 8,
+        "hosts": 2,
+        "ok": 7,
+        "ok_rate": 88,
+        "with_image": 8,
+        "image_bytes": 1508649,
+        "latest": "2026-11-16T03:29:13Z"
+      },
+      {
+        "id": "S27",
+        "captures": 7,
+        "hosts": 3,
+        "ok": 6,
+        "ok_rate": 86,
+        "with_image": 7,
+        "image_bytes": 1455371,
+        "latest": "2026-11-16T01:24:47Z"
+      },
+      {
+        "id": "S28",
+        "captures": 8,
+        "hosts": 7,
+        "ok": 7,
+        "ok_rate": 88,
+        "with_image": 8,
+        "image_bytes": 1046285,
+        "latest": "2026-11-16T03:29:30Z"
+      },
+      {
+        "id": "S29",
+        "captures": 4,
+        "hosts": 2,
+        "ok": 3,
+        "ok_rate": 75,
+        "with_image": 4,
+        "image_bytes": 737685,
+        "latest": "2026-11-16T01:25:36Z"
+      },
+      {
+        "id": "S30",
+        "captures": 3,
+        "hosts": 2,
+        "ok": 2,
+        "ok_rate": 67,
+        "with_image": 3,
+        "image_bytes": 577037,
+        "latest": "2026-11-16T03:29:37Z"
+      },
+      {
+        "id": "S31",
+        "captures": 7,
+        "hosts": 5,
+        "ok": 5,
+        "ok_rate": 71,
+        "with_image": 6,
+        "image_bytes": 873428,
+        "latest": "2026-11-16T03:30:12Z"
+      },
+      {
+        "id": "S33",
+        "captures": 4,
+        "hosts": 3,
+        "ok": 3,
+        "ok_rate": 75,
+        "with_image": 4,
+        "image_bytes": 832168,
+        "latest": "2026-11-16T03:29:48Z"
+      },
+      {
+        "id": "S34",
+        "captures": 5,
+        "hosts": 4,
+        "ok": 3,
+        "ok_rate": 60,
+        "with_image": 5,
+        "image_bytes": 697631,
+        "latest": "2026-11-16T01:25:34Z"
+      },
+      {
+        "id": "S35",
+        "captures": 4,
+        "hosts": 2,
+        "ok": 2,
+        "ok_rate": 50,
+        "with_image": 4,
+        "image_bytes": 609299,
+        "latest": "2026-11-16T03:30:06Z"
+      },
+      {
+        "id": "S36",
+        "captures": 4,
+        "hosts": 3,
+        "ok": 3,
+        "ok_rate": 75,
+        "with_image": 4,
+        "image_bytes": 757350,
+        "latest": "2026-11-16T03:30:00Z"
+      },
+      {
+        "id": "S37",
+        "captures": 4,
+        "hosts": 3,
+        "ok": 3,
+        "ok_rate": 75,
+        "with_image": 4,
+        "image_bytes": 748765,
+        "latest": "2026-11-16T03:30:13Z"
+      },
+      {
+        "id": "S38",
+        "captures": 4,
+        "hosts": 3,
+        "ok": 3,
+        "ok_rate": 75,
+        "with_image": 4,
+        "image_bytes": 703732,
+        "latest": "2026-11-16T03:29:34Z"
+      },
+      {
+        "id": "S39",
+        "captures": 4,
+        "hosts": 3,
+        "ok": 3,
+        "ok_rate": 75,
+        "with_image": 4,
+        "image_bytes": 759277,
+        "latest": "2026-11-16T01:25:44Z"
+      },
+      {
+        "id": "S40",
+        "captures": 4,
+        "hosts": 3,
+        "ok": 3,
+        "ok_rate": 75,
+        "with_image": 4,
+        "image_bytes": 724991,
+        "latest": "2026-11-16T03:29:35Z"
+      },
+      {
+        "id": "S41",
+        "captures": 11,
+        "hosts": 7,
+        "ok": 10,
+        "ok_rate": 91,
+        "with_image": 11,
+        "image_bytes": 1958390,
+        "latest": "2026-11-16T03:30:08Z"
+      },
+      {
+        "id": "S42",
+        "captures": 2,
+        "hosts": 2,
+        "ok": 1,
+        "ok_rate": 50,
+        "with_image": 2,
+        "image_bytes": 252574,
+        "latest": "2026-11-16T01:25:29Z"
+      },
+      {
+        "id": "S45",
+        "captures": 3,
+        "hosts": 3,
+        "ok": 1,
+        "ok_rate": 33,
+        "with_image": 3,
+        "image_bytes": 265992,
+        "latest": "2026-11-16T01:24:52Z"
+      },
+      {
+        "id": "S46",
+        "captures": 2,
+        "hosts": 2,
+        "ok": 1,
+        "ok_rate": 50,
+        "with_image": 2,
+        "image_bytes": 286408,
+        "latest": "2026-11-16T01:25:45Z"
+      },
+      {
+        "id": "S48",
+        "captures": 2,
+        "hosts": 2,
+        "ok": 1,
+        "ok_rate": 50,
+        "with_image": 2,
+        "image_bytes": 135069,
+        "latest": "2026-11-16T03:29:52Z"
+      },
+      {
+        "id": "S50",
+        "captures": 6,
+        "hosts": 3,
+        "ok": 5,
+        "ok_rate": 83,
+        "with_image": 6,
+        "image_bytes": 1315357,
+        "latest": "2026-11-16T03:28:52Z"
+      },
+      {
+        "id": "S51",
+        "captures": 4,
+        "hosts": 4,
+        "ok": 3,
+        "ok_rate": 75,
+        "with_image": 4,
+        "image_bytes": 489828,
+        "latest": "2026-11-16T03:29:32Z"
+      },
+      {
+        "id": "S52",
+        "captures": 4,
+        "hosts": 3,
+        "ok": 3,
+        "ok_rate": 75,
+        "with_image": 4,
+        "image_bytes": 646321,
+        "latest": "2026-11-16T03:29:50Z"
+      },
+      {
+        "id": "S53",
+        "captures": 5,
+        "hosts": 3,
+        "ok": 4,
+        "ok_rate": 80,
+        "with_image": 4,
+        "image_bytes": 620109,
+        "latest": "2026-11-16T03:29:27Z"
+      },
+      {
+        "id": "S54",
+        "captures": 5,
+        "hosts": 5,
+        "ok": 4,
+        "ok_rate": 80,
+        "with_image": 5,
+        "image_bytes": 513267,
+        "latest": "2026-11-16T03:29:12Z"
+      },
+      {
+        "id": "S55",
+        "captures": 4,
+        "hosts": 4,
+        "ok": 3,
+        "ok_rate": 75,
+        "with_image": 4,
+        "image_bytes": 501744,
+        "latest": "2026-11-16T03:30:19Z"
+      },
+      {
+        "id": "S56",
+        "captures": 4,
+        "hosts": 3,
+        "ok": 3,
+        "ok_rate": 75,
+        "with_image": 4,
+        "image_bytes": 362122,
+        "latest": "2026-11-16T03:29:15Z"
+      },
+      {
+        "id": "S58",
+        "captures": 9,
+        "hosts": 6,
+        "ok": 8,
+        "ok_rate": 89,
+        "with_image": 9,
+        "image_bytes": 1930658,
+        "latest": "2026-11-16T03:30:17Z"
+      },
+      {
+        "id": "S59",
+        "captures": 8,
+        "hosts": 7,
+        "ok": 6,
+        "ok_rate": 75,
+        "with_image": 8,
+        "image_bytes": 1237384,
+        "latest": "2026-11-16T03:29:20Z"
+      },
+      {
+        "id": "S60",
+        "captures": 5,
+        "hosts": 3,
+        "ok": 4,
+        "ok_rate": 80,
+        "with_image": 5,
+        "image_bytes": 988220,
+        "latest": "2026-11-16T03:29:57Z"
+      },
+      {
+        "id": "S61",
+        "captures": 9,
+        "hosts": 8,
+        "ok": 6,
+        "ok_rate": 67,
+        "with_image": 9,
+        "image_bytes": 1266044,
+        "latest": "2026-11-16T03:29:44Z"
+      },
+      {
+        "id": "S62",
+        "captures": 5,
+        "hosts": 4,
+        "ok": 3,
+        "ok_rate": 60,
+        "with_image": 4,
+        "image_bytes": 658820,
+        "latest": "2026-11-16T01:25:40Z"
+      },
+      {
+        "id": "S63",
+        "captures": 10,
+        "hosts": 8,
+        "ok": 9,
+        "ok_rate": 90,
+        "with_image": 10,
+        "image_bytes": 1701831,
+        "latest": "2026-11-16T01:25:42Z"
+      },
+      {
+        "id": "S64",
+        "captures": 2,
+        "hosts": 2,
+        "ok": 2,
+        "ok_rate": 100,
+        "with_image": 2,
+        "image_bytes": 423401,
+        "latest": "2026-11-15T23:32:55Z"
+      },
+      {
+        "id": "S65",
+        "captures": 5,
+        "hosts": 4,
+        "ok": 4,
+        "ok_rate": 80,
+        "with_image": 5,
+        "image_bytes": 741126,
+        "latest": "2026-11-16T03:29:08Z"
+      },
+      {
+        "id": "T1",
+        "captures": 11,
+        "hosts": 3,
+        "ok": 9,
+        "ok_rate": 82,
+        "with_image": 11,
+        "image_bytes": 2763853,
+        "latest": "2026-11-16T03:29:06Z"
+      },
+      {
+        "id": "T2",
+        "captures": 10,
+        "hosts": 3,
+        "ok": 9,
+        "ok_rate": 90,
+        "with_image": 10,
+        "image_bytes": 2209757,
+        "latest": "2026-11-16T01:25:38Z"
+      },
+      {
+        "id": "T3",
+        "captures": 11,
+        "hosts": 3,
+        "ok": 11,
+        "ok_rate": 100,
+        "with_image": 11,
+        "image_bytes": 2864644,
+        "latest": "2026-11-16T00:01:25Z"
+      },
+      {
+        "id": "T4",
+        "captures": 13,
+        "hosts": 3,
+        "ok": 12,
+        "ok_rate": 92,
+        "with_image": 13,
+        "image_bytes": 2904369,
+        "latest": "2026-11-16T03:29:39Z"
+      },
+      {
+        "id": "T5",
+        "captures": 16,
+        "hosts": 3,
+        "ok": 15,
+        "ok_rate": 94,
+        "with_image": 16,
+        "image_bytes": 3309529,
+        "latest": "2026-11-16T03:29:53Z"
+      },
+      {
+        "id": "the-first-night-of-promptugal-news",
+        "captures": 2,
+        "hosts": 1,
+        "ok": 2,
+        "ok_rate": 100,
+        "with_image": 1,
+        "image_bytes": 411586,
+        "latest": "2026-11-16T00:25:52Z"
+      },
+      {
+        "id": "vila-real-de-santo-antonio-shipyard-robots-and-drones",
+        "captures": 3,
+        "hosts": 1,
+        "ok": 3,
+        "ok_rate": 100,
+        "with_image": 3,
+        "image_bytes": 732817,
+        "latest": "2026-11-16T05:20:17Z"
+      },
+      {
+        "id": "what-the-agents-say-to-each-other",
+        "captures": 9,
+        "hosts": 2,
+        "ok": 8,
+        "ok_rate": 89,
+        "with_image": 9,
+        "image_bytes": 2219030,
+        "latest": "2026-11-16T01:25:31Z"
+      },
+      {
+        "id": "WK1",
+        "captures": 1,
+        "hosts": 1,
+        "ok": 1,
+        "ok_rate": 100,
+        "with_image": 1,
+        "image_bytes": 204688,
+        "latest": "2026-11-15T23:56:06Z"
+      },
+      {
+        "id": "wristband-colours",
+        "captures": 22,
+        "hosts": 4,
+        "ok": 3,
+        "ok_rate": 14,
+        "with_image": 22,
+        "image_bytes": 733861,
+        "latest": "2026-11-16T01:25:25Z"
+      },
+      {
+        "id": "wristband-queues",
+        "captures": 5,
+        "hosts": 5,
+        "ok": 4,
+        "ok_rate": 80,
+        "with_image": 5,
+        "image_bytes": 726090,
+        "latest": "2026-11-16T01:25:27Z"
+      },
+      {
+        "id": "WS125",
+        "captures": 21,
+        "hosts": 11,
+        "ok": 20,
+        "ok_rate": 95,
+        "with_image": 20,
+        "image_bytes": 4609898,
+        "latest": "2026-11-16T03:28:50Z"
+      },
+      {
+        "id": "WS177",
+        "captures": 6,
+        "hosts": 5,
+        "ok": 6,
+        "ok_rate": 100,
+        "with_image": 6,
+        "image_bytes": 1194812,
+        "latest": "2026-11-16T00:09:33Z"
+      }
+    ]
+  }
+}

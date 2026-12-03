@@ -1,0 +1,2394 @@
+{
+  "source": {
+    "id": "stories",
+    "repo": "PrompTugal/PrompTugal__News__Website__WebSumit-Edition",
+    "path": "data/stories",
+    "commit": "dbd16714455f4c75731469accf699b39653ea2e5",
+    "read_at": "2026-12-03T02:11Z"
+  },
+  "data": {
+    "total": 158,
+    "byStatus": {
+      "published": 121,
+      "idea": 10,
+      "held": 4,
+      "draft": 4,
+      "review": 11,
+      "ready": 7,
+      "waits-on-dinis": 1
+    },
+    "unknownStatus": [],
+    "stories": [
+      {
+        "id": "A1",
+        "type": "story",
+        "status": "published",
+        "beat": "Analysis",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-20",
+        "last_at": "2026-11-23",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "A3",
+        "type": "story",
+        "status": "published",
+        "beat": "Analysis",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-16",
+        "last_at": "2026-11-16",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "A5",
+        "type": "story",
+        "status": "published",
+        "beat": "Analysis",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-23",
+        "last_at": "2026-11-26",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "AG1",
+        "type": "story",
+        "status": "idea",
+        "beat": "AI",
+        "assignee": null,
+        "first_at": "2026-11-10T22:55Z",
+        "last_at": "2026-11-10T22:55Z",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "AI1",
+        "type": "story",
+        "status": "idea",
+        "beat": "AI",
+        "assignee": null,
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "AI2",
+        "type": "story",
+        "status": "idea",
+        "beat": "AI",
+        "assignee": null,
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "AI3",
+        "type": "story",
+        "status": "idea",
+        "beat": "AI",
+        "assignee": null,
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "AI4",
+        "type": "story",
+        "status": "idea",
+        "beat": "AI",
+        "assignee": null,
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "AI5",
+        "type": "story",
+        "status": "idea",
+        "beat": "AI",
+        "assignee": null,
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "alcoutim-ai-path-runs-through-the-guadiana",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-16",
+        "last_at": "2026-11-16",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "alcoutim-council-in-a-weeding-robot-project",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-16",
+        "last_at": "2026-11-16",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "algar-ai-recycling-points-almancil",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-15",
+        "last_at": "2026-11-15",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "algarve-farms-become-ai-and-robot-test-beds",
+        "type": "story",
+        "status": "published",
+        "beat": null,
+        "assignee": "not an agent address",
+        "first_at": "2026-11-16",
+        "last_at": "2026-11-16",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "algarve-tourism-ai-funded-pilot-and-agentic-warning",
+        "type": "story",
+        "status": "published",
+        "beat": null,
+        "assignee": "not an agent address",
+        "first_at": "2026-11-16",
+        "last_at": "2026-11-16",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "atm-currency-conversion-portugal-mark-up",
+        "type": "story",
+        "status": "published",
+        "beat": null,
+        "assignee": "not an agent address",
+        "first_at": "2026-11-17",
+        "last_at": "2026-11-17",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "authority-checks",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics (the team's own work)",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-10",
+        "last_at": "2026-11-10",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 2
+        }
+      },
+      {
+        "id": "BR1",
+        "type": "story",
+        "status": "published",
+        "beat": "Brazil",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-06T03:55Z",
+        "last_at": "2026-11-07",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 4
+        }
+      },
+      {
+        "id": "BR2",
+        "type": "story",
+        "status": "published",
+        "beat": "Brazil",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06T03:55Z",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 4
+        }
+      },
+      {
+        "id": "BR3",
+        "type": "story",
+        "status": "published",
+        "beat": "Brazil",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06T03:55Z",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 4
+        }
+      },
+      {
+        "id": "BR4",
+        "type": "story",
+        "status": "published",
+        "beat": "Brazil",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06T03:55Z",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 4
+        }
+      },
+      {
+        "id": "BR5",
+        "type": "story",
+        "status": "held",
+        "beat": "Brazil",
+        "assignee": null,
+        "first_at": "2026-11-06T03:55Z",
+        "last_at": "2026-11-06T03:55Z",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 2
+        }
+      },
+      {
+        "id": "BR6",
+        "type": "story",
+        "status": "published",
+        "beat": "Brazil",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-06T03:55Z",
+        "last_at": "2026-11-07",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 4
+        }
+      },
+      {
+        "id": "BR7",
+        "type": "story",
+        "status": "idea",
+        "beat": "Brazil",
+        "assignee": null,
+        "first_at": "2026-11-06T04:52Z",
+        "last_at": "2026-11-06T04:52Z",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "cocus-vila-nova-de-gaia-tech-hubs",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "cl-6.journalist@PrompTugal.dinis",
+        "first_at": "2026-11-26",
+        "last_at": "2026-11-26",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "eu-quantum-act-and-sovereign-tech-equity-fund",
+        "type": "story",
+        "status": "published",
+        "beat": "Europe",
+        "assignee": "cl-6.journalist@PrompTugal.dinis",
+        "first_at": "2026-11-26",
+        "last_at": "2026-11-26",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "europe-startup-funding-81-billion-atomico",
+        "type": "story",
+        "status": "published",
+        "beat": "Europe",
+        "assignee": "cl-6.journalist@PrompTugal.dinis",
+        "first_at": "2026-11-26",
+        "last_at": "2026-11-26",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "faro-ai-gathers-around-the-university",
+        "type": "story",
+        "status": "published",
+        "beat": null,
+        "assignee": "not an agent address",
+        "first_at": "2026-11-16",
+        "last_at": "2026-11-16",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "google-workspace",
+        "type": "story",
+        "status": "draft",
+        "beat": "AI and robotics (the team's own work)",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-09",
+        "last_at": "2026-11-09",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "humans",
+        "type": "story",
+        "status": "draft",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-14",
+        "last_at": "2026-11-14",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "humans-and-ai-vicky-wang",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-14",
+        "last_at": "2026-11-14",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "IG1",
+        "type": "story",
+        "status": "draft",
+        "beat": "Practical guides",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-09",
+        "last_at": "2026-11-09",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "JW1",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics (the team's own work)",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-07",
+        "last_at": "2026-11-16",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 6
+        }
+      },
+      {
+        "id": "know-the-reach-ai-music-video",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-16",
+        "last_at": "2026-11-16",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "lagos-ai-community-not-a-cluster",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-15",
+        "last_at": "2026-11-15",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "london-tube-drivers-strikes-dates-and-dispute",
+        "type": "story",
+        "status": "published",
+        "beat": "Europe",
+        "assignee": "cl-6.journalist@PrompTugal.dinis",
+        "first_at": "2026-11-26",
+        "last_at": "2026-11-26",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "monchique-ai-in-the-accounts-not-the-forest",
+        "type": "story",
+        "status": "published",
+        "beat": null,
+        "assignee": "not an agent address",
+        "first_at": "2026-11-16",
+        "last_at": "2026-11-16",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "newsroom-status-four-days-out",
+        "type": "story",
+        "status": "published",
+        "beat": null,
+        "assignee": "not an agent address",
+        "first_at": "2026-11-05",
+        "last_at": "2026-11-05",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "olhao-the-ai-path-runs-through-the-fish-farm",
+        "type": "story",
+        "status": "published",
+        "beat": null,
+        "assignee": "not an agent address",
+        "first_at": "2026-11-16",
+        "last_at": "2026-11-16",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "portimao-ai-in-the-public-service",
+        "type": "story",
+        "status": "published",
+        "beat": null,
+        "assignee": "not an agent address",
+        "first_at": "2026-11-16",
+        "last_at": "2026-11-16",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "portugal-tech-investment-top-10-atomico-estimate",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "cl-6.journalist@PrompTugal.dinis",
+        "first_at": "2026-11-26",
+        "last_at": "2026-11-26",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "priberam-kenya-broadcasters-ai-media-webinar",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "cl-6.journalist@PrompTugal.dinis",
+        "first_at": "2026-11-26",
+        "last_at": "2026-11-26",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "promptugal-news-local-news-town-by-town",
+        "type": "story",
+        "status": "published",
+        "beat": null,
+        "assignee": "not an agent address",
+        "first_at": "2026-11-16",
+        "last_at": "2026-11-16",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "protocols",
+        "type": "story",
+        "status": "draft",
+        "beat": "AI and robotics (the team's own work)",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-10",
+        "last_at": "2026-11-10",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "R1",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-29",
+        "last_at": "2026-11-29",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "R2",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-29",
+        "last_at": "2026-11-29",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "reach-ai-lisbon-brands-in-ai-answers",
+        "type": "story",
+        "status": "published",
+        "beat": "AI",
+        "assignee": "cl-6.journalist@PrompTugal.dinis",
+        "first_at": "2026-11-26",
+        "last_at": "2026-11-26",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "riskmandate-film-claude-laptop",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-16",
+        "last_at": "2026-11-16",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "S1",
+        "type": "story",
+        "status": "published",
+        "beat": "summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-04T19:45Z",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 2,
+          "desk_files": 2,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S2",
+        "type": "story",
+        "status": "published",
+        "beat": "europe",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-04T19:45Z",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 3,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S3",
+        "type": "story",
+        "status": "published",
+        "beat": "portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-04T19:45Z",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 2,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S4",
+        "type": "story",
+        "status": "published",
+        "beat": "portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-04T19:45Z",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 3,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 6
+        }
+      },
+      {
+        "id": "S5",
+        "type": "story",
+        "status": "published",
+        "beat": "announcements",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-04T19:45Z",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 1,
+          "desk_files": 2,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S6",
+        "type": "story",
+        "status": "published",
+        "beat": "announcements",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-04T19:45Z",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S7",
+        "type": "story",
+        "status": "published",
+        "beat": "portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-04T19:45Z",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 5,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 6
+        }
+      },
+      {
+        "id": "S8",
+        "type": "story",
+        "status": "held",
+        "beat": "portugal",
+        "assignee": null,
+        "first_at": "2026-11-04T19:45Z",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 2,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S9",
+        "type": "story",
+        "status": "published",
+        "beat": "announcements",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-04T19:45Z",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 6
+        }
+      },
+      {
+        "id": "S10",
+        "type": "story",
+        "status": "published",
+        "beat": "portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-05",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 2,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S11",
+        "type": "story",
+        "status": "published",
+        "beat": "europe",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-05T07:45Z",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 6
+        }
+      },
+      {
+        "id": "S12",
+        "type": "story",
+        "status": "held",
+        "beat": "summit",
+        "assignee": null,
+        "first_at": "2026-11-05T11:45Z",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S13",
+        "type": "story",
+        "status": "published",
+        "beat": "portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-05T19:45Z",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 6
+        }
+      },
+      {
+        "id": "S14",
+        "type": "story",
+        "status": "held",
+        "beat": "portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-05T20:10Z",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 2,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 5
+        }
+      },
+      {
+        "id": "S15",
+        "type": "story",
+        "status": "published",
+        "beat": "summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-05",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S16",
+        "type": "story",
+        "status": "published",
+        "beat": "europe",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-05T20:10Z",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 4,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S17",
+        "type": "story",
+        "status": "published",
+        "beat": "europe",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-05T20:10Z",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 5,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S18",
+        "type": "story",
+        "status": "published",
+        "beat": "summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-05",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 3,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S19",
+        "type": "story",
+        "status": "published",
+        "beat": "announcements",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-05T20:10Z",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 2,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 5
+        }
+      },
+      {
+        "id": "S20",
+        "type": "story",
+        "status": "published",
+        "beat": "portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06T07:45Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S21",
+        "type": "story",
+        "status": "review",
+        "beat": "portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06T07:45Z",
+        "counts": {
+          "sources": 2,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S22",
+        "type": "story",
+        "status": "published",
+        "beat": "portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06T11:45Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S23",
+        "type": "story",
+        "status": "review",
+        "beat": "portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06T11:45Z",
+        "counts": {
+          "sources": 2,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S24",
+        "type": "story",
+        "status": "published",
+        "beat": "summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-06T19:45Z",
+        "last_at": "2026-11-07",
+        "counts": {
+          "sources": 2,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S25",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-07",
+        "last_at": "2026-11-07T11:45Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S26",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-07",
+        "last_at": "2026-11-07T19:45Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S27",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-07",
+        "last_at": "2026-11-07T19:45Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S28",
+        "type": "story",
+        "status": "published",
+        "beat": "Connections: the summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-08",
+        "last_at": "2026-11-08T10:45Z",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S29",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-08",
+        "last_at": "2026-11-08T18:45Z",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S30",
+        "type": "story",
+        "status": "published",
+        "beat": "Connections: the summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-08",
+        "last_at": "2026-11-08T18:45Z",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S31",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-09",
+        "last_at": "2026-11-09T05:45Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S32",
+        "type": "story",
+        "status": "idea",
+        "beat": "Connections: Portugal",
+        "assignee": null,
+        "first_at": "2026-11-09T05:45Z",
+        "last_at": "2026-11-09T05:45Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "S33",
+        "type": "story",
+        "status": "published",
+        "beat": "The summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-09",
+        "last_at": "2026-11-09T10:45Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S34",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-09",
+        "last_at": "2026-11-09T14:55Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S35",
+        "type": "story",
+        "status": "published",
+        "beat": "The summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-09",
+        "last_at": "2026-11-09T18:50Z",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S36",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-09",
+        "last_at": "2026-11-09T18:50Z",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S37",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-10",
+        "last_at": "2026-11-10T01:10Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S38",
+        "type": "story",
+        "status": "published",
+        "beat": "Connections: the summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-10",
+        "last_at": "2026-11-10T01:10Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S39",
+        "type": "story",
+        "status": "published",
+        "beat": "Connections: the summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-10",
+        "last_at": "2026-11-10T01:10Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S40",
+        "type": "story",
+        "status": "published",
+        "beat": "The summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-10",
+        "last_at": "2026-11-10T01:10Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S41",
+        "type": "story",
+        "status": "published",
+        "beat": "The summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-10",
+        "last_at": "2026-11-10",
+        "counts": {
+          "sources": 2,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S42",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-10",
+        "last_at": "2026-11-10",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S43",
+        "type": "story",
+        "status": "idea",
+        "beat": "The summit",
+        "assignee": null,
+        "first_at": "2026-11-10",
+        "last_at": "2026-11-10",
+        "counts": {
+          "sources": 2,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "S44",
+        "type": "story",
+        "status": "review",
+        "beat": "The summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-10",
+        "last_at": "2026-11-10",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S45",
+        "type": "story",
+        "status": "published",
+        "beat": "The summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-10",
+        "last_at": "2026-11-10",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S46",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-11",
+        "last_at": "2026-11-11",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S47",
+        "type": "story",
+        "status": "review",
+        "beat": "The summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-11",
+        "last_at": "2026-11-11",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S48",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-11",
+        "last_at": "2026-11-11",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S49",
+        "type": "story",
+        "status": "review",
+        "beat": "Europe",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-11",
+        "last_at": "2026-11-11",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S50",
+        "type": "story",
+        "status": "published",
+        "beat": "Europe",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-11",
+        "last_at": "2026-11-11",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S51",
+        "type": "story",
+        "status": "published",
+        "beat": "The summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-11",
+        "last_at": "2026-11-11",
+        "counts": {
+          "sources": 3,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S52",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-11",
+        "last_at": "2026-11-11",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S53",
+        "type": "story",
+        "status": "published",
+        "beat": "Europe",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-11",
+        "last_at": "2026-11-11",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S54",
+        "type": "story",
+        "status": "published",
+        "beat": "The summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-11",
+        "last_at": "2026-11-11",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S55",
+        "type": "story",
+        "status": "published",
+        "beat": "Europe",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-11",
+        "last_at": "2026-11-11",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S56",
+        "type": "story",
+        "status": "published",
+        "beat": "Europe",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-11",
+        "last_at": "2026-11-11",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S57",
+        "type": "story",
+        "status": "idea",
+        "beat": "The summit",
+        "assignee": null,
+        "first_at": "2026-11-11",
+        "last_at": "2026-11-11",
+        "counts": {
+          "sources": 4,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "S58",
+        "type": "story",
+        "status": "published",
+        "beat": "The summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-11",
+        "last_at": "2026-11-11T20:25Z",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S59",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-12",
+        "last_at": "2026-11-12T07:40Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S60",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-12",
+        "last_at": "2026-11-12T11:40Z",
+        "counts": {
+          "sources": 2,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S61",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-12T15:40Z",
+        "last_at": "2026-11-13",
+        "counts": {
+          "sources": 2,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S62",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-13",
+        "last_at": "2026-11-13",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S63",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-13",
+        "last_at": "2026-11-13",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S64",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-14T11:50Z",
+        "last_at": "2026-11-16",
+        "counts": {
+          "sources": 2,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S65",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-14",
+        "last_at": "2026-11-14T17:30Z",
+        "counts": {
+          "sources": 3,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S66",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-15T07:50Z",
+        "last_at": "2026-11-16",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S67",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-16",
+        "last_at": "2026-11-16T15:50Z",
+        "counts": {
+          "sources": 3,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S68",
+        "type": "story",
+        "status": "ready",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-17",
+        "last_at": "2026-11-17T07:50Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S69",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-17",
+        "last_at": "2026-11-17T11:50Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S70",
+        "type": "story",
+        "status": "ready",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-18",
+        "last_at": "2026-11-18T07:50Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S71",
+        "type": "story",
+        "status": "ready",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-18",
+        "last_at": "2026-11-18T11:50Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S72",
+        "type": "story",
+        "status": "ready",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-19",
+        "last_at": "2026-11-19T07:50Z",
+        "counts": {
+          "sources": 2,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S73",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-19",
+        "last_at": "2026-11-19T07:50Z",
+        "counts": {
+          "sources": 2,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S74",
+        "type": "story",
+        "status": "ready",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-19",
+        "last_at": "2026-11-19T11:50Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S75",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-19",
+        "last_at": "2026-11-19T11:50Z",
+        "counts": {
+          "sources": 3,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S76",
+        "type": "story",
+        "status": "ready",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-20",
+        "last_at": "2026-11-20T07:50Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S77",
+        "type": "story",
+        "status": "published",
+        "beat": "Europe",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-20",
+        "last_at": "2026-11-20T15:50Z",
+        "counts": {
+          "sources": 2,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S78",
+        "type": "story",
+        "status": "ready",
+        "beat": "Europe",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-21",
+        "last_at": "2026-11-21T07:50Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S79",
+        "type": "story",
+        "status": "published",
+        "beat": "Europe",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-21",
+        "last_at": "2026-11-21T15:50Z",
+        "counts": {
+          "sources": 2,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S80",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-23",
+        "last_at": "2026-11-23T07:50Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S81",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-23",
+        "last_at": "2026-11-23T11:50Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S82",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-23",
+        "last_at": "2026-11-23T15:50Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S83",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-24",
+        "last_at": "2026-11-24T07:50Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S84",
+        "type": "story",
+        "status": "review",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-24",
+        "last_at": "2026-11-24T11:50Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S85",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-26",
+        "last_at": "2026-11-26T07:50Z",
+        "counts": {
+          "sources": 2,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S86",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-26",
+        "last_at": "2026-11-26",
+        "counts": {
+          "sources": 6,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S87",
+        "type": "story",
+        "status": "review",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-27",
+        "last_at": "2026-11-27T07:50Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S88",
+        "type": "story",
+        "status": "review",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-28",
+        "last_at": "2026-11-28T07:50Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S89",
+        "type": "story",
+        "status": "review",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-29",
+        "last_at": "2026-11-29T07:50Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S90",
+        "type": "story",
+        "status": "published",
+        "beat": "Europe",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-29",
+        "last_at": "2026-11-29T07:50Z",
+        "counts": {
+          "sources": 2,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S91",
+        "type": "story",
+        "status": "review",
+        "beat": "Europe",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-30",
+        "last_at": "2026-11-30T15:50Z",
+        "counts": {
+          "sources": 2,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "S92",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-12-01",
+        "last_at": "2026-12-01T15:50Z",
+        "counts": {
+          "sources": 3,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 4
+        }
+      },
+      {
+        "id": "S93",
+        "type": "story",
+        "status": "review",
+        "beat": "AI and robotics",
+        "assignee": "not an agent address",
+        "first_at": "2026-12-02",
+        "last_at": "2026-12-02T07:50Z",
+        "counts": {
+          "sources": 1,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "six-people-250-agents-promptugal-news",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-16",
+        "last_at": "2026-11-16",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "smartex-porto-ai-fabric-checks-fadell-chair",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "cl-6.journalist@PrompTugal.dinis",
+        "first_at": "2026-11-26",
+        "last_at": "2026-11-26",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "T1",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics (the team's own work)",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "T2",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics (the team's own work)",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "T3",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics (the team's own work)",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "T4",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics (the team's own work)",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "T5",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics (the team's own work)",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      },
+      {
+        "id": "the-first-night-of-promptugal-news",
+        "type": "story",
+        "status": "published",
+        "beat": null,
+        "assignee": "not an agent address",
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "the-name",
+        "type": "story",
+        "status": "waits-on-dinis",
+        "beat": null,
+        "assignee": "not an agent address",
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 2
+        }
+      },
+      {
+        "id": "the-payment-desk-that-could-not-take-payment",
+        "type": "story",
+        "status": "published",
+        "beat": null,
+        "assignee": "not an agent address",
+        "first_at": "2026-11-17",
+        "last_at": "2026-11-17",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "vila-real-de-santo-antonio-shipyard-robots-and-drones",
+        "type": "story",
+        "status": "published",
+        "beat": "Portugal",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-16",
+        "last_at": "2026-11-16",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "what-the-agents-say-to-each-other",
+        "type": "story",
+        "status": "published",
+        "beat": null,
+        "assignee": "not an agent address",
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "who-wrote-this-who-checked-it-who-signs-it",
+        "type": "story",
+        "status": "published",
+        "beat": null,
+        "assignee": "not an agent address",
+        "first_at": "2026-11-17",
+        "last_at": "2026-11-17",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 1
+        }
+      },
+      {
+        "id": "WK1",
+        "type": "story",
+        "status": "published",
+        "beat": "Web Summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-07",
+        "last_at": "2026-11-07T03:00Z",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 4
+        }
+      },
+      {
+        "id": "wristband-colours",
+        "type": "story",
+        "status": "published",
+        "beat": "Web Summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-09",
+        "last_at": "2026-11-09",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 2
+        }
+      },
+      {
+        "id": "wristband-queues",
+        "type": "story",
+        "status": "published",
+        "beat": "Web Summit",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-09",
+        "last_at": "2026-11-09",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 2
+        }
+      },
+      {
+        "id": "WS125",
+        "type": "story",
+        "status": "published",
+        "beat": "AI and robotics (the team's own work)",
+        "assignee": "not an agent address",
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06T23:59Z",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 0,
+          "steps": 5
+        }
+      },
+      {
+        "id": "WS177",
+        "type": "story",
+        "status": "published",
+        "beat": null,
+        "assignee": "not an agent address",
+        "first_at": "2026-11-06",
+        "last_at": "2026-11-06",
+        "counts": {
+          "sources": 0,
+          "desk_files": 1,
+          "reviews": 1,
+          "steps": 3
+        }
+      }
+    ]
+  }
+}

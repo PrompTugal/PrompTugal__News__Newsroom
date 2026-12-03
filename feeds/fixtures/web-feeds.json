@@ -1,0 +1,4 @@
+[
+  { "id": "stories", "kind": "stories", "fixture_root": "feeds/fixtures/web-repo", "dir": "data/stories", "read_at": "2026-01-05T12:00Z" },
+  { "id": "proof", "kind": "proof", "fixture_root": "feeds/fixtures/web-repo", "captures": "data/query/captures.json", "connections": "data/by-place/connections.json", "stories_dir": "data/stories", "read_at": "2026-01-05T12:00Z" }
+]

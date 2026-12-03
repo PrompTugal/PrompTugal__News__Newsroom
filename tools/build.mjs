@@ -11,14 +11,16 @@ import { page, html, raw, time, badge, esc } from './lib/html.mjs';
 import * as decisions from './feeds/decisions.mjs';
 import * as vaults from './feeds/vaults.mjs';
 import * as agents from './feeds/agents.mjs';
+import * as stories from './feeds/stories.mjs';
+import * as proof from './feeds/proof.mjs';
 import { markdown } from './lib/markdown.mjs';
-import { boardPage, teamPages, homePage, vaultsPage, howItWorksPage } from './pages.mjs';
+import { boardPage, teamPages, homePage, vaultsPage, howItWorksPage, storiesPage, proofPage } from './pages.mjs';
 import { phraseFlags } from './lib/names.mjs';
 import { redact } from './lib/redact.mjs';
 import { execFileSync } from 'node:child_process';
 
 const ROOT = process.env.NEWSROOM_ROOT || join(dirname(new URL(import.meta.url).pathname), '..');
-const FEEDS = { decisions, vaults, agents };
+const FEEDS = { decisions, vaults, agents, stories, proof };
 const READ_AT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z$/;
 const DIR = /^(?!\/)(?!.*\.\.)[A-Za-z0-9_./-]+$/;
 const args = process.argv.slice(2);
@@ -110,6 +112,38 @@ async function loadAgents(f) {
   return { projected, doc: docs.map((d) => d.doc), source: src.label, fixture: src.fixture };
 }
 
+async function readStories(src, dir) {
+  const files = [...src.paths].filter((p) => p.startsWith(dir + '/') && /^[^/]+\/story\.json$/.test(p.slice(dir.length + 1))).sort();
+  if (!files.length) throw new Error(`no story.json under ${dir}`);
+  const docs = [], errs = [];
+  await pool(files, 16, async (path) => {
+    let doc; try { doc = JSON.parse((await src.read(path)).toString('utf8')); } catch { errs.push(`${path}: not JSON`); return; }
+    const e = stories.check(doc, path); if (e.length) errs.push(...e); else docs.push(doc);
+  });
+  if (errs.length) throw new Error(`${errs.length} schema error(s): ${errs.slice(0, 10).join('; ')}`);
+  return docs;
+}
+
+async function loadStories(f) {
+  if (!READ_AT.test(f.read_at || '') || !DIR.test(f.dir || '')) throw new Error(`${f.id}: read_at and dir needed`);
+  const src = source(f);
+  const docs = await readStories(src, f.dir);
+  return { projected: stories.project(docs), doc: docs, source: src.label, fixture: src.fixture };
+}
+
+async function loadProof(f) {
+  if (!READ_AT.test(f.read_at || '')) throw new Error(`${f.id}: read_at must be a UTC time`);
+  for (const k of ['captures', 'connections', 'stories_dir']) if (!DIR.test(f[k] || '')) throw new Error(`${f.id}: ${k} must be a plain path`);
+  const src = source(f);
+  const read = async (p) => { if (!src.paths.has(p)) throw new Error(`${f.id}: ${p} is not in the source`); return JSON.parse((await src.read(p)).toString('utf8')); };
+  const caps = await read(f.captures), conn = await read(f.connections);
+  const errs = proof.check(caps, conn);
+  if (errs.length) throw new Error(`${f.id}: schema error(s): ${errs.slice(0, 10).join('; ')}`);
+  const docs = await readStories(src, f.stories_dir);
+  const slugToStory = new Map(docs.filter((d) => !stories.isWithdrawn(d.status)).map((d) => [stories.articleSlug(d), d.id]).filter(([s]) => s));
+  return { projected: proof.project(caps, conn, slugToStory), doc: null, source: { ...src.label, path: f.captures.replace(/\/[^/]+$/, '') === f.connections.replace(/\/[^/]+$/, '') ? f.captures.replace(/\/[^/]+$/, '') : 'data' }, fixture: src.fixture };
+}
+
 // ---------- Pages ----------
 const shell = (o) => page({ ...o, builtAt, config });
 const counts = (items) => `<ul class="counts">\n${items.map(([n, label]) => html`  <li><span class="n">${n}</span> <span class="label">${label}</span></li>`).join('\n')}\n</ul>`;
@@ -189,18 +223,18 @@ if (!Array.isArray(feeds)) fail(`${feedsFile} must be a list`);
 const built = {};
 const flags = [];
 for (const f of feeds) {
-  const loader = { dir: loadDir, file: loadFile, agents: loadAgents }[f.kind];
+  const loader = { dir: loadDir, file: loadFile, agents: loadAgents, stories: loadStories, proof: loadProof }[f.kind];
   if (!FEEDS[f.id] || !loader) fail(`${f.id}: unknown feed or kind`);
   let r;
   try { r = await loader(f); } catch (e) { fail(e.message); }
   const allowed = readJson('feeds/names-allow.json');
-  flags.push(...FEEDS[f.id].nameFlags(f.kind === 'dir' ? r.rows : r.doc, allowed).map((x) => ({ feed: f.id, ...x })));
+  flags.push(...FEEDS[f.id].nameFlags(f.kind === 'dir' ? r.rows : (r.doc || []), allowed).map((x) => ({ feed: f.id, ...x })));
   if (r.howto) flags.push(...phraseFlags([['howto', r.howto.replace(/```[\s\S]*?```/g, '')]], allowed).map((x) => ({ feed: f.id, ...x })));
   out(`site/data/${f.id}.json`, JSON.stringify({ source: r.source, data: r.projected }, null, 2) + '\n');
   built[f.id] = { projected: r.projected, source: r.source };
-  for (const w of r.projected.unknownStatus || []) console.log(`build: ${f.id}: status word not yet mapped: "${w}" (counted as open)`);
+  for (const w of r.projected.unknownStatus || []) console.log(`build: ${f.id}: status word not yet mapped: "${w}"`);
   built[f.id].howto = r.howto;
-  console.log(`build: ${f.id} ok${r.projected.refused ? `, ${r.projected.total} records, ${r.projected.refused.length} refused` : r.projected.total !== undefined ? `, ${r.projected.total} agents` : ''} (${r.fixture ? 'fixture ' + r.source.fixture : (r.source.repo || 'this repository') + '@' + r.source.commit.slice(0, 7)})`);
+  console.log(`build: ${f.id} ok${r.projected.refused ? `, ${r.projected.total} records, ${r.projected.refused.length} refused` : r.projected.total !== undefined ? `, ${r.projected.total} items` : ''} (${r.fixture ? 'fixture ' + r.source.fixture : (r.source.repo || 'this repository') + '@' + r.source.commit.slice(0, 7)})`);
 }
 
 if (built.decisions) decisionsPages(built.decisions.projected, built.decisions.source);
@@ -213,10 +247,12 @@ if (built.agents) {
   out('site/board.html', boardPage(built.agents.projected, built.agents.source, shell));
   for (const [path, body] of teamPages(built.agents.projected, built.agents.source, shell)) out(`site/${path}`, body);
 }
-const fed = { 'vaults.html': built.vaults, 'board.html': built.agents, 'team/index.html': built.agents };
+if (built.stories) out('site/stories.html', storiesPage(built.stories.projected, built.stories.source, shell, { proofIds: new Set((built.proof?.projected.stories || []).map((x) => x.id)) }));
+if (built.proof) out('site/proof.html', proofPage(built.proof.projected, built.proof.source, shell));
+const fed = { 'vaults.html': built.vaults, 'board.html': built.agents, 'team/index.html': built.agents, 'stories.html': built.stories, 'proof.html': built.proof };
 for (const [path, title] of PLACEHOLDERS.filter(([p]) => !fed[p])) out(`site/${path}`, shell({ path, title, crumbs: [['index.html', 'Home']], body: '  <p>No feed yet.</p>' }));
 out('site/how-it-works.html', howItWorksPage({ decisionsSource: built.decisions?.source, config }, shell));
-out('site/index.html', homePage({ agents: built.agents?.projected, decisions: built.decisions?.projected, vaults: built.vaults?.projected, sources: Object.values(built).map((b) => b.source) }, shell));
+out('site/index.html', homePage({ agents: built.agents?.projected, decisions: built.decisions?.projected, vaults: built.vaults?.projected, stories: built.stories?.projected, proof: built.proof?.projected, sources: Object.values(built).map((b) => b.source) }, shell));
 
 out('review/names.json', JSON.stringify(flags, null, 2) + '\n');
 if (flags.length) {

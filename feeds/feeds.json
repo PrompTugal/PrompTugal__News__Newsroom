@@ -8,5 +8,23 @@
     "signer_key": "site/keys/cl-6.decisions.json",
     "sig_namespace": "sovereignwebsite-decision",
     "read_at": "2026-12-03T01:56Z"
+  },
+  {
+    "id": "stories",
+    "kind": "stories",
+    "repo": "PrompTugal/PrompTugal__News__Website__WebSumit-Edition",
+    "dir": "data/stories",
+    "commit": "dbd16714455f4c75731469accf699b39653ea2e5",
+    "read_at": "2026-12-03T02:11Z"
+  },
+  {
+    "id": "proof",
+    "kind": "proof",
+    "repo": "PrompTugal/PrompTugal__News__Website__WebSumit-Edition",
+    "captures": "data/query/captures.json",
+    "connections": "data/by-place/connections.json",
+    "stories_dir": "data/stories",
+    "commit": "dbd16714455f4c75731469accf699b39653ea2e5",
+    "read_at": "2026-12-03T02:11Z"
   }
 ]
