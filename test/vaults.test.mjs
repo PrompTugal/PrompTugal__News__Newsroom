@@ -45,14 +45,18 @@ test('name check: overlapping pairs, same line only, no repeats', () => {
 });
 
 test('vaults page: empty list, custodians only when the file names them', async () => {
-  const { vaultsPage } = await import('../tools/pages.mjs');
+  const { vaultsPage, setTeam } = await import('../tools/pages.mjs');
   const { page } = await import('../tools/lib/html.mjs');
   const shell = (o) => page({ ...o, config: {} });
   const base = { ...project(doc()), vaults: [] };
+  setTeam([]);
+  assert.match(vaultsPage({ ...base, custody: 'custodians cl-6.vault and cl-6.maestro; x' }, { id: 'vaults', fixture: 'f' }, shell, { howto: null }), /Custodians<\/dt><dd><span class="mono"[^>]*>cl-6\.vault<\/span>/, 'no team page, no link');
+  setTeam(['cl-6.vault', 'cl-6.maestro']);
   const h = vaultsPage({ ...base, custody: 'custodians cl-6.vault and cl-6.maestro; rules elsewhere' }, { id: 'vaults', fixture: 'f', read_at: '2026-01-01T00:00Z' }, shell, { howto: null });
   assert.match(h, /<p class="empty">No vaults yet\.<\/p>/);
   assert.match(h, /Custodians<\/dt><dd><a class="mono" href="team\/cl-6\.vault\.html"[^>]*>cl-6\.vault<\/a>, <a class="mono" href="team\/cl-6\.maestro\.html"/);
   assert.doesNotMatch(vaultsPage({ ...base, custody: 'kept by someone' }, { id: 'vaults', fixture: 'f' }, shell, { howto: null }), /Custodians/);
+  setTeam([]);
 });
 
 test('vaults: a read key appears only when every condition holds, on both pages', async () => {

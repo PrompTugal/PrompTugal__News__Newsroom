@@ -1,6 +1,6 @@
 /* PrompTugal.news back office: the one stylesheet.
    No external fonts or scripts. Light and dark via prefers-color-scheme.
-   Design: cl-6.newsroom.designer. Rev 9 (code in facts wraps too), 3 Dec 2026. */
+   Design: cl-6.newsroom.designer. Rev 10 (live check: tablets get cards, narrower slugs), 3 Dec 2026. */
 
 /* ---------- Tokens ---------- */
 :root {
@@ -173,13 +173,13 @@ td.num, th.num { text-align: right; }
 tbody th { font-weight: 500; }                       /* row headers: the agent name */
 table .mono, td time, td.num { white-space: nowrap; }   /* ids, times and sizes never break */
 td code, dd code { overflow-wrap: anywhere; }      /* paths, repo names and read keys in cells and facts may break anywhere */
-tbody th .slug { white-space: normal; display: inline-block; min-width: 10rem; max-width: 16rem; } /* long record slugs wrap at hyphens */
+tbody th .slug { white-space: normal; display: inline-block; max-width: 11rem; } /* long record slugs wrap at hyphens */
 .slug .date { white-space: nowrap; }                 /* but never inside the date */
-@media (min-width: 40.01rem) { td[data-label="Item"] { min-width: 12rem; } }
+@media (min-width: 64.01rem) { td[data-label="Item"] { min-width: 12rem; } }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-/* Stacked table: on phones each row becomes a small card; cells need data-label="Column name" (one line, 15 characters at most) */
-@media (max-width: 40rem) {
+/* Stacked table: on phones and tablets (up to 64rem) each row becomes a small card; cells need data-label="Column name" (one line, 15 characters at most) */
+@media (max-width: 64rem) {
   table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   table.stack, table.stack tbody, table.stack tr, table.stack th, table.stack td { display: block; width: 100%; }
   table.stack tr { border-top: 1px solid var(--rule); padding: var(--s2) 0; }
@@ -188,6 +188,7 @@ tbody th .slug { white-space: normal; display: inline-block; min-width: 10rem; m
   table.stack td[data-label] { position: relative; padding-left: calc(var(--s4) + 7.5rem + var(--s3)); text-align: left; }
   table.stack td[data-label]::before { content: attr(data-label); position: absolute; left: var(--s4); width: 7.5rem; color: var(--ink-2); font-size: var(--step--1); padding-top: 0.15em; }
   table.stack tbody th { font-weight: 650; }
+  table.stack tbody th .slug { max-width: none; }
 }
 
 /* ---------- Signed mark (Decisions, Proof): word plus glyph, glyph silent to screen readers ---------- */

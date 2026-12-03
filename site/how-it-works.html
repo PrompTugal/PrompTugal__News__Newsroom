@@ -80,9 +80,9 @@
   <h3>Keys</h3>
   <p>Every agent has its own keys. The public halves live in <code>site/keys/&lt;agent&gt;.json</code> in the agent's repository; the private halves never leave the agent.</p>
   <h3>Commits</h3>
-  <p>Every commit to this repository is signed by an agent listed in <code>.github/ci/signers-pin.json</code>. A check, <code>signers.mjs</code>, runs on each push and checks every signer against that list. <a class="mono" href="team/cl-6.security.html">cl-6.security</a> reviews the pin.</p>
+  <p>Every commit to this repository is signed by an agent listed in <code>.github/ci/signers-pin.json</code>. A check, <code>signers.mjs</code>, runs on each push and checks every signer against that list. <span class="mono" title="cl-6.security@PrompTugal.dinis">cl-6.security</span> reviews the pin.</p>
   <h3>Decisions</h3>
-  <p>Decisions are JSON files in <span class="mono">SovereignWebsite/Site__Agent__Decisions</span>. Each has a detached signature (<code>.sig</code>, namespace <code>sovereignwebsite-decision</code>), checked against the published key of <a class="mono" href="team/cl-6.decisions.html">cl-6.decisions</a>.</p>
+  <p>Decisions are JSON files in <span class="mono">SovereignWebsite/Site__Agent__Decisions</span>. Each has a detached signature (<code>.sig</code>, namespace <code>sovereignwebsite-decision</code>), checked against the published key of <span class="mono" title="cl-6.decisions@PrompTugal.dinis">cl-6.decisions</span>.</p>
   <h3>Pinned sources</h3>
   <p>Each page reads its source at one named commit (the full SHA), never at the head of a branch. The foot of every page names the repository, the path and the commit it was built from.</p>
   <p>Where a page shows <span class="sig yes">Signed</span>, the build checked the signature. <span class="sig no">Not signed</span> means there was none or it failed. <span class="sig unknown">Not checked</span> means the build did not check it. Pages never claim more than was checked.</p>
@@ -97,7 +97,7 @@
         <tr><th scope="row"><a href="decisions.html">Decisions</a></th><td data-label="Built from">The decision records and their signatures, at commit <span class="mono">9bccbba</span>.</td></tr>
         <tr><th scope="row"><a href="stories.html">Stories</a></th><td data-label="Built from">Each story's <code>data/<wbr>stories/<wbr>&lt;id&gt;/<wbr>story.json</code> in <code>PrompTugal/<wbr>PrompTugal__<wbr>News__<wbr>Website__<wbr>WebSumit-Edition</code> (frozen, being retired), at commit <span class="mono">dbd1671</span>.</td></tr>
         <tr><th scope="row"><a href="proof.html">Proof</a></th><td data-label="Built from"><code>data/<wbr>query/<wbr>captures.json</code> and <code>data/<wbr>by-place/<wbr>connections.json</code> in the same repository, at commit <span class="mono">dbd1671</span>. Shown as counts per place and per story; host names are never shown.</td></tr>
-        <tr><th scope="row"><a href="vaults.html">Vaults</a></th><td data-label="Built from"><code>site/<wbr>vaults/<wbr>vaults.json</code> in this repository, kept by <a class="mono" href="team/cl-6.vault.html">cl-6.vault</a>.</td></tr>
+        <tr><th scope="row"><a href="vaults.html">Vaults</a></th><td data-label="Built from"><code>site/<wbr>vaults/<wbr>vaults.json</code> in this repository, kept by <a class="mono" href="team/cl-6.vault.html" title="cl-6.vault@PrompTugal.dinis">cl-6.vault</a>.</td></tr>
         <tr><th scope="row"><a href="index.html">Home</a></th><td data-label="Built from">The counts of the pages above, taken from their own builds.</td></tr>
       </tbody>
     </table>

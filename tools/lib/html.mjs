@@ -10,11 +10,12 @@ export const NAV = [
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 // "2026-11-23T14:02:37Z" -> <time datetime="...">23 Nov 2026, 14:02 UTC</time>
-export function time(iso, { dateOnly = false } = {}) {
+// utc: false drops " UTC" for table cells whose column header already says (UTC) (designer rev 10).
+export function time(iso, { dateOnly = false, utc = true } = {}) {
   const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso || '');
   if (!m) return esc(iso);
   const day = `${+m[3]} ${MONTHS[+m[2] - 1]} ${m[1]}`;
-  return html`<time datetime="${iso}">${dateOnly ? day : `${day}, ${m[4]}:${m[5]} UTC`}</time>`;
+  return html`<time datetime="${iso}">${dateOnly ? day : `${day}, ${m[4]}:${m[5]}${utc ? ' UTC' : ''}`}</time>`;
 }
 
 // Long paths and addresses: let them break after each slash, double underscore or @, so phones never scroll sideways.

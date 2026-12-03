@@ -14,7 +14,7 @@ import * as agents from './feeds/agents.mjs';
 import * as stories from './feeds/stories.mjs';
 import * as proof from './feeds/proof.mjs';
 import { markdown } from './lib/markdown.mjs';
-import { boardPage, teamPages, homePage, vaultsPage, vaultPages, howItWorksPage, storiesPage, proofPage } from './pages.mjs';
+import { setTeam, boardPage, teamPages, homePage, vaultsPage, vaultPages, howItWorksPage, storiesPage, proofPage } from './pages.mjs';
 import { phraseFlags } from './lib/names.mjs';
 import { redact } from './lib/redact.mjs';
 import { execFileSync } from 'node:child_process';
@@ -161,7 +161,7 @@ function decisionsPages(p, source) {
         <td data-label="Item">${raw(wbr(r.item))}</td>
         <td data-label="Kind"><a href="${up}decisions/kind-${r.kind}.html">${r.kind}</a></td>
         <td data-label="Status">${raw(status(r.status))}</td>
-        <td data-label="At (UTC)">${raw(time(r.at))}</td>
+        <td data-label="At (UTC)">${raw(time(r.at, { utc: false }))}</td>
         <td data-label="Signed">${raw(sig(r))}</td>
         <td data-label="Record">${raw(r.link ? html`<a class="mono" href="${r.link}">${r.link.split('/blob/')[1].slice(0, 7)}</a>` : 'none')}</td>
       </tr>`;
@@ -237,6 +237,7 @@ for (const f of feeds) {
   console.log(`build: ${f.id} ok${r.projected.refused ? `, ${r.projected.total} records, ${r.projected.refused.length} refused` : r.projected.total !== undefined ? `, ${r.projected.total} items` : ''} (${r.fixture ? 'fixture ' + r.source.fixture : (r.source.repo || 'this repository') + '@' + r.source.commit.slice(0, 7)})`);
 }
 
+setTeam(built.agents ? built.agents.projected.agents.map((a) => a.short) : []);
 if (built.decisions) decisionsPages(built.decisions.projected, built.decisions.source);
 if (built.vaults) {
   out('site/vaults.html', vaultsPage(built.vaults.projected, built.vaults.source, shell, { howto: built.vaults.howto }));

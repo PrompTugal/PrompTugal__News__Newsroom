@@ -3,8 +3,16 @@ import { html, raw, esc, time, badge, wbr } from './lib/html.mjs';
 import { STATES } from './feeds/agents.mjs';
 import { STATUS as STORY_STATUS } from './feeds/stories.mjs';
 
+// Agents with a built team page (set by the build). An agent id links to team/<id>.html only when that page
+// exists; otherwise it shows as plain mono text (designer, live check 11:05Z).
+let TEAM = new Set();
+export const setTeam = (shorts) => { TEAM = new Set(shorts); };
+const shortOf = (id) => String(id || '').replace(/@PrompTugal\.dinis$/, '');
+export const agentRef = (id, up = '') => { const s = shortOf(id); return TEAM.has(s) ? html`<a class="mono" href="${up}team/${s}.html" title="${id}">${s}</a>` : html`<span class="mono" title="${id}">${s}</span>`; };
+const cell = (t) => time(t, { utc: false }); // a time inside a table cell under a "(UTC)" header
+
 const state = (s) => { const [cls, word] = STATES[s] || STATES.unknown; return badge(cls, word); };
-const wake = (t, up = '') => (t ? time(t) : 'not published');
+const wake = (t, { inCell = false } = {}) => (t ? (inCell ? cell(t) : time(t)) : 'not published');
 const agentLink = (a, up) => html`<a class="mono" href="${up}team/${a.short}.html">${a.short}</a>`;
 
 const KEY = `  <h2 id="key">What the states mean</h2>
@@ -26,7 +34,7 @@ export function boardPage(p, source, shell) {
           <th scope="row">${raw(agentLink(a, ''))}</th>
           <td data-label="Role">${a.role}</td>
           <td data-label="State">${raw(state(a.state))}</td>
-          <td data-label="Last wake (UTC)">${raw(wake(a.last_wake))}</td>
+          <td data-label="Last wake (UTC)">${raw(wake(a.last_wake, { inCell: true }))}</td>
         </tr>`).join('\n');
     return html`  <section id="cell-${cell}" aria-labelledby="h-cell-${cell}">
     <h2 id="h-cell-${cell}">Cell: ${cell}</h2>
@@ -66,7 +74,7 @@ export function teamPages(p, source, shell) {
         <td data-label="Role">${a.role}</td>
         <td data-label="Cell"><a href="../board.html#cell-${a.cell}">${a.cell}</a></td>
         <td data-label="State">${raw(state(a.state))}</td>
-        <td data-label="Last wake (UTC)">${raw(wake(a.last_wake))}</td>
+        <td data-label="Last wake (UTC)">${raw(wake(a.last_wake, { inCell: true }))}</td>
       </tr>`).join('\n');
   const pages = [['team/index.html', shell({ path: 'team/index.html', title: 'Team', crumbs: [['index.html', 'Home']], sources: [source],
     description: 'Back office team list: every agent with role, cell, state and last wake.', body: `  <p class="lead">Every agent, A to Z. Open an agent for its role, counts and links; see the <a href="../board.html">Board</a> for the same agents grouped by cell.</p>
@@ -124,12 +132,12 @@ export function homePage({ agents: ag, decisions: d, vaults: v, stories: st, pro
   const blocked = (ag ? ag.agents.filter((a) => a.state === 'blocked') : []).map((a) => ({ since: a.last_wake || '', row: html`      <tr>
         <th scope="row">${raw(badge('stop', 'Blocked'))}</th>
         <td data-label="Item"><a class="mono" href="team/${a.short}.html">${a.short}</a></td>
-        <td data-label="Since (UTC)">${raw(a.last_wake ? time(a.last_wake) : 'not published')}</td>
+        <td data-label="Since (UTC)">${raw(a.last_wake ? cell(a.last_wake) : 'not published')}</td>
       </tr>` })).sort(newest).slice(0, 5);
   const open = (d ? d.open : []).map((r) => ({ since: r.at, row: html`      <tr>
         <th scope="row">${raw(badge('wait', 'Open'))}</th>
         <td data-label="Item"><a href="decisions.html#d-${r.id}">${raw(wbr(r.item))}</a></td>
-        <td data-label="Since (UTC)">${raw(time(r.at))}</td>
+        <td data-label="Since (UTC)">${raw(cell(r.at))}</td>
       </tr>` })).sort(newest).slice(0, 5);
   const attention = blocked.length + open.length ? `  <div class="table-scroll">
     <table class="stack">
@@ -165,7 +173,7 @@ ${attention}
 
 // ---------- Vaults (designer rev 7) ----------
 const shortId = (id) => String(id || '').replace(/@PrompTugal\.dinis$/, '');
-const agentA = (id) => html`<a class="mono" href="team/${shortId(id)}.html" title="${id}">${shortId(id)}</a>`;
+const agentA = (id) => agentRef(id);
 // Size: 1000-based, one decimal, exact bytes in title.
 export function sizeHtml(b) {
   if (b === null || b === undefined) return 'not yet measured';
@@ -188,7 +196,7 @@ export function vaultsPage(v, source, shell, { howto }) {
           <td data-label="Purpose">${x.purpose}</td>
           <td data-label="Owner">${raw(x.owner_agent ? agentA(x.owner_agent) : 'no owner yet')}</td>
           <td data-label="Size" class="num">${raw(sizeHtml(x.size_bytes))}</td>
-          <td data-label="Checked (UTC)">${raw(x.last_checked ? time(x.last_checked) : 'not yet checked')}</td>
+          <td data-label="Checked (UTC)">${raw(x.last_checked ? cell(x.last_checked) : 'not yet checked')}</td>
           <td data-label="Health">${raw(badge(healthClass(x.health), x.health || 'not yet checked'))}</td>
           <td data-label="Read key">${raw(keyCell(v, x))}</td>
         </tr>`).join('\n');
@@ -245,7 +253,7 @@ export function vaultPages(v, source, shell) {
     description: html`Vault ${x.id}: purpose, owner, size, last check, health and read key.`, body: html`  <p class="lead">${x.purpose}</p>
   <dl class="facts">
     <dt>ID</dt><dd><span class="mono">${x.id}</span></dd>
-    <dt>Owner</dt><dd>${raw(x.owner_agent ? html`<a class="mono" href="../team/${shortId(x.owner_agent)}.html" title="${x.owner_agent}">${shortId(x.owner_agent)}</a>` : 'no owner yet')}</dd>
+    <dt>Owner</dt><dd>${raw(x.owner_agent ? agentRef(x.owner_agent, '../') : 'no owner yet')}</dd>
     <dt>Size</dt><dd>${raw(sizeHtml(x.size_bytes))}</dd>
     <dt>Last checked</dt><dd>${raw(x.last_checked ? time(x.last_checked) : 'not yet checked')}</dd>
     <dt>Health</dt><dd>${raw(badge(healthClass(x.health), x.health || 'not yet checked'))}</dd>
@@ -316,9 +324,9 @@ export function howItWorksPage({ decisionsSource, storiesSource, proofSource, co
   <h3>Keys</h3>
   <p>Every agent has its own keys. The public halves live in <code>site/keys/&lt;agent&gt;.json</code> in the agent's repository; the private halves never leave the agent.</p>
   <h3>Commits</h3>
-  <p>Every commit to this repository is signed by an agent listed in <code>.github/ci/signers-pin.json</code>. A check, <code>signers.mjs</code>, runs on each push and checks every signer against that list. <a class="mono" href="team/cl-6.security.html">cl-6.security</a> reviews the pin.</p>
+  <p>Every commit to this repository is signed by an agent listed in <code>.github/ci/signers-pin.json</code>. A check, <code>signers.mjs</code>, runs on each push and checks every signer against that list. ${agentRef('cl-6.security@PrompTugal.dinis')} reviews the pin.</p>
   <h3>Decisions</h3>
-  <p>Decisions are JSON files in <span class="mono">SovereignWebsite/Site__Agent__Decisions</span>. Each has a detached signature (<code>.sig</code>, namespace <code>sovereignwebsite-decision</code>), checked against the published key of <a class="mono" href="team/cl-6.decisions.html">cl-6.decisions</a>.</p>
+  <p>Decisions are JSON files in <span class="mono">SovereignWebsite/Site__Agent__Decisions</span>. Each has a detached signature (<code>.sig</code>, namespace <code>sovereignwebsite-decision</code>), checked against the published key of ${agentRef('cl-6.decisions@PrompTugal.dinis')}.</p>
   <h3>Pinned sources</h3>
   <p>Each page reads its source at one named commit (the full SHA), never at the head of a branch. The foot of every page names the repository, the path and the commit it was built from.</p>
   <p>Where a page shows <span class="sig yes">Signed</span>, the build checked the signature. <span class="sig no">Not signed</span> means there was none or it failed. <span class="sig unknown">Not checked</span> means the build did not check it. Pages never claim more than was checked.</p>
@@ -333,7 +341,7 @@ export function howItWorksPage({ decisionsSource, storiesSource, proofSource, co
         <tr><th scope="row"><a href="decisions.html">Decisions</a></th><td data-label="Built from">The decision records and their signatures${dc}.</td></tr>
 ${storiesRow(storiesSource)}
 ${proofRow(proofSource)}
-        <tr><th scope="row"><a href="vaults.html">Vaults</a></th><td data-label="Built from"><code>site/<wbr>vaults/<wbr>vaults.json</code> in this repository, kept by <a class="mono" href="team/cl-6.vault.html">cl-6.vault</a>.</td></tr>
+        <tr><th scope="row"><a href="vaults.html">Vaults</a></th><td data-label="Built from"><code>site/<wbr>vaults/<wbr>vaults.json</code> in this repository, kept by ${agentRef('cl-6.vault@PrompTugal.dinis')}.</td></tr>
         <tr><th scope="row"><a href="index.html">Home</a></th><td data-label="Built from">The counts of the pages above, taken from their own builds.</td></tr>
       </tbody>
     </table>
@@ -346,6 +354,8 @@ ${proofRow(proofSource)}
 
 // ---------- Stories and Proof (no designer template yet: built from the shared components) ----------
 const storyState = (s) => { const [cls, word] = STORY_STATUS[s] || ['idle unknown', s]; return badge(cls, word); };
+// "20 Nov 2026 to 23 Nov 2026", or one date when both fall on the same day (designer, live check 11:05Z).
+const dates = (a, b) => { if (!a && !b) return 'not published'; if (!a || !b || a.slice(0, 10) === b.slice(0, 10)) return day(a || b); return `${day(a)} to ${day(b)}`; };
 const day = (t) => (t ? time(t.length === 10 ? `${t}T00:00Z` : t, { dateOnly: true }) : 'not published');
 
 export function storiesPage(p, source, shell, { proofIds = new Set() } = {}) {
@@ -355,14 +365,13 @@ export function storiesPage(p, source, shell, { proofIds = new Set() } = {}) {
   const rows = p.stories.map((s) => s.withdrawn ? html`        <tr id="s-${s.id}">
           <th scope="row"><span class="mono slug">${s.id}</span></th>
           <td data-label="Status">${raw(badge('idle', s.status))}</td>
-          <td data-label="Beat"></td><td data-label="Assignee"></td><td data-label="First (UTC)"></td><td data-label="Last (UTC)"></td><td data-label="Sources" class="num"></td><td data-label="Reviews" class="num"></td><td data-label="Proof"></td>
+          <td data-label="Beat"></td><td data-label="Assignee"></td><td data-label="Dates (UTC)"></td><td data-label="Sources" class="num"></td><td data-label="Reviews" class="num"></td><td data-label="Proof"></td>
         </tr>` : html`        <tr id="s-${s.id}">
           <th scope="row"><span class="mono slug">${s.id}</span></th>
           <td data-label="Status">${raw(storyState(s.status))}</td>
           <td data-label="Beat">${s.beat || 'none'}</td>
-          <td data-label="Assignee">${raw(s.assignee && s.assignee.endsWith('@PrompTugal.dinis') ? html`<a class="mono" href="team/${s.assignee.replace(/@.*/, '')}.html">${s.assignee.replace(/@.*/, '')}</a>` : esc(s.assignee || 'none'))}</td>
-          <td data-label="First (UTC)">${raw(day(s.first_at))}</td>
-          <td data-label="Last (UTC)">${raw(day(s.last_at))}</td>
+          <td data-label="Assignee">${raw(s.assignee && s.assignee.endsWith('@PrompTugal.dinis') ? agentRef(s.assignee) : esc(s.assignee || 'none'))}</td>
+          <td data-label="Dates (UTC)">${raw(dates(s.first_at, s.last_at))}</td>
           <td data-label="Sources" class="num">${s.counts.sources}</td>
           <td data-label="Reviews" class="num">${s.counts.reviews}</td>
           <td data-label="Proof">${raw(proofIds.has(s.id) ? html`<a href="proof.html#p-${s.id}">captures</a>` : 'none')}</td>
@@ -377,7 +386,7 @@ ${tiles}
   <div class="table-scroll">
     <table class="stack">
       <caption class="visually-hidden">Stories</caption>
-      <thead><tr><th scope="col">ID</th><th scope="col">Status</th><th scope="col">Beat</th><th scope="col">Assignee</th><th scope="col">First (UTC)</th><th scope="col">Last (UTC)</th><th scope="col" class="num">Sources</th><th scope="col" class="num">Reviews</th><th scope="col">Proof</th></tr></thead>
+      <thead><tr><th scope="col">ID</th><th scope="col">Status</th><th scope="col">Beat</th><th scope="col">Assignee</th><th scope="col">Dates (UTC)</th><th scope="col" class="num">Sources</th><th scope="col" class="num">Reviews</th><th scope="col">Proof</th></tr></thead>
       <tbody>
 ${rows}
       </tbody>
@@ -393,7 +402,7 @@ export function proofPage(p, source, shell) {
           <td data-label="Captures" class="num">${x.captures}</td>
           <td data-label="Hosts" class="num">${x.hosts}</td>
           <td data-label="OK" class="num">${pct(x.ok_rate)}</td>
-          <td data-label="Latest (UTC)">${raw(x.latest ? time(x.latest) : 'none')}</td>
+          <td data-label="Latest (UTC)">${raw(x.latest ? cell(x.latest) : 'none')}</td>
           <td data-label="Connections" class="num">${x.links}</td>
         </tr>`).join('\n');
   const storyRows = p.stories.map((x) => html`        <tr id="p-${x.id}">
@@ -401,7 +410,7 @@ export function proofPage(p, source, shell) {
           <td data-label="Captures" class="num">${x.captures}</td>
           <td data-label="Hosts" class="num">${x.hosts}</td>
           <td data-label="OK" class="num">${pct(x.ok_rate)}</td>
-          <td data-label="Latest (UTC)">${raw(x.latest ? time(x.latest) : 'none')}</td>
+          <td data-label="Latest (UTC)">${raw(x.latest ? cell(x.latest) : 'none')}</td>
         </tr>`).join('\n');
   const table = (caption, head, rows) => rows ? `  <div class="table-scroll">
     <table class="stack">
