@@ -22,7 +22,7 @@ export const wbr = (s) => esc(s).replace(/(\/|__)/g, '$1<wbr>');
 
 export const badge = (cls, word) => html`<span class="state ${cls}">${word}</span>`;
 
-export function page({ path, title, description = '', crumbs = [], body, sources = [], builtAt, config = {} }) {
+export function page({ path, title, documentTitle = null, description = '', crumbs = [], body, sources = [], builtAt, config = {} }) {
   const depth = path.split('/').length - 1;
   const up = '../'.repeat(depth);
   const current = path.startsWith('team/') ? 'team/index.html' : path.startsWith('decisions/') ? 'decisions.html' : path.startsWith('vaults/') ? 'vaults.html' : path;
@@ -43,7 +43,7 @@ export function page({ path, title, description = '', crumbs = [], body, sources
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} · PrompTugal back office</title>
+<title>${esc(documentTitle || `${title} · PrompTugal back office`)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="${up}assets/site.css">

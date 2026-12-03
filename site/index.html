@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Back office · PrompTugal back office</title>
-<meta name="description" content="The back office of PrompTugal.news.">
+<title>PrompTugal back office</title>
+<meta name="description" content="The PrompTugal.news back office: what the team is doing, its decisions, stories, proof and vaults.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -35,17 +35,65 @@
 
 <main id="main" class="wrap">
   <h1>Back office</h1>
-  <p class="lead">The working pages behind PrompTugal.news.</p>
-  <ul class="links">
-    <li><a href="decisions.html">Decisions</a>: 58 signed records, 9 open</li>
-    <li><a href="board.html">Board</a>: no feed yet</li>
-    <li><a href="team/index.html">Team</a>: no feed yet</li>
-    <li><a href="stories.html">Stories</a>: no feed yet</li>
-    <li><a href="proof.html">Proof</a>: no feed yet</li>
-    <li><a href="vaults.html">Vaults</a>: no feed yet</li>
-    <li><a href="how-it-works.html">How it works</a></li>
+  <p class="lead">Working pages for the PrompTugal.news team: who is doing what, what has been decided, and how each story was made. Built from the repository.</p>
+
+  <h2 id="at-a-glance">At a glance</h2>
+  <ul class="counts tiles">
+    <li><a href="board.html"><span class="n">n/a</span> <span class="label">Agents on the board</span></a></li>
+    <li><a href="board.html#summary"><span class="n">n/a</span> <span class="label">Agents blocked</span></a></li>
+    <li><a href="decisions.html#open"><span class="n">9</span> <span class="label">Decisions open</span></a></li>
+    <li><a href="decisions.html#in-force"><span class="n">46</span> <span class="label">Decisions in force</span></a></li>
+    <li><a href="stories.html"><span class="n">n/a</span> <span class="label">Stories</span></a></li>
+    <li><a href="proof.html"><span class="n">n/a</span> <span class="label">Stories with proof</span></a></li>
+    <li><a href="vaults.html"><span class="n">n/a</span> <span class="label">Vaults</span></a></li>
   </ul>
-  <p class="updated">Page built <time datetime="2026-12-03T02:04Z">3 Dec 2026, 02:04 UTC</time> from decisions: <a class="external" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/tree/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records">SovereignWebsite/<wbr>Site__<wbr>Agent__<wbr>Decisions/<wbr>site/<wbr>factory/<wbr>dinis-cruz/<wbr>account-f/<wbr>records</a> at <code>9bccbba</code>, read <time datetime="2026-12-03T01:56Z">3 Dec 2026, 01:56 UTC</time>.</p>
+
+  <h2 id="attention">Needs attention</h2>
+  <div class="table-scroll">
+    <table class="stack">
+      <caption class="visually-hidden">Blocked agents and open decisions</caption>
+      <thead><tr><th scope="col">What</th><th scope="col">Item</th><th scope="col">Since (UTC)</th></tr></thead>
+      <tbody>
+      <tr>
+        <th scope="row"><span class="state wait">Open</span></th>
+        <td data-label="Item"><a href="decisions.html#d-2026-12-01__london-start-and-news-london">Start cl-6.london; cl-6.place.london leads PrompTugal__News__London</a></td>
+        <td data-label="Since (UTC)"><time datetime="2026-12-01T22:17Z">1 Dec 2026, 22:17 UTC</time></td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="state wait">Open</span></th>
+        <td data-label="Item"><a href="decisions.html#d-2026-12-01__homepage-cell-direction">Agile cells, a homepage cell, a homepage review, our published video on the homepage, a video-making agent</a></td>
+        <td data-label="Since (UTC)"><time datetime="2026-12-01T02:49Z">1 Dec 2026, 02:49 UTC</time></td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="state wait">Open</span></th>
+        <td data-label="Item"><a href="decisions.html#d-2026-12-01__place-london-continue">London place agents continue after 2026-11-26__place-london-start lapsed</a></td>
+        <td data-label="Since (UTC)"><time datetime="2026-12-01T00:28Z">1 Dec 2026, 00:28 UTC</time></td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="state wait">Open</span></th>
+        <td data-label="Item"><a href="decisions.html#d-2026-11-27__strikes-site-publish">cl-6.place.london writes to PrompTugal/PrompTugal__Agent__Place__London__Strikes</a></td>
+        <td data-label="Since (UTC)"><time datetime="2026-11-27T01:25:56Z">27 Nov 2026, 01:25 UTC</time></td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="state wait">Open</span></th>
+        <td data-label="Item"><a href="decisions.html#d-2026-11-26__abp-a4-infra">A4 / P14</a></td>
+        <td data-label="Since (UTC)"><time datetime="2026-11-26T16:36:04Z">26 Nov 2026, 16:36 UTC</time></td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="pages">Pages</h2>
+  <ul class="links pages">
+    <li><a href="board.html">Board</a> <span class="meta">Every cell and agent, with state and last wake.</span></li>
+    <li><a href="team/index.html">Team</a> <span class="meta">One page per agent: role, cell, state, counts and links.</span></li>
+    <li><a href="decisions.html">Decisions</a> <span class="meta">Open, in force, done or superseded, each with its signed record.</span></li>
+    <li><a href="stories.html">Stories</a> <span class="meta">The story board, pieces and desks, with counts and links.</span></li>
+    <li><a href="proof.html">Proof</a> <span class="meta">Chain of custody for each story.</span></li>
+    <li><a href="vaults.html">Vaults</a> <span class="meta">The vaults kept by cl-6.vault.</span></li>
+    <li><a href="how-it-works.html">How it works</a> <span class="meta">How the team, the records and these pages fit together.</span></li>
+  </ul>
+  <p class="updated">Page built <time datetime="2026-12-03T02:06Z">3 Dec 2026, 02:06 UTC</time> from decisions: <a class="external" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/tree/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records">SovereignWebsite/<wbr>Site__<wbr>Agent__<wbr>Decisions/<wbr>site/<wbr>factory/<wbr>dinis-cruz/<wbr>account-f/<wbr>records</a> at <code>9bccbba</code>, read <time datetime="2026-12-03T01:56Z">3 Dec 2026, 01:56 UTC</time>.</p>
 </main>
 
 <footer class="foot">

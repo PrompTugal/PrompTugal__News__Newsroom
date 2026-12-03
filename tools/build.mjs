@@ -10,13 +10,15 @@ import { verify } from './lib/sig.mjs';
 import { page, html, raw, time, badge, esc } from './lib/html.mjs';
 import * as decisions from './feeds/decisions.mjs';
 import * as vaults from './feeds/vaults.mjs';
+import * as agents from './feeds/agents.mjs';
 import { markdown } from './lib/markdown.mjs';
+import { boardPage, teamPages, homePage } from './pages.mjs';
 import { phraseFlags } from './lib/names.mjs';
 import { redact } from './lib/redact.mjs';
 import { execFileSync } from 'node:child_process';
 
 const ROOT = process.env.NEWSROOM_ROOT || join(dirname(new URL(import.meta.url).pathname), '..');
-const FEEDS = { decisions, vaults };
+const FEEDS = { decisions, vaults, agents };
 const READ_AT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z$/;
 const DIR = /^(?!\/)(?!.*\.\.)[A-Za-z0-9_./-]+$/;
 const args = process.argv.slice(2);
@@ -84,6 +86,28 @@ async function loadFile(f) {
   if (errs.length) throw new Error(`${f.id}: ${errs.length} schema error(s): ${errs.slice(0, 10).join('; ')}`);
   const howto = f.howto && src.paths.has(f.howto) ? (await src.read(f.howto)).toString('utf8') : null;
   return { projected: FEEDS[f.id].project(doc), doc, howto, source: src.label, fixture: src.fixture };
+}
+
+async function loadAgents(f) {
+  if (!READ_AT.test(f.read_at || '')) throw new Error(`${f.id}: read_at must be a UTC time`);
+  if (!DIR.test(f.dir || '')) throw new Error(`${f.id}: dir must be a plain path`);
+  const src = source(f);
+  const files = [...src.paths].filter((p) => p.startsWith(f.dir + '/') && /^[^/]+\/agent\.json$/.test(p.slice(f.dir.length + 1))).sort();
+  if (!files.length) throw new Error(`${f.id}: no agent.json under ${f.dir}`);
+  const docs = [], errs = [];
+  for (const path of files) {
+    let doc; try { doc = JSON.parse((await src.read(path)).toString('utf8')); } catch { errs.push(`${path}: not JSON`); continue; }
+    const e = agents.check(doc, path);
+    if (e.length) { errs.push(...e); continue; }
+    const notes = path.replace(/agent\.json$/, 'now.md');
+    docs.push({ doc, notes: src.paths.has(notes) ? notes : null });
+  }
+  if (errs.length) throw new Error(`${f.id}: ${errs.length} schema error(s): ${errs.slice(0, 10).join('; ')}`);
+  const seen = new Set();
+  for (const { doc } of docs) { if (seen.has(doc.agent)) throw new Error(`${f.id}: ${doc.agent} appears twice`); seen.add(doc.agent); }
+  const repo = src.fixture ? null : (f.repo === 'self' ? config.repo : f.repo), commit = src.fixture ? null : f.commit;
+  const projected = agents.project(docs.map(({ doc, notes }) => agents.projectOne(doc, { repo, commit, notes })));
+  return { projected, doc: docs.map((d) => d.doc), source: src.label, fixture: src.fixture };
 }
 
 // ---------- Pages ----------
@@ -201,7 +225,7 @@ if (!Array.isArray(feeds)) fail(`${feedsFile} must be a list`);
 const built = {};
 const flags = [];
 for (const f of feeds) {
-  const loader = { dir: loadDir, file: loadFile }[f.kind];
+  const loader = { dir: loadDir, file: loadFile, agents: loadAgents }[f.kind];
   if (!FEEDS[f.id] || !loader) fail(`${f.id}: unknown feed or kind`);
   let r;
   try { r = await loader(f); } catch (e) { fail(e.message); }
@@ -212,23 +236,20 @@ for (const f of feeds) {
   built[f.id] = { projected: r.projected, source: r.source };
   for (const w of r.projected.unknownStatus || []) console.log(`build: ${f.id}: status word not yet mapped: "${w}" (counted as open)`);
   built[f.id].howto = r.howto;
-  console.log(`build: ${f.id} ok${r.projected.total !== undefined ? `, ${r.projected.total} records, ${r.projected.refused.length} refused` : ''} (${r.fixture ? 'fixture ' + r.source.fixture : (r.source.repo || 'this repository') + '@' + r.source.commit.slice(0, 7)})`);
+  console.log(`build: ${f.id} ok${r.projected.refused ? `, ${r.projected.total} records, ${r.projected.refused.length} refused` : r.projected.total !== undefined ? `, ${r.projected.total} agents` : ''} (${r.fixture ? 'fixture ' + r.source.fixture : (r.source.repo || 'this repository') + '@' + r.source.commit.slice(0, 7)})`);
 }
 
 if (built.decisions) decisionsPages(built.decisions.projected, built.decisions.source);
 if (built.vaults) vaultsPages(built.vaults.projected, built.vaults.source, built.vaults.howto);
-for (const [path, title] of PLACEHOLDERS.filter(([p]) => !(p === 'vaults.html' && built.vaults))) out(`site/${path}`, shell({ path, title, crumbs: [['index.html', 'Home']], body: '  <p>No feed yet.</p>' }));
+if (built.agents) {
+  out('site/board.html', boardPage(built.agents.projected, built.agents.source, shell));
+  for (const [path, body] of teamPages(built.agents.projected, built.agents.source, shell)) out(`site/${path}`, body);
+}
+const fed = { 'vaults.html': built.vaults, 'board.html': built.agents, 'team/index.html': built.agents };
+for (const [path, title] of PLACEHOLDERS.filter(([p]) => !fed[p])) out(`site/${path}`, shell({ path, title, crumbs: [['index.html', 'Home']], body: '  <p>No feed yet.</p>' }));
 out('site/how-it-works.html', shell({ path: 'how-it-works.html', title: 'How it works', crumbs: [['index.html', 'Home']], body:
   `  <p>This site is static. A build reads a list of feeds, each pinned to one commit of an agent repository, checks each against a schema and keeps only allow-listed fields. A gate then refuses any page carrying session, trigger or environment ids, keys, email addresses, money amounts or oversized files. Each page says which feed and commit it was built from.</p>` }));
-const d = built.decisions?.projected;
-out('site/index.html', shell({ path: 'index.html', title: 'Back office', sources: Object.values(built).map((b) => b.source),
-  description: 'The back office of PrompTugal.news.', body:
-  `  <p class="lead">The working pages behind PrompTugal.news.</p>
-  <ul class="links">
-    <li><a href="decisions.html">Decisions</a>: ${d ? html`${d.total} signed records, ${d.open.length} open` : 'no feed yet'}</li>
-${PLACEHOLDERS.map(([h, t]) => (h === 'vaults.html' && built.vaults ? html`    <li><a href="${h}">${t}</a>: ${built.vaults.projected.vaults.length} vaults, ${built.vaults.projected.planned.length} planned</li>` : html`    <li><a href="${h}">${t}</a>: no feed yet</li>`)).join('\n')}
-    <li><a href="how-it-works.html">How it works</a></li>
-  </ul>` }));
+out('site/index.html', homePage({ agents: built.agents?.projected, decisions: built.decisions?.projected, vaults: built.vaults?.projected, sources: Object.values(built).map((b) => b.source) }, shell));
 
 out('review/names.json', JSON.stringify(flags, null, 2) + '\n');
 if (flags.length) {
