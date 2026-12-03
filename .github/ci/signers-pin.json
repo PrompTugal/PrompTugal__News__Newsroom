@@ -1,1 +1,1 @@
-{"agents": ["cl-6.newsroom@PrompTugal.dinis"], "taggers": ["cl-6.newsroom@PrompTugal.dinis"]}
+{"agents": ["cl-6.newsroom@PrompTugal.dinis", "cl-6.newsroom.designer@PrompTugal.dinis", "cl-6.newsroom.dev@PrompTugal.dinis", "cl-6.vault@PrompTugal.dinis"], "taggers": ["cl-6.newsroom@PrompTugal.dinis"]}

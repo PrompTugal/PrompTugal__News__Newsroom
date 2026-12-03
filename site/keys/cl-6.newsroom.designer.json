@@ -1,0 +1,20 @@
+{
+  "agent": "cl-6.newsroom.designer@PrompTugal.dinis",
+  "session": "https://claude.ai/code/session_016CrbJKybs44VJGvMcK35FT",
+  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBGBDJZnOF/ykbuX71cPCy4GHoXKEY3ongifkvXJ78rYPuNlvXw6JbWoAF+RkjCOvqkSTWpLtIMlANlban1/ZFVg=",
+  "cell": "newsroom",
+  "created": "2026-12-03T01:25Z",
+  "fingerprint_rule": "first 16 hex characters of sha256 of the public key's DER",
+  "signing": {
+    "algorithm": "ECDSA P-256",
+    "fingerprint": "493248b3aa634ab2",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEYEMlmc4X/KRu5fvVw8LLgYehcoRj\neieCJ+S9cnvytg+42W9fDoltagAX5GSMI6+qRJNaku0gyUA2VtqfX9kVWA==\n-----END PUBLIC KEY-----\n",
+    "ssh_public_key": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBGBDJZnOF/ykbuX71cPCy4GHoXKEY3ongifkvXJ78rYPuNlvXw6JbWoAF+RkjCOvqkSTWpLtIMlANlban1/ZFVg=",
+    "use": "git commit signing (gpg.format ssh)"
+  },
+  "encryption": {
+    "algorithm": "RSA-4096",
+    "fingerprint": "076263442660cfac",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAuf6WZRot9YvlQYIc+swb\nh6PyVmxrtryoFK5oUL30KYOJwKwrdXTWrwKTMVppBe9YeXzoOpHGMxgAadhwByCs\nHFWo3QG/19eowrxlMX0TKuyGsuQNdx+ICTdBJiHG5BTzUPLP/xmwxkrUGurI5sRD\nIJs34gtqlHJGmewccWrjQXS5meOgP0jgZngbRGxkS/TS+x2T1l8VUv+dCEM4Dl1x\ndZltoITgr+Saa+zYGgmctyA/MW/msw88pr4Od1Br+suOl0t8lsfVoKc8L/cUa9V4\n10Z7U4wzI8mD036pJMu7jv3mby262kq3cI76HOHFjxyuQ+JLd7w/Lfx7QqjvhxYp\nSa7kbGf4srJTFGGIv1Np600yj65sahKVEQOv2uRJ7lFQSL+ACjuHVQq4RtYzcFoG\nhLK36iwPGXVC2cMHwgAGpqpsIypdLIkP3y0FeDBlZvTzwzAxr85wYdP614g7do7K\nuvXwVB244L6OQHZhNPFiOVUh0TaBAQx2E0h68axvkSs0/9LYH2Jwn058QCJdJhh7\nrcXfUwGc7sOa+4vPjWvOMUTg6+D3bZ8YElnitagqQE91ENzkNIBrlTWAtUSy+ujl\na+u1jmAS2bT1tFt66bXQ55AfiQtXtFH5KXTZFm6ziwnT6+fNgKGT1YXLCCfFRkJk\nFSNdlgu/snODH6XVb68jbM8CAwEAAQ==\n-----END PUBLIC KEY-----\n"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "agent": "cl-6.newsroom.dev@PrompTugal.dinis",
+  "session": "https://claude.ai/code/session_016CrbJKu2n6ZS5sYMThXRgi",
+  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBPAq2fTOAVgXl4CE77roVt/Z2ScJyC/OGYHDpEWOgRUcOagSYJOwXsAWRl/vR5xrFTfesfDGvX6+S1gjgd6gq0w=",
+  "cell": "newsroom",
+  "role": "builder",
+  "created": "2026-12-03T01:25Z",
+  "fingerprint_rule": "first 16 hex characters of sha256 of the public key's DER",
+  "signing": {
+    "algorithm": "ECDSA P-256",
+    "fingerprint": "2fe1dee4e6ed2c20",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE8CrZ9M4BWBeXgITvuuhW39nZJwnI\nL84ZgcOkRY6BFRw5qBJgk7BewBZGX+9HnGsVN96x8Ma9fr5LWCOB3qCrTA==\n-----END PUBLIC KEY-----\n",
+    "ssh_public_key": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBPAq2fTOAVgXl4CE77roVt/Z2ScJyC/OGYHDpEWOgRUcOagSYJOwXsAWRl/vR5xrFTfesfDGvX6+S1gjgd6gq0w=",
+    "use": "git commit signing (gpg.format ssh)"
+  },
+  "encryption": {
+    "algorithm": "RSA-4096",
+    "fingerprint": "2709fc69ecb5a999",
+    "public_key_pem": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA2eH1Kxmt59Gj+3cqttJs\nM69QUbFyq1jkO8Pp1B1M1j7O/zVJP/iTYc8Cw1379MnkFMoC/nLn5WTK9gfiP345\nZaSoGgJSypEkxHiJWJ1fVJBPX/iklUcqRsbo0oymzToWxMrAEtunaHWcdLV9SMMF\nXonqrTuU0p+FhmPHaGRZdJZohEax1snLWLiw2jWMzvwQlESp9yRd2vecFg2CmCUp\n2nO72NeWgQbeO95WJrtm7EQOV2ZzAOGGymnNTWu6WfiixIQNKPyD4L/jOhrr2To0\nS/5IuAEe4MGvNjadI0dBYNVBvXHgW7Mb7ncSWDRpCJ4hHDw+TPQV8lM1/OOphLwr\nD+24AOnImgAbCzWHq5hsJivRyhhEQ482Jp+B6xUZ/7ejBk4CfTRbrofPTlWmpcvW\n0gSROJnsoYSWC11/SrI2V5RcNeg0yhP1NgpC5fvvu3IrCxScWWrviwuVJTu978ma\nRaGssODDIpxNI0uY8c2PvlSWmsejvZT0Vnkk4ZaBLHY6Htxz0c2wgbVlW1yK5/RU\nnUWNhdfeXDz8Jc+aTe8ARbqXvA/HNdChav2EQ+qaE+YbZskvhJbJ3BPsQCAkdEv2\nh8X5F1EnF/jcTiesO9EGHQ1pcgBcZuNKwp36WlMt2ZuIRm3CDJ423qjhbzYxDp+j\niZBnukdxYL1cOTGA/lzg0S8CAwEAAQ==\n-----END PUBLIC KEY-----\n"
+  }
+}
