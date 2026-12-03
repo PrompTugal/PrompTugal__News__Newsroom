@@ -1,0 +1,62 @@
+// The vaults feed: site/vaults/vaults.json in this repository, kept by cl-6.vault, read at a pinned commit of ours.
+// Shown: the rule, server, update time, each vault's listed fields, planned vaults and the library.
+// Public read keys show as "pending" while read_keys_listed is false (cl-6.security ruling outstanding).
+import { redact } from '../lib/redact.mjs';
+const AGENT = /^cl-[0-9]+(\.[a-z0-9-]+)+@PrompTugal\.dinis$/;
+const TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z$/;
+const HOST = /^[a-z0-9.-]+\.[a-z]{2,}$/;
+const str = (v, max = 400) => typeof v === 'string' && v.length <= max;
+
+export function check(doc) {
+  const e = [];
+  if (!doc || typeof doc !== 'object') return ['not an object'];
+  if (!AGENT.test(doc.maintainer || '')) e.push('maintainer must be an agent id');
+  if (!HOST.test(doc.server || '')) e.push('server must be a host name');
+  if (!TIME.test(doc.updated || '')) e.push('updated must be a UTC time');
+  if (!str(doc.rule, 600)) e.push('rule');
+  if (typeof doc.read_keys_listed !== 'boolean') e.push('read_keys_listed must be true or false');
+  if (!Array.isArray(doc.vaults)) e.push('vaults must be a list');
+  (doc.vaults || []).forEach((v, i) => {
+    if (!/^[A-Za-z0-9_-]{1,80}$/.test(v.id || '')) e.push(`vaults[${i}].id`);
+    if (!str(v.name, 120) || !v.name) e.push(`vaults[${i}].name`);
+    if (!str(v.purpose)) e.push(`vaults[${i}].purpose`);
+    if (v.owner_agent !== null && !AGENT.test(v.owner_agent || '')) e.push(`vaults[${i}].owner_agent`);
+    if (v.size_bytes != null && !(Number.isInteger(v.size_bytes) && v.size_bytes >= 0)) e.push(`vaults[${i}].size_bytes`);
+    if (v.last_checked != null && !TIME.test(v.last_checked)) e.push(`vaults[${i}].last_checked`);
+    if (v.health != null && !/^[a-z-]{1,30}$/.test(v.health)) e.push(`vaults[${i}].health`);
+    if (v.public_read_key != null && !/^[A-Za-z0-9:_.-]{8,200}$/.test(v.public_read_key)) e.push(`vaults[${i}].public_read_key`);
+  });
+  if (doc.planned !== undefined && !Array.isArray(doc.planned)) e.push('planned must be a list');
+  (doc.planned || []).forEach((p, i) => {
+    if (!str(p.name, 120) || !p.name) e.push(`planned[${i}].name`);
+    if (!str(p.purpose)) e.push(`planned[${i}].purpose`);
+    if (p.owner_agent !== null && p.owner_agent !== undefined && !AGENT.test(p.owner_agent)) e.push(`planned[${i}].owner_agent`);
+  });
+  if (doc.library !== undefined) {
+    const l = doc.library;
+    if (!l || !str(l.name, 120) || !str(l.purpose) || !Array.isArray(l.item_fields) || !l.item_fields.every((x) => /^[a-z0-9_]{1,40}$/.test(x)) || !/^[a-z-]{1,30}$/.test(l.status || '')) e.push('library');
+  }
+  return e;
+}
+
+export function project(doc) {
+  return {
+    fixture: doc.fixture === true,
+    maintainer: doc.maintainer, server: doc.server, updated: doc.updated, rule: redact(doc.rule), read_keys_listed: doc.read_keys_listed,
+    vaults: doc.vaults.map((v) => ({
+      id: v.id, name: redact(v.name), purpose: redact(v.purpose), owner_agent: v.owner_agent ?? null,
+      size_bytes: v.size_bytes ?? null, last_checked: v.last_checked ?? null, health: v.health ?? null,
+      public_read_key: doc.read_keys_listed ? (v.public_read_key ?? null) : 'pending',
+    })),
+    planned: (doc.planned || []).map((p) => ({ name: redact(p.name), purpose: redact(p.purpose), owner_agent: p.owner_agent ?? null })),
+    library: doc.library ? { name: redact(doc.library.name), purpose: redact(doc.library.purpose), item_fields: [...doc.library.item_fields], status: doc.library.status } : null,
+  };
+}
+
+// Two capitalised words in a row may be a person's name; same rule and allow-list as every feed.
+import { phraseFlags } from '../lib/names.mjs';
+export const nameFlags = (doc, allowed) => phraseFlags([
+  ...doc.vaults.flatMap((v) => [[v.id, v.name], [v.id, v.purpose]]),
+  ...(doc.planned || []).flatMap((p) => [[`planned: ${p.name}`, p.name], [`planned: ${p.name}`, p.purpose]]),
+  ['rule', doc.rule], ...(doc.library ? [['library', doc.library.purpose]] : []),
+], allowed);

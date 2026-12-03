@@ -1,0 +1,11 @@
+[
+  {
+    "id": "decisions",
+    "kind": "dir",
+    "fixture_root": "feeds/fixtures/decisions-repo",
+    "dir": "records",
+    "signer_key": "site/keys/fixture.json",
+    "sig_namespace": "sovereignwebsite-decision",
+    "read_at": "2026-01-07T12:00Z"
+  }
+]

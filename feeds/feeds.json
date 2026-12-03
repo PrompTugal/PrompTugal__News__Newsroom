@@ -1,0 +1,12 @@
+[
+  {
+    "id": "decisions",
+    "kind": "dir",
+    "repo": "SovereignWebsite/Site__Agent__Decisions",
+    "dir": "site/factory/dinis-cruz/account-f/records",
+    "commit": "9bccbba541f0339bbb36127313824af622a36340",
+    "signer_key": "site/keys/cl-6.decisions.json",
+    "sig_namespace": "sovereignwebsite-decision",
+    "read_at": "2026-12-03T01:56Z"
+  }
+]

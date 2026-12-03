@@ -1,0 +1,3 @@
+[
+  { "id": "vaults", "kind": "file", "fixture_root": "feeds/fixtures/vaults-repo", "path": "site/vaults/vaults.json", "howto": "site/vaults/howto.md", "read_at": "2026-01-01T12:00Z" }
+]

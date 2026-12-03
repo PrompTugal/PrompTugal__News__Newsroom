@@ -1,0 +1,11 @@
+{
+  "fixture": true,
+  "note": "Fixture signer key: public halves only; the private halves were deleted after signing.",
+  "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBK1Lee7WUS0FaArh/M1BdTbMiDDCc7ZYeLGy0mP+FeYcYi9WD4BDHmz5dnciFHh+pB5+WVJCQi0/szipAM/mYJ8=",
+  "superseded": [
+    {
+      "ssh": "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBPmiSCnQpaYdiEBVi5WFUDACsKpu7bDLsq/98ZMhQFan6B987BDnP41NbzAgE8CIogKjVRMDS1C6g8dfM69j2SI=",
+      "superseded_at": "2026-01-05T00:00:00Z"
+    }
+  ]
+}

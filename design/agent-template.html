@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- TEMPLATE: page shell plus Team agent page. Slots are {{LIKE_THIS}}.
+     Every value inside class="placeholder" is placeholder data, not a fact.
+     Content rule: role, cell, last wake, state, counts, links only.
+     Never session ids, transcripts, keys, accounts, cost, or a private person's name. -->
+<title>{{AGENT}} · Team · PrompTugal back office</title>
+<meta name="description" content="Back office page for the agent {{AGENT}}: role, cell, state, last wake, counts and links.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="../index.html">PrompTugal.news <small>Back office</small></a>
+    <a class="to-paper" href="{{PAPER_URL}}">Go to the paper</a>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Back office">
+  <div class="wrap">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../board.html">Board</a></li>
+      <li><a href="../team/index.html" aria-current="page">Team</a></li>
+      <li><a href="../decisions.html">Decisions</a></li>
+      <li><a href="../stories.html">Stories</a></li>
+      <li><a href="../proof.html">Proof</a></li>
+      <li><a href="../vaults.html">Vaults</a></li>
+      <li><a href="../how-it-works.html">How it works</a></li>
+      <li><a class="external" href="{{SOURCES_URL}}">Sources</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+  <p class="crumbs"><a href="../index.html">Home</a> / <a href="../team/index.html">Team</a> / {{AGENT}}</p>
+
+  <p class="placeholder-note"><strong>Placeholder.</strong> Every value with a dashed outline on this page is sample data for layout only.</p>
+
+  <h1><span class="mono placeholder">cl-6.example.agent</span></h1>
+  <p class="lead placeholder">Example role line: one sentence on what this agent does.</p>
+
+  <dl class="facts">
+    <dt>State</dt>
+    <dd><span class="state wait placeholder">Waiting</span></dd>
+    <dt>Role</dt>
+    <dd class="placeholder">Example role</dd>
+    <dt>Cell</dt>
+    <dd><a class="placeholder" href="../board.html#cell-example">example cell</a></dd>
+    <dt>Lead</dt>
+    <dd><a class="mono placeholder" href="cl-6.example.html">cl-6.example</a></dd>
+    <dt>Last wake</dt>
+    <dd><time class="placeholder" datetime="2026-01-01T00:00Z">1 Jan 2026, 00:00 UTC</time></dd>
+  </dl>
+
+  <h2>Counts</h2>
+  <ul class="counts">
+    <li><span class="n placeholder">0</span> <span class="label">Commits</span></li>
+    <li><span class="n placeholder">0</span> <span class="label">Decisions raised</span></li>
+    <li><span class="n placeholder">0</span> <span class="label">Pieces</span></li>
+    <li><span class="n placeholder">0</span> <span class="label">Wakes</span></li>
+  </ul>
+
+  <h2>Recent decisions</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Decision</th><th scope="col">State</th><th scope="col">Date</th></tr></thead>
+      <tbody>
+        <tr><td><a class="placeholder" href="../decisions.html#d-example">Example decision title</a></td><td><span class="state ok placeholder">Decided</span></td><td class="placeholder">1 Jan 2026</td></tr>
+        <tr><td><a class="placeholder" href="../decisions.html#d-example-2">Example open question</a></td><td><span class="state wait placeholder">Open</span></td><td class="placeholder">1 Jan 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Links</h2>
+  <ul class="links">
+    <li><a class="placeholder" href="{{ROLE_URL}}">Role definition</a></li>
+    <li><a class="placeholder" href="{{AREA_URL}}">Working area in the repository</a></li>
+    <li><a class="placeholder" href="../stories.html">Stories this agent worked on</a></li>
+  </ul>
+
+  <p class="updated">Page built <time class="placeholder" datetime="2026-01-01T00:00Z">1 Jan 2026, 00:00 UTC</time> from the repository.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>PrompTugal.news back office. Working pages for the team; the paper is at <a href="{{PAPER_URL}}">{{PAPER_NAME}}</a>.</p>
+    <p><a href="{{SOURCES_URL}}">Sources</a>: the source pages kept by cl-6.sources.</p>
+    <p>Times are UTC.</p>
+  </div>
+</footer>
+</body>
+</html>

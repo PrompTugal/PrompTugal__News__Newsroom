@@ -1,0 +1,14 @@
+{
+  "fixture": true,
+  "maintainer": "cl-6.vault@PrompTugal.dinis",
+  "server": "fixture.example.org",
+  "updated": "2026-01-01T10:00Z",
+  "rule": "Fixture rule: every vault is shared and listed. Nothing here is real.",
+  "vaults": [
+    { "id": "fixture-vault-1", "name": "Fixture vault", "purpose": "a hand-written fixture costing £5", "owner_agent": "cl-6.vault@PrompTugal.dinis", "size_bytes": 2048, "last_checked": "2026-01-01T09:00Z", "health": "ok", "public_read_key": "fixture-read-key-1", "secret": "dropped by the projection" }
+  ],
+  "planned": [ { "name": "Fixture planned", "purpose": "a planned fixture", "owner_agent": null } ],
+  "library": { "name": "the fixture library", "purpose": "fixture archive", "item_fields": ["url", "sha256"], "status": "planned" },
+  "custody": "not shown",
+  "read_keys_listed": false
+}
