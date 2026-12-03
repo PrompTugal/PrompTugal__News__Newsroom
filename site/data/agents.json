@@ -3,16 +3,16 @@
     "id": "agents",
     "self": true,
     "path": "site/factory/dinis-cruz/account-f",
-    "commit": "ca12fc6c70dbb95b1a7715bddf208e794dcf7ea7",
+    "commit": "5903393bb9f966236d15f238d37020a7e3e5f756",
     "read_at": "2026-12-03T03:09Z"
   },
   "data": {
-    "total": 1,
+    "total": 2,
     "cells": [
       "newsroom"
     ],
     "byState": {
-      "awake": 1,
+      "awake": 2,
       "waiting": 0,
       "blocked": 0,
       "idle": 0,
@@ -32,15 +32,53 @@
         "links": [
           {
             "label": "Role",
-            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/ca12fc6c70dbb95b1a7715bddf208e794dcf7ea7/site/factory/dinis-cruz/account-f/cl-6.newsroom/role.md"
+            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/5903393bb9f966236d15f238d37020a7e3e5f756/site/factory/dinis-cruz/account-f/cl-6.newsroom/role.md"
           },
           {
             "label": "Now",
-            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/ca12fc6c70dbb95b1a7715bddf208e794dcf7ea7/site/factory/dinis-cruz/account-f/cl-6.newsroom/now.md"
+            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/5903393bb9f966236d15f238d37020a7e3e5f756/site/factory/dinis-cruz/account-f/cl-6.newsroom/now.md"
           },
           {
             "label": "Plan",
-            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/ca12fc6c70dbb95b1a7715bddf208e794dcf7ea7/plan/back-office-plan.md"
+            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/5903393bb9f966236d15f238d37020a7e3e5f756/plan/back-office-plan.md"
+          }
+        ]
+      },
+      {
+        "agent": "cl-6.vault@PrompTugal.dinis",
+        "short": "cl-6.vault",
+        "cell": "newsroom",
+        "role": "vault",
+        "role_line": "Keeps the registry of PrompTugal's public vaults, the how-to for storing data in them, their health checks and vault apps; a custodian of vault keys.",
+        "lead": "cl-6.newsroom@PrompTugal.dinis",
+        "state": "awake",
+        "last_wake": "2026-12-03T01:32Z",
+        "counts": [
+          {
+            "label": "vaults",
+            "n": 0
+          },
+          {
+            "label": "planned",
+            "n": 4
+          }
+        ],
+        "links": [
+          {
+            "label": "Role",
+            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/5903393bb9f966236d15f238d37020a7e3e5f756/site/factory/dinis-cruz/account-f/cl-6.vault/role.md"
+          },
+          {
+            "label": "Now",
+            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/5903393bb9f966236d15f238d37020a7e3e5f756/site/factory/dinis-cruz/account-f/cl-6.vault/now.md"
+          },
+          {
+            "label": "Registry",
+            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/5903393bb9f966236d15f238d37020a7e3e5f756/site/vaults/vaults.json"
+          },
+          {
+            "label": "How-to",
+            "url": "https://github.com/PrompTugal/PrompTugal__News__Newsroom/blob/5903393bb9f966236d15f238d37020a7e3e5f756/site/vaults/howto.md"
           }
         ]
       }

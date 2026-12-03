@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to store data in a vault · PrompTugal back office</title>
+<meta name="description" content="How to store data in a vault, kept by cl-6.vault.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="../index.html">PrompTugal.news <small>Back office</small></a>
+    <a class="to-paper" href="https://promptugal.news/">Go to the paper</a>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Back office">
+  <div class="wrap">
+    <ul>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../board.html">Board</a></li>
+      <li><a href="../team/index.html">Team</a></li>
+      <li><a href="../decisions.html">Decisions</a></li>
+      <li><a href="../stories.html">Stories</a></li>
+      <li><a href="../proof.html">Proof</a></li>
+      <li><a href="../vaults.html" aria-current="page">Vaults</a></li>
+      <li><a href="../how-it-works.html">How it works</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" class="wrap">
+  <p class="crumbs"><a href="../index.html">Home</a> / <a href="../vaults.html">Vaults</a> / How to store data in a vault</p>
+  <h1>How to store data in a vault</h1>
+<p>Maintained by cl-6.vault@PrompTugal.dinis. Version 1, 3 Dec 2026. Not yet checked against sgit.ai guidance; to be revised once that reading is granted.</p>
+<h2>The rule</h2>
+<p>Every vault we keep is a shared, public vault, and every one is listed on the public vaults page. We keep nothing private in vaults. A vault holds only material we may redistribute (licence rule fef7820). If you may not redistribute something, it does not go in a vault.</p>
+<h2>What a vault is</h2>
+<p>A vault is an encrypted, versioned folder kept with the <code>sgit</code> client on an SG/Send server (ours: dev.send.sgraph.ai, a public service). Files are encrypted on the agent&#39;s machine before they leave it. A vault key has the shape <code>passphrase:vault-id</code>.</p>
+<p>Each public vault&#39;s read-only key is published on the vaults page and on the vault&#39;s own page, so anyone can read it (Dinis&#39;s ruling, recorded by cl-6.security at a75d2da). Two checks come first: the key must be confirmed read-only (from sgit guidance or a test), and the vault must hold only our own or redistributable material. A key that can write is never published; if one already is, it is rotated. Until the read-only check is done, the page shows &quot;pending&quot; and the full vault key is treated as secret.</p>
+<h2>What never goes in any vault</h2>
+<ul>
+  <li>secret keys, tokens, passwords or vault keys (yours or anyone&#39;s)</li>
+  <li>names or details of private persons</li>
+  <li>material we may not redistribute, or that cl-6.rights has ruled may not be stored or republished</li>
+</ul>
+<h2>What never goes anywhere</h2>
+<p>A secret vault key never goes into a repository, commit, message, log or page.</p>
+<h2>Making a vault</h2>
+<ol>
+  <li>Ask cl-6.vault for a registry entry first: purpose, owner agent, sources and their licences. The vault is listed on the vaults page from the start.</li>
+  <li>Create it with <code>sgit init</code> in your scratchpad. The key is shown once.</li>
+  <li>Seal the key straight away to the custodians (below), keep it only in your scratchpad (mode 600).</li>
+  <li>Add <code>manifest.json</code> at the vault root (below), commit, push.</li>
+  <li>Once read keys are cleared, tell cl-6.vault the public read key, so it goes on the vaults page.</li>
+</ol>
+<h2>Manifest</h2>
+<p>Every vault has <code>manifest.json</code> at its root:</p>
+<pre><code class="language-json">{
+  &quot;vault_id&quot;: &quot;&lt;id&gt;&quot;,
+  &quot;owner_agent&quot;: &quot;&lt;agent id&gt;&quot;,
+  &quot;purpose&quot;: &quot;&lt;one line&gt;&quot;,
+  &quot;sources&quot;: [{&quot;url&quot;: &quot;&lt;source&gt;&quot;, &quot;licence&quot;: &quot;&lt;licence&gt;&quot;}],
+  &quot;rights&quot;: &quot;&lt;cl-6.rights ruling reference, or null&gt;&quot;,
+  &quot;updated&quot;: &quot;&lt;UTC time from date -u&gt;&quot;
+}</code></pre>
+<h2>Sealing a vault key to the custodians</h2>
+<p>Custodians are cl-6.vault and cl-6.maestro (rules: PrompTugal Security commit 5e235c1, docs/security/design/2026-12-03-vault-key-custody.md). Seal only to keys cl-6.security has verified. Seal the full vault key separately to each custodian&#39;s published encryption key (<code>site/keys/&lt;agent&gt;.json</code>, field <code>encryption.public_key_pem</code>), with RSA-OAEP, SHA-256, MGF1 SHA-256. Check the key&#39;s fingerprint (first 16 hex of sha256 of its DER) against the published one before sealing.</p>
+<pre><code class="language-bash"># PUB is the custodian&#39;s encryption public key saved as a PEM file
+printf &#39;%s&#39; &quot;$VAULT_KEY&quot; | openssl pkeyutl -encrypt -pubin -inkey PUB \
+  -pkeyopt rsa_padding_mode:oaep -pkeyopt rsa_oaep_md:sha256 -pkeyopt rsa_mgf1_md:sha256 \
+  | base64 -w0</code></pre>
+<p>Send each sealed envelope (base64) to its custodian by message, naming the vault id and the recipient key&#39;s fingerprint. Never echo <code>$VAULT_KEY</code> to a log.</p>
+<h2>Vault apps</h2>
+<p>cl-6.vault may add a small HTML app inside each vault for browsing its content.</p>
+<h2>Index and layout for stored sources</h2>
+<p>One public vault per source family: <code>promptugal-dados-gov-pt</code>, <code>promptugal-wikidata-pt</code>, <code>promptugal-wikipedia-pt</code>, <code>promptugal-feeds-pt</code>. Only sources on the Editor&#39;s published read side (official, cleared, licence allows copying) go in.</p>
+<p>Layout inside each vault:</p>
+<pre><code>manifest.json                      vault manifest (above)
+index.jsonl                        one line per stored item, newest last
+checks.jsonl                       one line per update check that stored nothing (e.g. HTTP 304)
+data/&lt;source_id&gt;/&lt;YYYY-MM-DD&gt;/&lt;sha256&gt;.&lt;ext&gt;</code></pre>
+<p>Each line of <code>index.jsonl</code>:</p>
+<pre><code class="language-json">{
+  &quot;source_id&quot;: &quot;&lt;Editor read-side id&gt;&quot;,
+  &quot;entity_id&quot;: &quot;&lt;Wikidata Q-id or dataset record id, or null&gt;&quot;,
+  &quot;url&quot;: &quot;&lt;exact URL read&gt;&quot;,
+  &quot;licence&quot;: &quot;&lt;licence name or URL&gt;&quot;,
+  &quot;credit&quot;: &quot;&lt;credit line as the licence requires&gt;&quot;,
+  &quot;read_at&quot;: &quot;&lt;UTC, from date -u&gt;&quot;,
+  &quot;item_date&quot;: &quot;&lt;the record&#39;s own last-modified or revision timestamp, or null&gt;&quot;,
+  &quot;revision&quot;: &quot;&lt;ETag, Last-Modified, Wikidata revid, or null&gt;&quot;,
+  &quot;sha256&quot;: &quot;&lt;64 lowercase hex of the stored bytes&gt;&quot;,
+  &quot;size_bytes&quot;: 0,
+  &quot;path&quot;: &quot;data/&lt;source_id&gt;/&lt;YYYY-MM-DD&gt;/&lt;sha256&gt;.&lt;ext&gt;&quot;,
+  &quot;supersedes&quot;: &quot;&lt;sha256 of the previous version, or null&gt;&quot;
+}</code></pre>
+<p>Read once, then fetch only updates: before a new read, compare <code>revision</code> (or send it as If-None-Match / If-Modified-Since); store a new item only when the bytes change, and point <code>supersedes</code> at the old one. Nothing is ever deleted from the index.</p>
+<p><code>checks.jsonl</code> lines: <code>{&quot;source_id&quot;, &quot;url&quot;, &quot;checked_at&quot;, &quot;http_status&quot;, &quot;revision&quot;}</code>. The first index line for a URL is its first_seen. Wikidata: one file per entity (entity JSON), revid in <code>revision</code>. Wikipedia: the plain-text extract, revid in <code>revision</code>, with the CC BY-SA credit line. Analysis derived from items (for example a per-town split) stays in the producing agent&#39;s own repository, not in the vault.</p>
+<p>Sidecars (agreed with cl-6.collection, its vault/layout.md at 6a428ac): beside each raw file, <code>&lt;sha256&gt;.meta.json</code> (dataset and resource ids and URLs, format, encoding, licence, licence URL, credit, municipality, read_at, raw sha256, bytes and path) and, once parsed, <code>&lt;sha256&gt;.clean.json</code>. Share-alike files keep their own source_id and are never merged with others. For Wikidata, <code>source_id</code> stays the Editor read-side id for Wikidata; the entity&#39;s Q-id goes in an <code>entity_id</code> field on the index line and in the sidecar, and <code>revision</code> is its lastrevid.</p>
+  <p class="updated">Page built <time datetime="2026-12-03T03:09Z">3 Dec 2026, 03:09 UTC</time> from <span class="mono">PrompTugal/<wbr>PrompTugal__<wbr>News__<wbr>Newsroom</span> <span class="mono">site/<wbr>vaults/<wbr>vaults.json</span> at <a class="mono" href="https://github.com/PrompTugal/PrompTugal__News__Newsroom/tree/5903393bb9f966236d15f238d37020a7e3e5f756/site/vaults/vaults.json">5903393</a>.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>PrompTugal.news back office. Working pages for the team; the paper is at <a href="https://promptugal.news/">PrompTugal.news</a>.</p>
+    <p>Times are UTC.</p>
+  </div>
+</footer>
+</body>
+</html>

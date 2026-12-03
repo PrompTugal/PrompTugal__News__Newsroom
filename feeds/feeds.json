@@ -4,7 +4,7 @@
     "kind": "agents",
     "repo": "self",
     "dir": "site/factory/dinis-cruz/account-f",
-    "commit": "ca12fc6c70dbb95b1a7715bddf208e794dcf7ea7",
+    "commit": "5903393bb9f966236d15f238d37020a7e3e5f756",
     "read_at": "2026-12-03T03:09Z"
   },
   {
@@ -34,5 +34,14 @@
     "stories_dir": "data/stories",
     "commit": "dbd16714455f4c75731469accf699b39653ea2e5",
     "read_at": "2026-12-03T02:11Z"
+  },
+  {
+    "id": "vaults",
+    "kind": "file",
+    "repo": "self",
+    "path": "site/vaults/vaults.json",
+    "howto": "site/vaults/howto.md",
+    "commit": "5903393bb9f966236d15f238d37020a7e3e5f756",
+    "read_at": "2026-12-03T03:09Z"
   }
 ]
