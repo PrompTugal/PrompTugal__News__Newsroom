@@ -33,7 +33,9 @@ export function check(doc) {
     if (v.last_checked != null && !TIME.test(v.last_checked)) e.push(`vaults[${i}].last_checked`);
     if (v.health != null && !/^[a-z-]{1,30}$/.test(v.health)) e.push(`vaults[${i}].health`);
     if (v.public_read_key != null && !/^[A-Za-z0-9:_.-]{8,200}$/.test(v.public_read_key)) e.push(`vaults[${i}].public_read_key`);
-    if (v.source_hosts !== undefined && (!Array.isArray(v.source_hosts) || !v.source_hosts.every((h) => HOST.test(h)))) e.push(`vaults[${i}].source_hosts`);
+    if (v.source_count !== undefined && v.source_count !== null && !(Number.isInteger(v.source_count) && v.source_count >= 0)) e.push(`vaults[${i}].source_count`);
+    // Host names never go in this public file (cl-6.vault, 02:43Z); an entry that carries them fails the build.
+    if (v.source_hosts !== undefined) e.push(`vaults[${i}].source_hosts is not allowed; give source_count`);
     for (const k of ['read_only', 'redistributable']) if (v[k] !== undefined && v[k] !== null && typeof v[k] !== 'boolean') e.push(`vaults[${i}].${k} must be true or false`);
     if (v.read_only_confirmed != null && !confirmed(v.read_only_confirmed)) e.push(`vaults[${i}].read_only_confirmed must be {at: UTC time, ref: reference}`);
   });
@@ -62,7 +64,7 @@ export function project(doc) {
       read_only: typeof v.read_only === 'boolean' ? v.read_only : null,
       redistributable: typeof v.redistributable === 'boolean' ? v.redistributable : null,
       read_only_confirmed: confirmed(v.read_only_confirmed) ? { at: v.read_only_confirmed.at, ref: redact(v.read_only_confirmed.ref) } : null,
-      source_host_count: Array.isArray(v.source_hosts) ? v.source_hosts.length : null, // counts only, never host names
+      source_count: Number.isInteger(v.source_count) ? v.source_count : null,
       public_read_key: keyShown(doc, v) ? v.public_read_key : 'pending',
     })),
     planned: (doc.planned || []).map((p) => ({ name: redact(p.name), purpose: redact(p.purpose), owner_agent: p.owner_agent ?? null })),

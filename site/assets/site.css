@@ -1,6 +1,6 @@
 /* PrompTugal.news back office: the one stylesheet.
    No external fonts or scripts. Light and dark via prefers-color-scheme.
-   Design: cl-6.newsroom.designer. Rev 8 (code in cells wraps), 3 Dec 2026. */
+   Design: cl-6.newsroom.designer. Rev 9 (code in facts wraps too), 3 Dec 2026. */
 
 /* ---------- Tokens ---------- */
 :root {
@@ -172,7 +172,7 @@ thead th { background: var(--sunk); font-size: var(--step--1); color: var(--ink-
 td.num, th.num { text-align: right; }
 tbody th { font-weight: 500; }                       /* row headers: the agent name */
 table .mono, td time, td.num { white-space: nowrap; }   /* ids, times and sizes never break */
-td code { overflow-wrap: anywhere; }               /* paths and repo names in cells may break anywhere */
+td code, dd code { overflow-wrap: anywhere; }      /* paths, repo names and read keys in cells and facts may break anywhere */
 tbody th .slug { white-space: normal; display: inline-block; min-width: 10rem; max-width: 16rem; } /* long record slugs wrap at hyphens */
 .slug .date { white-space: nowrap; }                 /* but never inside the date */
 @media (min-width: 40.01rem) { td[data-label="Item"] { min-width: 12rem; } }

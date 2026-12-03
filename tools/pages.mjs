@@ -212,7 +212,7 @@ ${rows}
     <p class="meta">Each item will hold: ${raw(v.library.item_fields.map((f) => html`<span class="mono">${f}</span>`).join(', '))}.</p>
   </aside>` : '  <p class="empty">No library yet.</p>';
   return shell({ path: 'vaults.html', title: 'Vaults', crumbs: [['index.html', 'Home']], sources: [source],
-    description: 'Back office vaults kept by cl-6.vault: purpose, owner, size, last check, health and read key.', body: html`  <p class="lead">Shared vaults kept by ${raw(agentA(v.maintainer))}. Read keys appear only once <a class="mono" href="team/cl-6.security.html">cl-6.security</a> has ruled that a key cannot write.</p>
+    description: 'Back office vaults kept by cl-6.vault: purpose, owner, size, last check, health and read key.', body: html`  <p class="lead">Shared vaults kept by ${raw(agentA(v.maintainer))}. Read keys appear once ${raw(agentA(v.maintainer))} lists them, after its check that each key can only read.</p>
 ${raw(howto ? '  <p class="meta"><a href="vaults/howto.html">How to open a vault</a></p>\n' : '')}
   <dl class="facts">
     <dt>Maintainer</dt><dd>${raw(agentA(v.maintainer))}</dd>
@@ -252,7 +252,7 @@ export function vaultPages(v, source, shell) {
     <dt>Read only</dt><dd>${yesNo(x.read_only)}</dd>
     <dt>Redistributable</dt><dd>${yesNo(x.redistributable)}</dd>
     <dt>Read-only check</dt><dd>${raw(x.read_only_confirmed ? html`${raw(time(x.read_only_confirmed.at))}, <span class="mono">${x.read_only_confirmed.ref}</span>` : 'not yet recorded')}</dd>
-    <dt>Source hosts</dt><dd>${x.source_host_count === null ? 'not stated' : x.source_host_count}</dd>
+    <dt>Sources</dt><dd>${x.source_count === null ? 'not stated' : x.source_count}</dd>
     <dt>Read key</dt><dd>${raw(keyCell(v, x))}</dd>
   </dl>
 ${raw(v.read_keys_listed ? '' : html`  <p class="meta">${v.read_keys_note || 'Read keys show as pending until cl-6.vault lists them.'}</p>\n`)}` })]);

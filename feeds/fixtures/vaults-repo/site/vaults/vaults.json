@@ -15,15 +15,13 @@
       "health": "ok",
       "public_read_key": "fixture-read-key-1",
       "secret": "dropped by the projection",
-      "source_hosts": [
-        "fixture.example.org"
-      ],
       "read_only": true,
       "redistributable": true,
       "read_only_confirmed": {
         "at": "2026-01-01T08:00Z",
         "ref": "fixture commit 0000000"
-      }
+      },
+      "source_count": 2
     }
   ],
   "planned": [

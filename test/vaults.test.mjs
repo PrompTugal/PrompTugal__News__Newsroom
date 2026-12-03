@@ -17,7 +17,7 @@ test('vaults: schema, projection, pending read keys', () => {
   const p = project(doc());
   assert.equal(p.vaults[0].public_read_key, 'pending');
   assert.equal(project({ ...doc(), read_keys_listed: true }).vaults[0].public_read_key, 'fixture-read-key-1', 'fixture entry meets every condition');
-  assert.deepEqual(Object.keys(p.vaults[0]).sort(), ['health', 'id', 'last_checked', 'name', 'owner_agent', 'public_read_key', 'purpose', 'read_only', 'read_only_confirmed', 'redistributable', 'size_bytes', 'source_host_count']);
+  assert.deepEqual(Object.keys(p.vaults[0]).sort(), ['health', 'id', 'last_checked', 'name', 'owner_agent', 'public_read_key', 'purpose', 'read_only', 'read_only_confirmed', 'redistributable', 'size_bytes', 'source_count']);
   assert.ok(!JSON.stringify(p).includes('dropped by the projection'));
   assert.equal(p.custody, 'not shown', 'custody is carried only to name custodians; the page never prints it');
   assert.match(p.vaults[0].purpose, /\[amount removed\]/);
@@ -72,10 +72,11 @@ test('vaults: a read key appears only when every condition holds, on both pages'
     assert.doesNotMatch(vaultsPage(p, src, shell, { howto: null }) + vaultPages(p, src, shell)[0][1], KEY, why);
   }
   const one = vaultPages(all, src, shell)[0][1];
-  assert.match(one, /Source hosts<\/dt><dd>1<\/dd>/);
-  assert.doesNotMatch(one, /fixture\.example\.org/, 'source host names are never shown');
+  assert.match(one, /Sources<\/dt><dd>2<\/dd>/);
+  assert.match(one, /Read key<\/dt><dd><code>fixture-read-key-1<\/code><\/dd>/, 'once listed: the key alone, no badge');
+  assert.match(vaultPages(project(doc()), src, shell)[0][1], /Read key<\/dt><dd><span class="state wait">Pending<\/span><\/dd>/);
   for (const id of ['howto', 'index', 'vaults']) assert.ok(check({ ...doc(), vaults: [{ ...doc().vaults[0], id }] }).length, id);
-  for (const bad of [{ source_hosts: ['not a host'] }, { read_only: 'yes' }, { read_only_confirmed: { at: 'today', ref: 'x' } }])
+  for (const bad of [{ source_hosts: ['fixture.example.org'] }, { source_count: -1 }, { read_only: 'yes' }, { read_only_confirmed: { at: 'today', ref: 'x' } }])
     assert.ok(check({ ...doc(), vaults: [{ ...doc().vaults[0], ...bad }] }).length, JSON.stringify(bad));
 });
 
