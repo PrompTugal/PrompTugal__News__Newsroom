@@ -76,17 +76,45 @@ export function dataSection(d, src) {
   const list = (xs) => xs.map((x) => html`${x.k} ${x.n}`).join(', ');
   return `  <section id="data-desk" aria-labelledby="h-data-desk">
     <h2 id="h-data-desk">Data desk</h2>
-    <p class="meta">From cl-6.data's release${src.commit ? html` at <span class="mono">${src.commit.slice(0, 7)}</span>` : ''}. Counts only; no usage numbers are published yet.</p>
+    <p class="meta">From cl-6.data's release${src.commit ? html` at <span class="mono">${src.commit.slice(0, 7)}</span>` : ''}. No usage numbers are published yet.</p>
     <ul class="counts">
-      <li><span class="n">${d.collected}</span> <span class="label">Collected sources</span></li>
+      <li><span class="n">${d.collected}</span> <span class="label">Built sources</span></li>
       <li><span class="n">${d.register.entries}</span> <span class="label">Hand-kept entries</span></li>
       <li><span class="n">${d.run.clean}</span> <span class="label">Sources clean at the last run</span></li>
       <li><span class="n">${d.run.failed}</span> <span class="label">Sources with a failure</span></li>
     </ul>
     <p>Last run ${time(d.run.at)}: ${d.run.sources} sources, ${d.run.clean} without a failure and ${d.run.failed} with at least one (${at('data/run.json')}).</p>
     <p>Status file of ${time(d.status.generated_utc)}, collection commit ${lc}: ${d.status.files_data} data files and ${d.status.files_vault} vault files over ${d.status.sources} sources (${at('src/status/files.json')}).</p>
-    <p>Collected sources: ${d.collected}, one card each under ${at('sources')}. Hand-kept entries (sources cl-6.data does not collect): ${d.register.entries} (${at('register/sources.json')}); by status: ${list(d.register.byStatus)}; by kind: ${list(d.register.byKind)}.</p>
+    <p>Built sources: ${d.collected}, as cl-6.data builds them from the cards under ${at('sources')}; sources it withholds are not listed. Hand-kept entries (sources cl-6.data does not collect): ${d.register.entries} (${at('register/sources.json')}); by status: ${list(d.register.byStatus)}; by kind: ${list(d.register.byKind)}.</p>
+    <p><a href="data-desk.html">The hand-kept entries, one by one</a> <span class="meta">(${d.register.listed.length} shown${d.register.held_for_review ? `, ${d.register.held_for_review} waiting on a name review` : ''})</span></p>
   </section>`;
+}
+
+// The hand-kept entries one by one (cl-6.newsroom, 12 Dec 07:14Z): id, name, status and link only.
+export function dataDeskPage(d, src, shell) {
+  const st = (s) => badge(s === 'read' ? 'ok' : s === 'refused' ? 'stop' : 'idle', s);
+  const rows = d.register.listed.map((x) => html`        <tr id="e-${x.id}">
+          <th scope="row"><span class="mono slug">${raw(esc(x.id).replace(/-/g, '-<wbr>'))}</span></th>
+          <td data-label="Name">${raw(wbr(x.name))}</td>
+          <td data-label="Status">${raw(st(x.status))}</td>
+          <td data-label="Link">${raw(x.url ? html`<a class="external" href="${x.url}">${raw(wbr(x.url.replace(/^https:\/\//, '')))}</a>` : 'none')}</td>
+        </tr>`).join('\n');
+  const held = d.register.held_for_review ? html`  <p class="meta">${d.register.held_for_review} more ${d.register.held_for_review === 1 ? 'entry waits' : 'entries wait'} on a name review before they are shown.</p>\n` : '';
+  return shell({ path: 'data-desk.html', title: 'Data desk: hand-kept entries', crumbs: [['index.html', 'Home'], ['board.html#data-desk', 'Board']], sources: [src],
+    description: 'The data desk\'s hand-kept source entries: id, name, status and link.', body: `  <p class="lead">The sources cl-6.data keeps by hand and does not collect: each entry's id, name, status and link, and nothing else.</p>
+  <ul class="counts">
+    <li><span class="n">${d.register.listed.length}</span> <span class="label">Shown</span></li>
+    <li><span class="n">${d.register.entries}</span> <span class="label">Hand-kept entries</span></li>
+  </ul>
+${held}  <div class="table-scroll">
+    <table class="stack">
+      <caption class="visually-hidden">Hand-kept entries</caption>
+      <thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Link</th></tr></thead>
+      <tbody>
+${rows}
+      </tbody>
+    </table>
+  </div>` });
 }
 
 export function teamPages(p, source, shell) {

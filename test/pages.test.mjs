@@ -105,20 +105,31 @@ test('data desk: counts and times only; never contact_channel, notes or entry na
   const doc = {
     run: { at: '2026-12-11T18:18:29Z', sources: [{ id: 'a', ok: 1, failed: 0, wrote: true }, { id: 'b', ok: 5, failed: 5 }] },
     status: { generated_utc: '2026-12-11T18:18:39Z', last_collection_commit: '256ab26', sources: [{ id: 'a', files_data: 3, files_vault: 0, title: 'T' }, { id: 'b', files_data: 2, files_vault: 7 }] },
-    register: { entries: [{ id: 'x', name: 'Jane Doe Newsletter', status: 'not-read', kind: 'newsletter', contact_channel: 'jane@example.org', notes: 'secret' }, { id: 'y', name: 'Y', status: 'read', kind: 'blog' }] },
-    cards: ['a', 'b', 'c'],
+    register: { entries: [{ id: 'x', name: 'Jane Doe Newsletter', status: 'not-read', kind: 'newsletter', url: 'https://jane.example.org', contact_channel: 'jane@example.org', notes: 'secret' }, { id: 'y', name: 'Y blog', status: 'read', kind: 'blog', url: 'https://y.example.org/', notes: 'n' }, { id: 'c', name: 'C', status: 'read', kind: 'blog', url: 'http://c.example.org' }] },
+    cards: [{ id: 'a', withheld: false }, { id: 'b', withheld: false }, { id: 'c', withheld: true }],
   };
   assert.deepEqual(data.check(doc), []);
   const p = data.project(doc, { repo: 'o/r', commit: 'c'.repeat(40) });
   const all = JSON.stringify(p);
-  for (const bad of ['Jane', 'example.org', 'secret', 'contact', 'notes']) assert.ok(!all.includes(bad), bad);
-  assert.equal(p.run.clean, 1); assert.equal(p.run.failed, 1); assert.equal(p.collected, 3); assert.equal(p.register.entries, 2);
+  for (const bad of ['Jane', 'jane.example.org', 'secret', 'contact', 'notes', 'c.example.org']) assert.ok(!all.includes(bad), bad);
+  assert.equal(p.run.clean, 1); assert.equal(p.run.failed, 1); assert.equal(p.collected, 2, 'withheld cards are not counted'); assert.equal(p.register.entries, 3);
+  assert.deepEqual(p.register.listed, [{ id: 'y', name: 'Y blog', status: 'read', url: 'https://y.example.org/' }], 'name-flagged and withheld entries are left out');
+  assert.equal(p.register.held_for_review, 1); assert.equal(p.register.held_withheld, 1);
+  assert.deepEqual(data.heldIds(doc), ['x']);
+  assert.equal(data.project(doc, { allowed: ['Jane Doe', 'Doe Newsletter'] }).register.listed.length, 2, 'an allowed phrase lets the entry show');
   assert.equal(p.status.files_data, 5); assert.equal(p.status.files_vault, 7);
   assert.equal(p.status.last_collection_link, 'https://github.com/o/r/commit/256ab26');
   const h = dataSection(p, { repo: 'o/r', commit: 'c'.repeat(40) });
-  assert.match(h, /<span class="n">3<\/span> <span class="label">Collected sources<\/span>/);
-  assert.match(h, /<span class="n">2<\/span> <span class="label">Hand-kept entries<\/span>/);
+  assert.match(h, /<span class="n">2<\/span> <span class="label">Built sources<\/span>/);
+  assert.match(h, /<span class="n">3<\/span> <span class="label">Hand-kept entries<\/span>/);
+  assert.match(h, /1 shown, 1 waiting on a name review/);
+  const { dataDeskPage } = await import('../tools/pages.mjs');
+  const { page } = await import('../tools/lib/html.mjs');
+  const dp = dataDeskPage(p, { id: 'data', fixture: 'f', read_at: '2026-01-01T00:00Z' }, (o) => page({ ...o, config: {} }));
+  assert.match(dp, /<a class="external" href="https:\/\/y.example.org\/">y\.<wbr>example\.<wbr>org\/<wbr><\/a>/);
+  assert.doesNotMatch(dp, /Jane|secret|c\.example/);
+  assert.match(dp, /1 more entry waits on a name review/);
   assert.doesNotMatch(h, /object Object|Jane/);
-  for (const patch of [{ run: { at: 'x', sources: [] } }, { status: { ...doc.status, last_collection_commit: 'main' } }, { register: { entries: [{ id: 'Bad Id', status: 'read', kind: 'blog' }] } }, { cards: ['../x'] }])
+  for (const patch of [{ run: { at: 'x', sources: [] } }, { status: { ...doc.status, last_collection_commit: 'main' } }, { register: { entries: [{ id: 'Bad Id', status: 'read', kind: 'blog' }] } }, { cards: [{ id: '../x', withheld: false }] }, { cards: ['a'] }, { register: { entries: [{ id: 'z', status: 'read', kind: 'blog' }] } }])
     assert.ok(data.check({ ...doc, ...patch }).length, JSON.stringify(patch));
 });

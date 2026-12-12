@@ -16,7 +16,7 @@ import * as stories from './feeds/stories.mjs';
 import * as proof from './feeds/proof.mjs';
 import * as data from './feeds/data.mjs';
 import { markdown } from './lib/markdown.mjs';
-import { setTeam, dataSection, boardPage, teamPages, homePage, vaultsPage, vaultPages, howItWorksPage, storiesPage, proofPage } from './pages.mjs';
+import { setTeam, dataSection, dataDeskPage, boardPage, teamPages, homePage, vaultsPage, vaultPages, howItWorksPage, storiesPage, proofPage } from './pages.mjs';
 import { phraseFlags } from './lib/names.mjs';
 import { redact } from './lib/redact.mjs';
 import { execFileSync } from 'node:child_process';
@@ -196,11 +196,18 @@ async function loadData(f) {
   const src = source(f);
   const read = async (p) => { if (!src.paths.has(p)) throw new Error(`${f.id}: ${p} is not in the source`); try { return JSON.parse((await src.read(p)).toString('utf8')); } catch { throw new Error(`${f.id}: ${p} is not JSON`); } };
   const doc = { run: await read(f.run), status: await read(f.status), register: await read(f.register),
-    cards: [...src.paths].filter((p) => p.startsWith(f.cards_dir + '/') && /^[^/]+\/card\.json$/.test(p.slice(f.cards_dir.length + 1))).map((p) => p.split('/').slice(-2)[0]).sort() };
+    cards: [] };
+  // Each card is read only for its id and whether cl-6.data withholds it ("withheld": built sources only are counted).
+  for (const p of [...src.paths].filter((p) => p.startsWith(f.cards_dir + '/') && /^[^/]+\/card\.json$/.test(p.slice(f.cards_dir.length + 1))).sort()) {
+    let card; try { card = JSON.parse((await src.read(p)).toString('utf8')); } catch { throw new Error(`${f.id}: ${p} is not JSON`); }
+    doc.cards.push({ id: p.split('/').slice(-2)[0], withheld: card.withheld !== undefined && card.withheld !== null && card.withheld !== false });
+  }
   const errs = data.check(doc);
   if (errs.length) throw new Error(`${f.id}: ${errs.length} schema error(s): ${errs.slice(0, 10).join('; ')}`);
   // The release's own time (the last run) is the data's date, not the commit's.
-  return { projected: data.project(doc, src.fixture ? {} : { repo: f.repo, commit: f.commit }), doc, source: { ...src.label, as_of: doc.run.at }, fixture: src.fixture };
+  const allowed = readJson('feeds/names-allow.json');
+  for (const id of data.heldIds(doc, allowed)) console.log(`build: data: held for name review: ${id}`);
+  return { projected: data.project(doc, { ...(src.fixture ? {} : { repo: f.repo, commit: f.commit }), allowed }), doc, source: { ...src.label, as_of: doc.run.at }, fixture: src.fixture };
 }
 
 // ---------- Pages ----------
@@ -308,6 +315,7 @@ if (built.agents) {
   out('site/board.html', boardPage(built.agents.projected, built.agents.source, shell, built.data ? { data: built.data.projected, dataSource: built.data.source } : {}));
   for (const [path, body] of teamPages(built.agents.projected, built.agents.source, shell)) out(`site/${path}`, body);
 }
+if (built.data) out('site/data-desk.html', dataDeskPage(built.data.projected, built.data.source, shell));
 if (built.stories) out('site/stories.html', storiesPage(built.stories.projected, built.stories.source, shell, { proofIds: new Set((built.proof?.projected.stories || []).map((x) => x.id)) }));
 if (built.proof) out('site/proof.html', proofPage(built.proof.projected, built.proof.source, shell));
 const fed = { 'vaults.html': built.vaults, 'board.html': built.agents, 'team/index.html': built.agents, 'stories.html': built.stories, 'proof.html': built.proof };

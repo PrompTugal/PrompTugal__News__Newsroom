@@ -188,7 +188,353 @@
           "k": "weather warnings feed",
           "n": 1
         }
-      ]
+      ],
+      "listed": [
+        {
+          "id": "abusech-threatfox",
+          "name": "abuse.ch ThreatFox",
+          "status": "not-read",
+          "url": "https://threatfox.abuse.ch/"
+        },
+        {
+          "id": "abusech-urlhaus",
+          "name": "abuse.ch URLhaus",
+          "status": "not-read",
+          "url": "https://urlhaus.abuse.ch/"
+        },
+        {
+          "id": "aemtg-praia-da-rocha",
+          "name": "Ondas em Direto, Praia da Rocha (AEMTG)",
+          "status": "read",
+          "url": "https://meteorologia.aemtg.pt/video"
+        },
+        {
+          "id": "aguasdoalgarve-disponibilidades-hidricas",
+          "name": "Águas do Algarve: Disponibilidades Hídricas (reservoir storage table)",
+          "status": "not-read",
+          "url": "https://www.aguasdoalgarve.pt/content/disponibilidades-hidricas"
+        },
+        {
+          "id": "apa-monitorizacao-agrometeorologica-hidrologica",
+          "name": "APA / Comissão Permanente da Seca: monthly agrometeorological and hydrological monitoring report (PDF)",
+          "status": "not-read",
+          "url": "https://apambiente.pt/agua/ano-hidrologico-20252026"
+        },
+        {
+          "id": "aps-algarve",
+          "name": "APS - Administração dos Portos de Sines e do Algarve (Porto de Portimão)",
+          "status": "not-read",
+          "url": "https://www.apsinesalgarve.pt/"
+        },
+        {
+          "id": "autodromo-algarve",
+          "name": "Autódromo Internacional do Algarve (race calendar)",
+          "status": "not-read",
+          "url": "https://autodromodoalgarve.com/race-calendar/"
+        },
+        {
+          "id": "barbican",
+          "name": "Barbican what's on",
+          "status": "not-read",
+          "url": "https://www.barbican.org.uk/"
+        },
+        {
+          "id": "blog-aventar",
+          "name": "Aventar",
+          "status": "not-read",
+          "url": "https://aventar.eu/"
+        },
+        {
+          "id": "blog-blasfemias",
+          "name": "Blasfémias",
+          "status": "not-read",
+          "url": "https://blasfemias.net/"
+        },
+        {
+          "id": "blog-delito-de-opiniao",
+          "name": "Delito de Opinião",
+          "status": "not-read",
+          "url": "https://delitodeopiniao.blogs.sapo.pt/"
+        },
+        {
+          "id": "blog-ladroes-de-bicicletas",
+          "name": "Ladrões de Bicicletas",
+          "status": "not-read",
+          "url": "https://ladroesdebicicletas.blogspot.com/"
+        },
+        {
+          "id": "blog-matosinhos-tech",
+          "name": "matosinhos.tech",
+          "status": "not-read",
+          "url": "https://matosinhostech.substack.com/"
+        },
+        {
+          "id": "blog-mt-newsletter",
+          "name": "MT newsletter (matosinhos.tech)",
+          "status": "not-read",
+          "url": "https://mtnewsletter.substack.com/"
+        },
+        {
+          "id": "blog-o-insurgente",
+          "name": "O Insurgente",
+          "status": "not-read",
+          "url": "https://oinsurgente.org/"
+        },
+        {
+          "id": "blog-portugalist",
+          "name": "Portugalist",
+          "status": "not-read",
+          "url": "https://portugalist.com/"
+        },
+        {
+          "id": "blog-pplware",
+          "name": "Pplware",
+          "status": "not-read",
+          "url": "https://pplware.sapo.pt/"
+        },
+        {
+          "id": "blog-shifter",
+          "name": "Shifter",
+          "status": "not-read",
+          "url": "https://shifter.pt/"
+        },
+        {
+          "id": "blog-tugatech",
+          "name": "TugaTech",
+          "status": "not-read",
+          "url": "https://tugatech.com.pt/"
+        },
+        {
+          "id": "blog-unbabel",
+          "name": "Unbabel blog",
+          "status": "not-read",
+          "url": "https://unbabel.com/blog/"
+        },
+        {
+          "id": "cm-albufeira",
+          "name": "Câmara Municipal de Albufeira",
+          "status": "not-read",
+          "url": "https://www.cm-albufeira.pt/"
+        },
+        {
+          "id": "cm-faro",
+          "name": "Câmara Municipal de Faro",
+          "status": "not-read",
+          "url": "https://www.cm-faro.pt/"
+        },
+        {
+          "id": "cm-loule",
+          "name": "Câmara Municipal de Loulé",
+          "status": "not-read",
+          "url": "https://www.cm-loule.pt/"
+        },
+        {
+          "id": "cm-portimao",
+          "name": "Câmara Municipal de Portimão",
+          "status": "not-read",
+          "url": "https://www.cm-portimao.pt/"
+        },
+        {
+          "id": "cm-silves",
+          "name": "Câmara Municipal de Silves",
+          "status": "not-read",
+          "url": "https://www.cm-silves.pt/"
+        },
+        {
+          "id": "cm-tavira",
+          "name": "Câmara Municipal de Tavira",
+          "status": "read",
+          "url": "https://www.cm-tavira.pt/"
+        },
+        {
+          "id": "cnpd-decisions",
+          "name": "CNPD (Comissão Nacional de Protecção de Dados) decisions",
+          "status": "not-read",
+          "url": "https://www.cnpd.pt/decisoes/deliberacoes/"
+        },
+        {
+          "id": "cordis",
+          "name": "CORDIS (EU research projects)",
+          "status": "not-read",
+          "url": "https://cordis.europa.eu/"
+        },
+        {
+          "id": "cp",
+          "name": "CP - Comboios de Portugal",
+          "status": "not-read",
+          "url": "https://www.cp.pt/"
+        },
+        {
+          "id": "dadosgov-albufeiras-aguas-publicas-pc",
+          "name": "dados.gov.pt: Albufeiras de águas públicas de Portugal continental (APA, INSPIRE polygons)",
+          "status": "not-read",
+          "url": "https://dados.gov.pt/datasets/albufeiras-de-aguas-publicas-de-portugal-continental"
+        },
+        {
+          "id": "dadosgov-atlas-agua-albufeiras-barragem",
+          "name": "dados.gov.pt: Atlas da Água - Albufeiras (Barragem) (APA, dam coordinates)",
+          "status": "not-read",
+          "url": "https://dados.gov.pt/datasets/atlas-da-agua-albufeiras-barragem"
+        },
+        {
+          "id": "data-police-uk",
+          "name": "data.police.uk (street-level crime and outcomes)",
+          "status": "not-read",
+          "url": "https://data.police.uk/"
+        },
+        {
+          "id": "dgadr-albufeiras-hidroagricolas",
+          "name": "DGADR: storage in hydro-agricultural reservoirs (weekly)",
+          "status": "not-read",
+          "url": "https://www.dgadr.gov.pt/"
+        },
+        {
+          "id": "eea-air-quality-download",
+          "name": "EEA air quality download service (Parquet, E1a up-to-date measurements)",
+          "status": "not-read",
+          "url": "https://eeadmz1-downloads-api-appservice.azurewebsites.net/"
+        },
+        {
+          "id": "eurostat-api",
+          "name": "Eurostat dissemination API (JSON-stat 2.0 and SDMX 2.1/3.0)",
+          "status": "read",
+          "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
+        },
+        {
+          "id": "eventbrite",
+          "name": "Eventbrite",
+          "status": "not-read",
+          "url": "https://www.eventbrite.com/"
+        },
+        {
+          "id": "facebook-autodromo",
+          "name": "Autódromo Internacional do Algarve on Facebook",
+          "status": "not-read",
+          "url": "https://www.facebook.com/AutodromodoAlgarve"
+        },
+        {
+          "id": "linkedin",
+          "name": "LinkedIn",
+          "status": "not-read",
+          "url": "https://www.linkedin.com/"
+        },
+        {
+          "id": "lisboa-pt",
+          "name": "Câmara Municipal de Lisboa (lisboa.pt)",
+          "status": "not-read",
+          "url": "https://www.lisboa.pt/"
+        },
+        {
+          "id": "londonist",
+          "name": "Londonist",
+          "status": "not-read",
+          "url": "https://londonist.com/"
+        },
+        {
+          "id": "luma",
+          "name": "Luma",
+          "status": "not-read",
+          "url": "https://luma.com/"
+        },
+        {
+          "id": "mastodon",
+          "name": "Mastodon (mastodon.social as the example instance)",
+          "status": "read",
+          "url": "https://mastodon.social/"
+        },
+        {
+          "id": "meetup",
+          "name": "Meetup",
+          "status": "not-read",
+          "url": "https://www.meetup.com/"
+        },
+        {
+          "id": "meta",
+          "name": "Meta (Instagram and Facebook)",
+          "status": "not-read",
+          "url": "https://www.instagram.com/"
+        },
+        {
+          "id": "odiariodeportugal",
+          "name": "O Diário de Portugal",
+          "status": "not-read",
+          "url": "https://odiariodeportugal.pt/"
+        },
+        {
+          "id": "perplexity",
+          "name": "Perplexity",
+          "status": "not-read",
+          "url": "https://www.perplexity.ai/"
+        },
+        {
+          "id": "sideevents-guide",
+          "name": "sideevents.guide",
+          "status": "not-read",
+          "url": "https://sideevents.guide/"
+        },
+        {
+          "id": "skylinewebcams",
+          "name": "SkylineWebcams",
+          "status": "not-read",
+          "url": "https://www.skylinewebcams.com/en/webcam/portugal/algarve.html"
+        },
+        {
+          "id": "teatro-das-figuras",
+          "name": "Teatro das Figuras (Faro)",
+          "status": "read",
+          "url": "https://teatrodasfiguras.pt/agenda"
+        },
+        {
+          "id": "telegram-algarvevents",
+          "name": "algarvevents (public Telegram channel)",
+          "status": "not-read",
+          "url": "https://t.me/s/algarvevents"
+        },
+        {
+          "id": "tiktok",
+          "name": "TikTok",
+          "status": "not-read",
+          "url": "https://www.tiktok.com/"
+        },
+        {
+          "id": "turismo-portugal",
+          "name": "Turismo de Portugal (visitportugal.com)",
+          "status": "not-read",
+          "url": "https://www.visitportugal.com/"
+        },
+        {
+          "id": "ualg",
+          "name": "Universidade do Algarve (ualg.pt agenda)",
+          "status": "not-read",
+          "url": "https://www.ualg.pt/"
+        },
+        {
+          "id": "visitalgarve",
+          "name": "Região de Turismo do Algarve (visitalgarve.pt)",
+          "status": "not-read",
+          "url": "https://www.visitalgarve.pt/"
+        },
+        {
+          "id": "x-motogp",
+          "name": "MotoGP on X",
+          "status": "not-read",
+          "url": "https://x.com/MotoGP"
+        },
+        {
+          "id": "x-twitter",
+          "name": "X (Twitter)",
+          "status": "not-read",
+          "url": "https://x.com/"
+        },
+        {
+          "id": "youtube",
+          "name": "YouTube (Data API)",
+          "status": "not-read",
+          "url": "https://www.youtube.com/"
+        }
+      ],
+      "held_for_review": 89,
+      "held_withheld": 0
     },
     "collected": 29
   }
