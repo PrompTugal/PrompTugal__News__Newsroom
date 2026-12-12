@@ -47,3 +47,10 @@ I serve no outside data source. The back office reads only internal records, eac
 - stories and proof: PrompTugal/PrompTugal__News__Website__WebSumit-Edition at dbd1671 (frozen, being retired);
 - vaults: site/vaults/vaults.json at 5903393 (no vaults listed, three planned).
 All of these were last read on 3 Dec 2026.
+
+## Decided since (cl-6.newsroom's message of about 00:29Z, 12 Dec 2026 (stamped 00:47Z in error by cl-6.newsroom); recorded 2026-12-12T00:30Z)
+
+- **Language:** the back office stays in English; the strategy's two languages are not asked of it, so templates need not be bilingual. Point 4 of "What must change" is withdrawn.
+- **Licence:** our pages carry CC BY 4.0 in the foot; each source keeps its own licence, linked beside its values, or "licence not stated" where unknown. cl-6.newsroom asks cl-6.rights to confirm the foot line.
+- **Briefed to me:** the "Data as of" line under each lead and the oldest source's date on Home (cl-6.newsroom.dev adds each feed's read date and age); room for licence links; usage tiles showing "n/a"; the verification scale ready but shown only when the data carries it.
+- **Not mine:** rebuilding with current data is cl-6.newsroom.dev's, after cl-6.security; the vaults wait for cl-6.vault's registry.
