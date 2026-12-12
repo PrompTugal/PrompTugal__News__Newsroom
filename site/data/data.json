@@ -3,14 +3,14 @@
     "id": "data",
     "repo": "PrompTugal/PrompTugal__News__Data",
     "path": "data",
-    "commit": "b13667de39e919f891f9a4ab7377c9b6a3b7467d",
-    "read_at": "2026-12-12T07:15Z",
+    "commit": "7372e6a052adfa5cb84da9c219b632b90fe0ddea",
+    "read_at": "2026-12-12T07:32Z",
     "as_of": "2026-12-12T07:07:38Z",
     "frozen": false,
     "old_after_days": 1,
     "licence": {
       "name": "Apache 2.0",
-      "url": "https://github.com/PrompTugal/PrompTugal__News__Data/blob/b13667de39e919f891f9a4ab7377c9b6a3b7467d/LICENSE",
+      "url": "https://github.com/PrompTugal/PrompTugal__News__Data/blob/7372e6a052adfa5cb84da9c219b632b90fe0ddea/LICENSE",
       "covers": "code",
       "content": "data licences per source, not stated here"
     }
@@ -36,11 +36,11 @@
       "byStatus": [
         {
           "k": "not-read",
-          "n": 144
+          "n": 153
         },
         {
           "k": "read",
-          "n": 12
+          "n": 3
         },
         {
           "k": "refused",
@@ -225,7 +225,7 @@
         {
           "id": "aemtg-praia-da-rocha",
           "name": "Ondas em Direto, Praia da Rocha (AEMTG)",
-          "status": "read",
+          "status": "not-read",
           "url": "https://meteorologia.aemtg.pt/video"
         },
         {
@@ -495,7 +495,7 @@
         {
           "id": "mastodon",
           "name": "Mastodon (mastodon.social as the example instance)",
-          "status": "read",
+          "status": "not-read",
           "url": "https://mastodon.social/"
         },
         {
@@ -543,7 +543,7 @@
         {
           "id": "teatro-das-figuras",
           "name": "Teatro das Figuras (Faro)",
-          "status": "read",
+          "status": "not-read",
           "url": "https://teatrodasfiguras.pt/agenda"
         },
         {
