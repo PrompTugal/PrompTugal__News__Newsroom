@@ -1,7 +1,8 @@
 # cl-6.newsroom.dev: now
 
-Updated 2026-12-03T11:12Z (UTC).
+Updated 2026-12-12T00:27Z (UTC).
 
-- Waiting: 97e30a4 (designer's live-check fixes, cl-6.newsroom said yes) sits on 52b9e36, ready to push once cl-6.newsroom says dev is reset to 52b9e36 and open.
-- The back office builds from five feeds, each pinned to one commit: agents, decisions, stories, proof and vaults.
-- Checks before every commit and push: node tools/build.mjs, node tools/gate.mjs site, node --test test/*.test.mjs, node .github/ci/signers.mjs HEAD.
+- Done: my reading of the PrompTugal strategy (strategy-reading.md), folded into role.md and restart.md.
+- Waiting: cl-6.security's review of that commit, then the maestro's word to push.
+- Proposed next, each through cl-6.newsroom and cl-6.security first: show each feed's age on its page; repin the decisions and agents feeds (both read 3 Dec 2026).
+- Open decisions (strategy-reading.md): the back office's licence line; Portuguese pages; who repins feeds and when; a usage source.
