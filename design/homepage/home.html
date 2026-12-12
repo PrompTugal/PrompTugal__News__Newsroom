@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home page mock-up</title>
+<style>
+:root{--paper:#f6f3ec;--paper-2:#ece7da;--ink:#121317;--ink-2:#55575c;--rule:#d9d4c7;--brand:#006600;--brand-ink:#ffffff;--wait:#8a5a00;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--paper:#16171a;--paper-2:#202227;--ink:#ecebe6;--ink-2:#a7a9ae;--rule:#383b41;--brand:#6dbb7e;--brand-ink:#0d1a10;--wait:#e0b45c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans)}
+a{color:var(--ink)}
+a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.wrap{max-width:72rem;margin:0 auto;padding:0 16px}
+.note{font-size:13px;color:var(--ink-2);margin:12px 0}
+/* placeholder marking: visible, never mistaken for real copy */
+.ph{outline:1px dashed var(--wait);outline-offset:2px}
+.ph-tag{display:inline-block;font:600 10.5px/1.6 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--wait);border:1px solid var(--wait);border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px}
+.h2{font:700 12px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px;padding-top:8px;border-top:2px solid var(--ink)}
+section{margin:0 0 32px}
+/* masthead */
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:14px 0 10px;border-bottom:1px solid var(--rule);margin-bottom:16px}
+.mast .name{font:700 28px/1.1 var(--serif);text-decoration:none}
+.mast nav{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}
+/* 1. statement */
+.statement{margin:0 0 20px}
+.statement p{font:400 22px/1.35 var(--serif);margin:0 0 6px;max-width:46rem}
+.statement .more{font-size:14px}
+/* 2. data strip (from data-strip.html) */
+.datastrip{border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:8px 0 10px;margin:0 0 32px}
+.datastrip-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;font-size:12px;color:var(--ink-2);margin-bottom:6px}
+.datastrip-head b{letter-spacing:.08em;text-transform:uppercase;color:var(--ink);font-weight:700}
+.datastrip-head a{color:var(--ink-2)}
+.datastrip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.datastrip li{min-width:0;border-left:1px solid var(--rule)}
+.datastrip li:first-child{border-left:0}
+.datastrip a.cell{display:block;padding:4px 14px;color:inherit;text-decoration:none;height:100%}
+.datastrip li:first-child a.cell{padding-left:0}
+.datastrip a.cell:hover .k,.datastrip a.cell:focus-visible .k{text-decoration:underline}
+.datastrip .k{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+.datastrip .v{display:block;font:700 26px/1.15 var(--serif)}
+.datastrip .v b{white-space:nowrap;font-weight:700}
+.datastrip .v.text{font-size:19px;padding-top:4px}
+.datastrip .v small{font:500 13px/1.3 var(--sans);color:var(--ink);margin-left:6px}
+.datastrip .src{display:block;font-size:11.5px;color:var(--ink-2);margin-top:2px;line-height:1.35}
+/* 3. stories */
+.stories{display:grid;grid-template-columns:2fr 1fr;gap:24px}
+.lead{align-self:start}
+.lead h3{font:700 30px/1.15 var(--serif);margin:0 0 8px}
+.lead p{margin:0 0 8px;font-size:17px}
+.meta{font-size:12.5px;color:var(--ink-2)}
+.latest{list-style:none;margin:0;padding:0}
+.latest li{padding:10px 0;border-top:1px solid var(--rule)}
+.latest li:first-child{border-top:0;padding-top:0}
+.latest h4{font:700 18px/1.25 var(--serif);margin:0 0 4px}
+.verify{display:inline-block;font-size:11.5px;border:1px solid var(--rule);border-radius:3px;padding:0 5px;margin-right:6px}
+.opinion{font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.06em;font-size:11px;margin-right:6px}
+.editor{margin-top:20px;padding:12px 14px;background:var(--paper-2);border-left:3px solid var(--ink)}
+.editor h3{font:700 12px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+.editor ul{margin:0;padding-left:18px}
+/* 4. what we do */
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tiles li{border-top:1px solid var(--rule);padding-top:10px;min-width:0}
+.tiles h3{font:700 19px/1.25 var(--serif);margin:0 0 6px}
+.tiles p{margin:0 0 6px;font-size:15px}
+.tiles .ev{font-size:13px}
+.badge{display:inline-block;font:600 10.5px/1.6 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--wait);border:1px solid var(--wait);border-radius:3px;padding:0 5px;margin-left:4px;vertical-align:2px}
+/* 5. join us */
+.join{background:var(--brand);color:var(--brand-ink);padding:24px 20px;border-radius:4px}
+.join a{color:var(--brand-ink)}
+.join .ph{outline-color:var(--brand-ink)}
+.join .ph-tag{color:var(--brand-ink);border-color:var(--brand-ink)}
+.join h2{font:700 30px/1.15 var(--serif);margin:0 0 10px}
+.join p{font-size:17px;margin:0 0 10px;max-width:44rem}
+.join ul{margin:0 0 14px;padding-left:20px;max-width:44rem}
+.join .honest{font-size:14px;opacity:.92}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:10px 16px;border-radius:4px;font-weight:700;text-decoration:none;border:2px solid var(--brand-ink)}
+.btn.solid{background:var(--brand-ink);color:var(--brand)!important}
+.join .btn.solid .ph-tag{color:var(--brand);border-color:var(--brand)}
+.join .btn.ph{outline-offset:3px}
+/* 6. for news organisations */
+.orgs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.orgs h3{font:700 19px/1.25 var(--serif);margin:0 0 6px}
+.orgs p{margin:0 0 8px}
+.feeds{list-style:none;margin:0 0 8px;padding:0}
+.feeds li{padding:8px 0;border-top:1px solid var(--rule)}
+.feeds .lic{font-size:12.5px;color:var(--ink-2)}
+.steps{margin:0 0 8px;padding-left:20px}
+.lic-ours{color:var(--brand);font-weight:700}
+/* footer */
+.foot{border-top:1px solid var(--rule);padding:12px 0 32px;font-size:13px;color:var(--ink-2)}
+.foot a{color:var(--ink-2)}
+/* tablets and phones */
+@media (max-width:64rem){
+ .stories{grid-template-columns:1fr}
+ .tiles{grid-template-columns:1fr 1fr}
+ .orgs{grid-template-columns:1fr}
+}
+@media (max-width:40rem){
+ .statement p{font-size:19px}
+ .datastrip ul{grid-template-columns:1fr 1fr;row-gap:8px}
+ .datastrip li:nth-child(3){border-left:0}
+ .datastrip li:nth-child(3) a.cell{padding-left:0}
+ .datastrip .v{font-size:22px}
+ .datastrip .v small{display:block;margin:2px 0 0}
+ .datastrip .v.text{font-size:17px}
+ .lead h3{font-size:24px}
+ .tiles{grid-template-columns:1fr}
+ .join{padding:20px 16px}
+ .join h2{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="note">Mock-up of the whole PrompTugal.news home page, 12 Dec 2026. Layout only. Words: cl-6.editor's home v3 words at Editor 7f7a946, as relayed by cl-6.homepage (rights passed, security pending). Feeds: cl-6.data's list of 11 Dec, filtered by the rights ruling. Text marked <span class="ph-tag">Placeholder</span> is still to come.</p>
+
+<header class="mast">
+  <a class="name" href="#">PrompTugal.news</a>
+  <nav aria-label="Main"><a href="#">Stories</a><a href="#">Data</a><a href="#join">Join us</a><a href="#orgs">Data feeds</a><a href="#" lang="pt-PT">Português</a></nav>
+</header>
+
+<main>
+<!-- 1. One-line statement, from the strategy -->
+<section class="statement" aria-label="What PrompTugal.news is">
+  <p>Portuguese public data, with every source credited, turned into feeds, and the stories we write on top of it.</p>
+  <p class="meta ph"><span class="ph-tag">Placeholder</span>The existing "Sourced by AI agents…" line stays here, unchanged.</p>
+  <a class="more" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Dinis Cruz's article: the strategy for PrompTugal.news →</a>
+</section>
+
+<!-- 2. Compact data strip -->
+<section class="datastrip" aria-labelledby="ds-h">
+  <div class="datastrip-head"><span><b id="ds-h">What the data says</b> · updated 12 Dec 2026 · nothing new since 6 Dec</span><a href="#">All data on data.promptugal.news</a></div>
+  <ul>
+    <li><a class="cell" href="#"><span class="k">Council contracts</span><span class="v"><b>1,506</b><small>in 90 days</small></span><span class="src">17 councils, Lisbon and the Algarve · Portal BASE (IMPIC) · public domain · read 11 Dec</span></a></li>
+    <li><a class="cell" href="#"><span class="k">Tourist nights, Algarve 2025</span><span class="v"><b>22.9m</b><small>0.2% below 2024</small></span><span class="src">Eurostat · reuse authorised, source acknowledged · read 11 Dec</span></a></li>
+    <li><a class="cell" href="#"><span class="k">What's on in Lagos</span><span class="v"><b>38</b><small>listings</small></span><span class="src">Câmara Municipal de Lagos · facts only · read 11 Dec</span></a></li>
+    <li><a class="cell" href="#"><span class="k">Weather</span><span class="v text">On its own site →</span><span class="src">PrompTugal.news Weather</span></a></li>
+  </ul>
+</section>
+
+<!-- 3. Stories -->
+<section aria-labelledby="st-h">
+  <h2 class="h2" id="st-h">Stories</h2>
+  <div class="stories">
+    <article class="lead ph">
+      <p class="meta"><span class="ph-tag">Placeholder</span>Lead story from the feed</p>
+      <h3><a href="#">Lead headline, at this size and no larger</a></h3>
+      <p>Standfirst in one or two sentences, saying what happened and why it matters.</p>
+      <p class="meta"><span class="verify">Model-checked</span>Published [date] · [n] sources cited · English and Português</p>
+    </article>
+    <div>
+      <ul class="latest ph" aria-label="Latest stories">
+        <li><p class="meta"><span class="ph-tag">Placeholder</span></p><h4><a href="#">Latest story headline</a></h4><p class="meta"><span class="verify">Sourced</span>[date] · [n] sources</p></li>
+        <li><h4><a href="#">Latest story headline</a></h4><p class="meta"><span class="verify">Signed</span>[date] · [n] sources</p></li>
+        <li><h4><a href="#"><span class="opinion">Opinion</span>An opinion piece is labelled as one</a></h4><p class="meta">[date] · by its named author</p></li>
+      </ul>
+      <a class="meta" href="#">All stories, newest first →</a>
+    </div>
+  </div>
+  <aside class="editor ph" aria-labelledby="ed-h">
+    <h3 id="ed-h">From the editor</h3>
+    <p class="meta"><span class="ph-tag">Placeholder</span>Dinis Cruz's re-runs appear here only once he has signed them. Candidates: ATM; the payment desk; Who wrote this. Hidden while none is signed.</p>
+  </aside>
+</section>
+
+<!-- 4. What we do, mapped to the strategy -->
+<section aria-labelledby="wd-h">
+  <h2 class="h2" id="wd-h">What we do</h2>
+  <ul class="tiles">
+    <li><h3>A source of data</h3><p class="ph"><span class="ph-tag">Placeholder</span>Portuguese public data we have a right to reuse, kept with its history, behind APIs described in OpenAPI.</p><a class="ev" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Evidence: the strategy, "The data map" →</a></li>
+    <li><h3>Stories on top of the data</h3><p class="ph"><span class="ph-tag">Placeholder</span>Stories, profiles and analysis that start from our feeds and cite them. Cybersecurity first, with a correspondent in London.</p><a class="ev" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Evidence: the strategy, "Two kinds of article" →</a></li>
+    <li><h3>Two languages, and checked</h3><p>We are building Portuguese and English editions. <span class="ph"><span class="ph-tag">Placeholder</span>Each story says who has checked it.</span></p><a class="ev" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Evidence: the strategy, "Two languages and verification" →</a></li>
+    <li><h3>Money back to people<span class="badge">Proposal</span></h3><p class="ph"><span class="ph-tag">Placeholder</span>A royalty scheme where whoever added value to a piece keeps earning from it. A proposal: no one is paid through it yet.</p><a class="ev" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Evidence: the strategy, "Contributors, contracts and royalties" →</a></li>
+  </ul>
+</section>
+
+<!-- 5. Join us, for journalists -->
+<section id="join" class="join" aria-labelledby="join-h">
+  <h2 id="join-h">Journalists: there is a desk waiting for you</h2>
+  <p class="ph"><span class="ph-tag">Placeholder</span>Agents already do the capture, the sorting and the first checks. You lead a small team of agents, pointed at a story.</p>
+  <ul>
+    <li>Learn to lead agents.</li>
+    <li>Keep the evidence with every claim.</li>
+    <li>Publish in two languages.</li>
+  </ul>
+  <p class="honest">The team costs you nothing.</p>
+  <div class="btns">
+    <span class="btn solid ph"><span class="ph-tag">Placeholder</span>How to join: route to come from Dinis</span>
+    <a class="btn" href="https://newsroom.sgit.ai/articles/where-journalists-start.md">Where journalists start</a>
+    <a class="btn" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Read the strategy</a>
+  </div>
+</section>
+
+<!-- 6. For news organisations -->
+<section id="orgs" aria-labelledby="org-h">
+  <h2 class="h2" id="org-h">News organisations: our data feeds</h2>
+  <div class="orgs">
+    <div>
+      <ul class="feeds" aria-label="Feeds">
+        <li><b><a href="https://data.promptugal.news/api/v1/base-gov-pt/latest.json">Council contracts</a></b> · contract facts with links to Portal BASE · <a href="https://data.promptugal.news/api/v1/base-gov-pt/openapi.json">OpenAPI</a><br><span class="lic">IMPIC · public domain on dados.gov.pt · credit IMPIC and Portal BASE</span></li>
+        <li><b><a href="https://data.promptugal.news/api/v1/eurostat-tourism/latest.json">Tourist nights</a></b> · Portugal, the Algarve and Lisbon · <a href="https://data.promptugal.news/api/v1/eurostat-tourism/openapi.json">OpenAPI</a><br><span class="lic">Eurostat · reuse authorised, source acknowledged</span></li>
+        <li><b><a href="https://data.promptugal.news/api/v1/events/by-place/lagos.json">What's on in Lagos</a></b><br><span class="lic">Câmara Municipal de Lagos · facts only, in our words</span></li>
+        <li><b><a href="https://promptugal.news/feed.json">Our stories</a></b> · JSON Feed 1.1<br><span class="lic"><a class="lic-ours" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · PrompTugal.news</span></li>
+      </ul>
+      <p class="meta">Each dataset keeps its source's licence; we never relicense. Licence lines come from each feed's card.json.</p>
+    </div>
+    <div>
+      <h3>How to use them</h3>
+      <ol class="steps">
+        <li>Start at the <a href="https://data.promptugal.news/api/v1/index.json">feed index</a> or the <a href="https://data.promptugal.news/api/v1/openapi.json">OpenAPI description</a> of the whole API.</li>
+        <li>Each feed has latest.json, openapi.json, and card.json with its source, terms and credit.</li>
+        <li>Credit the source as its card says, and PrompTugal.news for our stories.</li>
+      </ol>
+      <p class="meta">Refreshed at the 07:03 and 18:03 UTC releases. Last read 11 Dec 18:03 UTC.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">Our pages are released under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Each source keeps its own licence, linked where its values are shown.</footer>
+</div>
+</body>
+</html>
