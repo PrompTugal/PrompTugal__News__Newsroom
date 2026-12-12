@@ -114,3 +114,11 @@ test('a long item is never refused: it shows its first 600 characters and "...",
   const short = JSON.stringify(project([{ doc: { ...ok, item: 'z'.repeat(600) }, path: 'r/x.json', signed: true }], {}));
   assert.ok(short.includes('z'.repeat(600)) && !short.includes('z'.repeat(600) + '...'), '600 exactly is kept whole');
 });
+
+test('status words: "in force ..." with a space is in force; "open" is Open', () => {
+  assert.equal(statusWord('in force as stated; more'), 'in-force');
+  assert.equal(statusWord('in-force'), 'in-force');
+  assert.equal(statusWord('open'), 'open');
+  assert.equal(isOpen('open'), true);
+  assert.equal(isOpen('in-force'), false);
+});

@@ -14,10 +14,11 @@ const WORD = /^[a-z][a-z0-9-]{0,40}$/;
 // word not listed here (shown as written, class idle, and printed by the build).
 export const STATUS = {
   'in-force': ['ok', 'In force', 'in-force'], done: ['ok', 'Done', 'past'], superseded: ['idle', 'Superseded', 'past'],
-  held: ['wait', 'Held', 'open'], waiting: ['wait', 'Waiting', 'open'], direction: ['wait', 'Direction', 'open'], paused: ['idle', 'Paused', 'open'],
+  held: ['wait', 'Held', 'open'], open: ['wait', 'Open', 'open'], waiting: ['wait', 'Waiting', 'open'], direction: ['wait', 'Direction', 'open'], paused: ['idle', 'Paused', 'open'],
 };
 export const section = (w) => (STATUS[w] ? STATUS[w][2] : 'open');
-export const statusWord = (s) => (/^[a-z][a-z-]*/.exec(s || '') || [''])[0];
+// "in force ..." (with a space, as later records write it) is the same word as "in-force".
+export const statusWord = (s) => (/^[a-z][a-z-]*/.exec(String(s || '').replace(/^in force\b/, 'in-force')) || [''])[0];
 export const isOpen = (w) => section(w) === 'open';
 
 export function checkRecord(doc, file) {

@@ -67,6 +67,18 @@ async function loadDir(f) {
   if (!DIR.test(f.dir || '') || !DIR.test(f.signer_key || '')) throw new Error(`${f.id}: dir and signer_key must be plain paths`);
   const src = source(f);
   const keyFile = JSON.parse((await src.read(f.signer_key)).toString('utf8'));
+  // A repository may keep the signer's earlier keys as one file each (superseded_dir); they join the key file's own
+  // "superseded" list under the same rule: valid only for records made before their superseded_at.
+  if (f.superseded_dir !== undefined) {
+    if (!DIR.test(f.superseded_dir)) throw new Error(`${f.id}: superseded_dir must be a plain path`);
+    const olds = [...src.paths].filter((p) => p.startsWith(f.superseded_dir + '/') && /^[0-9a-f]{16}\.json$/.test(p.slice(f.superseded_dir.length + 1))).sort();
+    for (const p of olds) {
+      const k = JSON.parse((await src.read(p)).toString('utf8'));
+      if (k.status !== 'superseded' || typeof k.ssh !== 'string' || !READ_AT.test((k.superseded_at || '').replace(/(\d{2}:\d{2}):\d{2}Z$/, '$1Z'))) throw new Error(`${f.id}: ${p} is not a superseded key`);
+      if (k.agent !== keyFile.agent) throw new Error(`${f.id}: ${p} is for ${k.agent}, not ${keyFile.agent}`);
+      keyFile.superseded = [...(keyFile.superseded || []), { ssh: k.ssh, superseded_at: k.superseded_at }];
+    }
+  }
   const files = [...src.paths].filter((p) => p.startsWith(f.dir + '/') && !p.slice(f.dir.length + 1).includes('/') && p.endsWith('.json')).sort();
   if (!files.length) throw new Error(`${f.id}: no records in ${f.dir}`);
   const rows = [], refused = [], errs = [];
