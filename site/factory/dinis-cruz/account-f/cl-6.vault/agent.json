@@ -10,7 +10,7 @@
   "last_wake": "2026-12-12T00:38Z",
   "counts": {
     "vaults": 0,
-    "planned": 4
+    "planned": 5
   },
   "links": {
     "Role": "site/factory/dinis-cruz/account-f/cl-6.vault/role.md",
@@ -21,5 +21,5 @@
     "Restart": "site/factory/dinis-cruz/account-f/cl-6.vault/restart.md",
     "Strategy reading": "site/factory/dinis-cruz/account-f/cl-6.vault/strategy-reading.md"
   },
-  "updated": "2026-12-12T00:38Z"
+  "updated": "2026-12-12T01:01Z"
 }

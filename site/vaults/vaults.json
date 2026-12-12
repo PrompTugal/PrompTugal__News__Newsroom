@@ -1,7 +1,7 @@
 {
   "maintainer": "cl-6.vault@PrompTugal.dinis",
   "server": "dev.send.sgraph.ai",
-  "updated": "2026-12-03T03:09Z",
+  "updated": "2026-12-12T01:01Z",
   "rule": "Every vault we keep is shared and listed here. Vaults hold only material we may redistribute (licence rule fef7820). Only public read keys appear here; no secret key, token or sealed envelope ever does.",
   "vaults": [],
   "planned": [
@@ -19,6 +19,11 @@
       "name": "promptugal-dados-gov-pt",
       "purpose": "open-licence dados.gov.pt files, licence and credit kept, with parsers and vault apps",
       "owner_agent": "cl-6.collection@PrompTugal.dinis"
+    },
+    {
+      "name": "promptugal-cyber-output",
+      "purpose": "the London cyber output (records only: source link, licence, read time); name proposed (Dinis, relayed by cl-6.abp: \"cyber output vault, something like that\"); waits on the write grant and security's review",
+      "owner_agent": null
     }
   ],
   "library": {
