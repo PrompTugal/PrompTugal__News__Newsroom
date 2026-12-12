@@ -59,7 +59,9 @@ test('home with no feeds says n/a and nothing needs attention', async () => {
   const { homePage } = await import('../tools/pages.mjs');
   const { page } = await import('../tools/lib/html.mjs');
   const h = homePage({ sources: [] }, (o) => page({ ...o, config: {} }));
-  assert.equal((h.match(/>n\/a</g) || []).length, 7);
+  assert.equal((h.match(/>n\/a</g) || []).length, 10, 'seven tiles and three usage tiles');
+  assert.match(h, /<h2 id="usage">Usage<\/h2>[^]*<span class="n na">n\/a<\/span> <span class="label">API calls<\/span>/);
+  assert.match(h, /<p class="licence">Our pages are released under <a href="https:\/\/creativecommons.org\/licenses\/by\/4.0\/">CC BY 4.0<\/a>\. Each source keeps its own licence, linked where its values are shown\.<\/p>\n    <p>Times are UTC\.<\/p>/);
   assert.match(h, /Nothing needs attention\./);
 });
 
@@ -70,13 +72,14 @@ test('Data as of: the data date, where from, its age against the build; Old data
   assert.equal(ageDays(null, '2026-12-12'), null);
   const S = (o) => ({ id: 'd', repo: 'o/r', path: 'p/q', commit: 'a'.repeat(40), as_of: '2026-12-03T01:50:30Z', frozen: false, old_after_days: 2, ...o });
   const one = asOfLine([S()], '2026-12-12');
-  assert.match(one, /^  <p class="asof old"><span class="flag">Old data\.<\/span> Data as of <time datetime="2026-12-03T01:50:30Z"><strong>3 Dec 2026, 01:50 UTC<\/strong><\/time>, from <code>o\/<wbr>r<\/code> <code>p\/<wbr>q<\/code> at <a class="mono" href="https:\/\/github.com\/o\/r\/tree\/a{40}\/p\/q">aaaaaaa<\/a>\. 9 days old when this page was built\.<\/p>\n$/);
+  assert.match(one, /^  <p class="asof old"><span class="flag">Old data\.<\/span> Data as of <time datetime="2026-12-03T01:50:30Z"><strong>3 Dec 2026, 01:50 UTC<\/strong><\/time>, from <code>o\/<wbr>r<\/code> <code>p\/<wbr>q<\/code> at <a class="mono" href="https:\/\/github.com\/o\/r\/tree\/a{40}\/p\/q">aaaaaaa<\/a> <span class="lic unknown">\(licence not stated\)<\/span>\. 9 days old when this page was built\.<\/p>\n$/);
   assert.match(asOfLine([S({ as_of: '2026-12-10T00:00:00Z' })], '2026-12-12'), /<p class="asof">Data as of .*2 days old when/, 'two days is not old');
   assert.match(asOfLine([S({ as_of: '2026-12-10T00:00:00Z', old_after_days: 1 })], '2026-12-12'), /class="asof old"/, 'the data release is old after one day');
   assert.match(asOfLine([S({ as_of: '2026-12-12T00:00:00Z' })], '2026-12-12'), /From the day this page was built\./);
   const fr = asOfLine([S({ frozen: true })], '2026-12-12');
   assert.match(fr, /class="asof frozen"><span class="flag">Frozen\.<\/span> Data as of/);
   assert.doesNotMatch(fr, /Old data/, 'never both');
+  assert.match(asOfLine([S({ licence: { name: 'Apache 2.0', url: 'https://x.test/L' } })], '2026-12-12'), /<\/a> <a class="lic" href="https:\/\/x.test\/L">\(Apache 2.0, the source's licence\)<\/a>\./);
   const home = asOfLine([S({ id: 'a', as_of: '2026-12-11T00:00:00Z' }), S({ id: 'b' }), S({ id: 's', frozen: true, as_of: '2026-11-01T00:00:00Z' })], '2026-12-12');
   assert.match(home, /3 Dec 2026, 01:50 UTC<\/strong><\/time>, the oldest of this page's 2 changing sources \(1 more is frozen\): <code>o\/<wbr>r<\/code> at /);
   assert.doesNotMatch(home, /ago/);

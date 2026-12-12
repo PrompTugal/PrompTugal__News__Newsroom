@@ -21,6 +21,10 @@ export function time(iso, { dateOnly = false, utc = true } = {}) {
 // Long paths and addresses: let them break after each slash, double underscore or @, so phones never scroll sideways.
 export const wbr = (s) => esc(s).replace(/(\/|__|@)/g, '$1<wbr>');
 
+// A source's licence beside its values (designer rev 11): the licence the feed names for it, linked; otherwise
+// "licence not stated", claiming nothing. Ours, CC BY 4.0, is in the foot.
+export const lic = (s) => (s.licence ? html`<a class="lic" href="${s.licence.url}">(${s.licence.name}, the source's licence)</a>` : '<span class="lic unknown">(licence not stated)</span>');
+
 export const badge = (cls, word) => html`<span class="state ${cls}">${word}</span>`;
 
 // Whole days from the date of a read_at to the build day ("YYYY-MM-DD"); null when either is missing.
@@ -52,7 +56,7 @@ export function asOfLine(sources, builtOn, config = {}) {
     ? `, the oldest of this page's ${live.length === 1 ? 'one changing source' : `${live.length} changing sources`}${nFrozen ? ` (${nFrozen} more ${nFrozen === 1 ? 'is' : 'are'} frozen)` : ''}:`
     : `, the oldest of this page's ${all.length} sources:`;
   const cls = frozen ? 'asof frozen' : old ? 'asof old' : 'asof';
-  return `  <p class="${cls}">${flag}Data as of ${when}${which ? `${which} ${where}` : `, from ${where}`}. ${n === 0 ? 'From the day this page was built' : `${days(n)} old when this page was built`}.</p>\n`;
+  return `  <p class="${cls}">${flag}Data as of ${when}${which ? `${which} ${where}` : `, from ${where}`} ${lic(pick)}. ${n === 0 ? 'From the day this page was built' : `${days(n)} old when this page was built`}.</p>\n`;
 }
 
 // The line goes right after the page's lead paragraph, or first when there is none.
@@ -71,7 +75,7 @@ export function page({ path, title, documentTitle = null, description = '', crum
   const from = sources.map((s) => {
     if (s.fixture) return html`fixture <span class="mono">${raw(wbr(s.fixture))}</span>`;
     const repo = s.self ? config.repo : s.repo;
-    return html`<span class="mono">${raw(wbr(repo || ''))}</span> <span class="mono">${raw(wbr(s.path))}</span> at <a class="mono" href="https://github.com/${repo}/tree/${s.commit}/${s.path}">${s.commit.slice(0, 7)}</a>`;
+    return html`<span class="mono">${raw(wbr(repo || ''))}</span> <span class="mono">${raw(wbr(s.path))}</span> at <a class="mono" href="https://github.com/${repo}/tree/${s.commit}/${s.path}">${s.commit.slice(0, 7)}</a> ${raw(lic(s))}`;
   });
   // Stamp: the build day; the read line above gives when each source was read.
   const stamp = builtOn || sources.map((s) => s.read_at).filter(Boolean).sort().pop() || builtAt;
@@ -114,6 +118,7 @@ ${updatedHtml ? body : withAsOf(body, asOfLine(sources, builtOn, config))}
 <footer class="foot">
   <div class="wrap">
     <p>PrompTugal.news back office. Working pages for the team${footPaper}.</p>${footSources}
+    <p class="licence">Our pages are released under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Each source keeps its own licence, linked where its values are shown.</p>
     <p>Times are UTC.</p>
   </div>
 </footer>

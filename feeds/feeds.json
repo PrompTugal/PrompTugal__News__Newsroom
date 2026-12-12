@@ -24,7 +24,11 @@
     "dir": "data/stories",
     "commit": "dbd16714455f4c75731469accf699b39653ea2e5",
     "read_at": "2026-12-03T02:11Z",
-    "frozen": true
+    "frozen": true,
+    "licence": {
+      "name": "Apache 2.0",
+      "url": "https://github.com/PrompTugal/PrompTugal__News__Website__WebSumit-Edition/blob/dbd16714455f4c75731469accf699b39653ea2e5/LICENSE"
+    }
   },
   {
     "id": "proof",
@@ -35,7 +39,11 @@
     "stories_dir": "data/stories",
     "commit": "dbd16714455f4c75731469accf699b39653ea2e5",
     "read_at": "2026-12-03T02:11Z",
-    "frozen": true
+    "frozen": true,
+    "licence": {
+      "name": "Apache 2.0",
+      "url": "https://github.com/PrompTugal/PrompTugal__News__Website__WebSumit-Edition/blob/dbd16714455f4c75731469accf699b39653ea2e5/LICENSE"
+    }
   },
   {
     "id": "vaults",

@@ -116,6 +116,9 @@ ${raw(links)}` })]);
   return pages;
 }
 
+// Usage (strategy: success is usage): no source exists yet, so every tile is "n/a" (cl-6.newsroom, 12 Dec 2026).
+const USAGE = ['API calls', 'Readers', 'Times quoted'];
+
 // Home: each tile's count comes from that page's own build; "n/a" when the build has no feed for it.
 export function homePage({ agents: ag, decisions: d, vaults: v, stories: st, proof: pr, sources }, shell) {
   const n = (x) => (x === null || x === undefined ? 'n/a' : x);
@@ -154,6 +157,12 @@ ${[...blocked, ...open].map((x) => x.row).join('\n')}
   <h2 id="at-a-glance">At a glance</h2>
   <ul class="counts tiles">
 ${tiles}
+  </ul>
+
+  <h2 id="usage">Usage</h2>
+  <p class="meta">No usage numbers are published yet; each tile shows "n/a" until a pipeline publishes one.</p>
+  <ul class="counts tiles">
+${USAGE.map((l) => html`    <li><span class="n na">n/a</span> <span class="label">${l}</span></li>`).join('\n')}
   </ul>
 
   <h2 id="attention">Needs attention</h2>
