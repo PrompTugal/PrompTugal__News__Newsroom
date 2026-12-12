@@ -3,44 +3,48 @@
     "id": "data",
     "repo": "PrompTugal/PrompTugal__News__Data",
     "path": "data",
-    "commit": "4e4364d69b8e3ed7fbe9bcafa72bbf24e2e3c96c",
-    "read_at": "2026-12-12T00:39Z",
-    "as_of": "2026-12-11T18:18:29Z",
+    "commit": "b13667de39e919f891f9a4ab7377c9b6a3b7467d",
+    "read_at": "2026-12-12T07:15Z",
+    "as_of": "2026-12-12T07:07:38Z",
     "frozen": false,
     "old_after_days": 1,
     "licence": {
       "name": "Apache 2.0",
-      "url": "https://github.com/PrompTugal/PrompTugal__News__Data/blob/4e4364d69b8e3ed7fbe9bcafa72bbf24e2e3c96c/LICENSE",
+      "url": "https://github.com/PrompTugal/PrompTugal__News__Data/blob/b13667de39e919f891f9a4ab7377c9b6a3b7467d/LICENSE",
       "covers": "code",
       "content": "data licences per source, not stated here"
     }
   },
   "data": {
-    "total": 175,
+    "total": 187,
     "run": {
-      "at": "2026-12-11T18:18:29Z",
-      "sources": 22,
-      "clean": 19,
-      "failed": 3
+      "at": "2026-12-12T07:07:38Z",
+      "sources": 9,
+      "clean": 9,
+      "failed": 0
     },
     "status": {
-      "generated_utc": "2026-12-11T18:18:39Z",
-      "last_collection_commit": "256ab26",
-      "last_collection_link": "https://github.com/PrompTugal/PrompTugal__News__Data/commit/256ab26",
+      "generated_utc": "2026-12-12T07:07:51Z",
+      "last_collection_commit": "2ed15f3",
+      "last_collection_link": "https://github.com/PrompTugal/PrompTugal__News__Data/commit/2ed15f3",
       "sources": 29,
       "files_data": 121,
-      "files_vault": 3369
+      "files_vault": 3416
     },
     "register": {
-      "entries": 146,
+      "entries": 158,
       "byStatus": [
         {
           "k": "not-read",
-          "n": 130
+          "n": 144
         },
         {
           "k": "read",
-          "n": 16
+          "n": 12
+        },
+        {
+          "k": "refused",
+          "n": 2
         }
       ],
       "byKind": [
@@ -62,6 +66,10 @@
         },
         {
           "k": "agenda",
+          "n": 10
+        },
+        {
+          "k": "open dataset",
           "n": 10
         },
         {
@@ -89,12 +97,12 @@
           "n": 5
         },
         {
-          "k": "newsletter",
+          "k": "public live camera",
           "n": 5
         },
         {
-          "k": "public live camera",
-          "n": 5
+          "k": "newsletter",
+          "n": 4
         },
         {
           "k": "events guide",
@@ -133,6 +141,10 @@
           "n": 1
         },
         {
+          "k": "data portal",
+          "n": 1
+        },
+        {
           "k": "drought indicators",
           "n": 1
         },
@@ -165,6 +177,10 @@
           "n": 1
         },
         {
+          "k": "open data dump",
+          "n": 1
+        },
+        {
           "k": "public money data",
           "n": 1
         },
@@ -178,6 +194,10 @@
         },
         {
           "k": "solar radiation data",
+          "n": 1
+        },
+        {
+          "k": "weather API",
           "n": 1
         },
         {
@@ -365,6 +385,12 @@
           "url": "https://www.cp.pt/"
         },
         {
+          "id": "dados-gov-pt",
+          "name": "dados.gov.pt: the national open data portal (AMA)",
+          "status": "not-read",
+          "url": "https://dados.gov.pt/"
+        },
+        {
           "id": "dadosgov-albufeiras-aguas-publicas-pc",
           "name": "dados.gov.pt: Albufeiras de águas públicas de Portugal continental (APA, INSPIRE polygons)",
           "status": "not-read",
@@ -375,6 +401,36 @@
           "name": "dados.gov.pt: Atlas da Água - Albufeiras (Barragem) (APA, dam coordinates)",
           "status": "not-read",
           "url": "https://dados.gov.pt/datasets/atlas-da-agua-albufeiras-barragem"
+        },
+        {
+          "id": "dadosgov-dados-relacionados-com-criptomoedas-maio-2022",
+          "name": "dados.gov.pt: Dados relacionados com Criptomoedas (Maio 2022) (Arquivo.pt)",
+          "status": "not-read",
+          "url": "https://dados.gov.pt/datasets/dados-relacionados-com-criptomoedas-maio-2022"
+        },
+        {
+          "id": "dadosgov-eixos-de-via-do-concelho-da-covilha",
+          "name": "dados.gov.pt: Eixos de Via do Concelho da Covilhã (Município da Covilhã)",
+          "status": "not-read",
+          "url": "https://dados.gov.pt/datasets/eixos-de-via-do-concelho-da-covilha"
+        },
+        {
+          "id": "dadosgov-rua-de-aveiro-2-1",
+          "name": "dados.gov.pt: Rua de Aveiro 2 (Câmara Municipal de Águeda)",
+          "status": "not-read",
+          "url": "https://dados.gov.pt/datasets/rua-de-aveiro-2-1"
+        },
+        {
+          "id": "dadosgov-teatro-em-portugal-websites-e-historico-no-arquivo-pt",
+          "name": "dados.gov.pt: Teatro em Portugal: websites e histórico no Arquivo.pt (Arquivo.pt)",
+          "status": "not-read",
+          "url": "https://dados.gov.pt/datasets/teatro-em-portugal-websites-e-historico-no-arquivo-pt"
+        },
+        {
+          "id": "dadosgov-toponimia-de-lisboa",
+          "name": "dados.gov.pt: Toponímia de Lisboa (Município de Lisboa)",
+          "status": "not-read",
+          "url": "https://dados.gov.pt/datasets/toponimia-de-lisboa"
         },
         {
           "id": "data-police-uk",
@@ -461,6 +517,12 @@
           "url": "https://odiariodeportugal.pt/"
         },
         {
+          "id": "open-meteo",
+          "name": "Open-Meteo forecast API (api.open-meteo.com)",
+          "status": "refused",
+          "url": "https://open-meteo.com/"
+        },
+        {
           "id": "perplexity",
           "name": "Perplexity",
           "status": "not-read",
@@ -515,6 +577,12 @@
           "url": "https://www.visitalgarve.pt/"
         },
         {
+          "id": "wikidata-dumps-pt",
+          "name": "Wikidata entity dumps, filtered to Portugal",
+          "status": "not-read",
+          "url": "https://dumps.wikimedia.org/wikidatawiki/entities/"
+        },
+        {
           "id": "x-motogp",
           "name": "MotoGP on X",
           "status": "not-read",
@@ -533,9 +601,9 @@
           "url": "https://www.youtube.com/"
         }
       ],
-      "held_for_review": 89,
-      "held_withheld": 0
+      "held_for_review": 92,
+      "held_withheld": 1
     },
-    "collected": 29
+    "collected": 25
   }
 }
