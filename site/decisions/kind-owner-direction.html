@@ -37,11 +37,11 @@
   <p class="crumbs"><a href="../index.html">Home</a> / <a href="../decisions.html">Decisions</a> / Decisions: owner-direction</p>
   <h1>Decisions: owner-direction</h1>
   <p class="lead">What is open, what is in force, and what was replaced. Each row links to its record at the commit the page was built from; each record's signature is checked against the recorder's published key.</p>
-  <p class="asof old"><span class="flag">Old data.</span> Data as of <time datetime="2026-12-03T01:50:30Z"><strong>3 Dec 2026, 01:50 UTC</strong></time>, from <code>SovereignWebsite/<wbr>Site__<wbr>Agent__<wbr>Decisions</code> <code>site/<wbr>factory/<wbr>dinis-cruz/<wbr>account-f/<wbr>records</code> at <a class="mono" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/tree/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records">9bccbba</a> <span class="lic unknown">(licence not stated)</span>. 9 days old when this page was built.</p>
+  <p class="asof">Data as of <time datetime="2026-12-12T00:31:36Z"><strong>12 Dec 2026, 00:31 UTC</strong></time>, from <code>PrompTugal/<wbr>PrompTugal__<wbr>Agent__<wbr>Decisions</code> <code>site/<wbr>factory/<wbr>dinis-cruz/<wbr>account-f/<wbr>records</code> at <a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/tree/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records">091e59d</a> <span class="lic unknown">(licence not stated)</span>. From the day this page was built.</p>
   <ul class="counts">
     <li><span class="n">0</span> <span class="label"><span class="state wait">Open</span></span></li>
-    <li><span class="n">16</span> <span class="label"><span class="state ok">In force</span></span></li>
-    <li><span class="n">1</span> <span class="label"><span class="state idle">Done or superseded</span></span></li>
+    <li><span class="n">22</span> <span class="label"><span class="state ok">In force</span></span></li>
+    <li><span class="n">2</span> <span class="label"><span class="state idle">Done or superseded</span></span></li>
   </ul>
   <nav aria-label="Decisions by kind">
     <p class="meta">By kind:
@@ -50,16 +50,26 @@
       <a href="../decisions/kind-abp-relaxation.html">abp-relaxation</a>,
       <a href="../decisions/kind-agent-continue.html">agent-continue</a>,
       <a href="../decisions/kind-agent-start.html">agent-start</a>,
+      <a href="../decisions/kind-approval.html">approval</a>,
       <a href="../decisions/kind-decision.html">decision</a>,
+      <a href="../decisions/kind-decision-words.html">decision-words</a>,
+      <a href="../decisions/kind-delegated-decision.html">delegated-decision</a>,
       <a href="../decisions/kind-delegation.html">delegation</a>,
       <a href="../decisions/kind-direction.html">direction</a>,
+      <a href="../decisions/kind-direction-words.html">direction-words</a>,
+      <a href="../decisions/kind-grant-words.html">grant-words</a>,
       <a href="../decisions/kind-key-retirement.html">key-retirement</a>,
+      <a href="../decisions/kind-key-ruling.html">key-ruling</a>,
       <a href="../decisions/kind-merge-approval.html">merge-approval</a>,
       <a href="../decisions/kind-new-site.html">new-site</a>,
       <a href="kind-owner-direction.html" aria-current="page">owner-direction</a>,
+      <a href="../decisions/kind-push-words.html">push-words</a>,
       <a href="../decisions/kind-role-holder.html">role-holder</a>,
+      <a href="../decisions/kind-s3-approval.html">s3-approval</a>,
       <a href="../decisions/kind-session-reset.html">session-reset</a>,
-      <a href="../decisions/kind-session-start.html">session-start</a>
+      <a href="../decisions/kind-session-start.html">session-start</a>,
+      <a href="../decisions/kind-standing-rule.html">standing-rule</a>,
+      <a href="../decisions/kind-start-words.html">start-words</a>
     </p>
     <p class="meta">Jump to: <a href="#open">Open</a>, <a href="#in-force">In force</a>, <a href="#past">Done or superseded</a></p>
   </nav>
@@ -71,7 +81,7 @@
   </section>
 
   <section id="in-force" aria-labelledby="h-in-force">
-    <h2 id="h-in-force">In force <span class="meta">(16)</span></h2>
+    <h2 id="h-in-force">In force <span class="meta">(22)</span></h2>
     <p class="meta">Decided and in force now. Newest first.</p>
     <div class="table-scroll">
       <table class="stack">
@@ -80,6 +90,69 @@
           <tr><th scope="col">ID</th><th scope="col">Item</th><th scope="col">Kind</th><th scope="col">Status</th><th scope="col">At (UTC)</th><th scope="col">Signed</th><th scope="col">Record</th></tr>
         </thead>
         <tbody>
+      <tr id="d-2026-12-03__reader-public-vault-once-then-updates">
+        <th scope="row"><span class="mono slug"><span class="date">2026-12-03</span>__<wbr>reader-<wbr>public-<wbr>vault-<wbr>once-<wbr>then-<wbr>updates</span></th>
+        <td data-label="Item">cl-6.reader reads each source once, then only updates; it stores what it reads in a public vault with an index; cl-6.reader may write to a vault; ask cl-6.vault for guidance</td>
+        <td data-label="Kind"><a href="../decisions/kind-owner-direction.html">owner-<wbr>direction</a></td>
+        <td data-label="Status"><span class="state ok">In force</span></td>
+        <td data-label="At (UTC)"><time datetime="2026-12-03T03:06Z">3 Dec 2026, 03:06</time></td>
+        <td data-label="Signed"><span class="sig yes">Signed</span></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__reader-public-vault-once-then-updates.json">091e59d</a></td>
+      </tr>
+      <tr id="d-2026-12-03__wikimedia-polite-updates">
+        <th scope="row"><span class="mono slug"><span class="date">2026-12-03</span>__<wbr>wikimedia-<wbr>polite-<wbr>updates</span></th>
+        <td data-label="Item">Load Wikipedia (pt, en) and Wikidata data through their APIs at a polite rate, although their robots.txt disallows those paths; fetch updates, not the whole thing</td>
+        <td data-label="Kind"><a href="../decisions/kind-owner-direction.html">owner-<wbr>direction</a></td>
+        <td data-label="Status"><span class="state ok">In force</span></td>
+        <td data-label="At (UTC)"><time datetime="2026-12-03T03:04Z">3 Dec 2026, 03:04</time></td>
+        <td data-label="Signed"><span class="sig yes">Signed</span></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__wikimedia-polite-updates.json">091e59d</a></td>
+      </tr>
+      <tr id="d-2026-12-03__dados-gov-pt-data-in-vaults">
+        <th scope="row"><span class="mono slug"><span class="date">2026-12-03</span>__<wbr>dados-<wbr>gov-<wbr>pt-<wbr>data-<wbr>in-<wbr>vaults</span></th>
+        <td data-label="Item">Download dados.gov.pt data into public vaults, build parsers for it, and build new visualisations where none exist; this is work to do in vaults</td>
+        <td data-label="Kind"><a href="../decisions/kind-owner-direction.html">owner-<wbr>direction</a></td>
+        <td data-label="Status"><span class="state ok">In force</span></td>
+        <td data-label="At (UTC)"><time datetime="2026-12-03T03:02Z">3 Dec 2026, 03:02</time></td>
+        <td data-label="Signed"><span class="sig yes">Signed</span></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__dados-gov-pt-data-in-vaults.json">091e59d</a></td>
+      </tr>
+      <tr id="d-2026-12-03__p55-p56-website-publishing">
+        <th scope="row"><span class="mono slug"><span class="date">2026-12-03</span>__<wbr>p55-<wbr>p56-<wbr>website-<wbr>publishing</span></th>
+        <td data-label="Item">P55 (the website squad on the approved committers list) and P56 (pages.yml builds, gates and publishes dist/<wbr> on every push to dev), WITHOUT the weekly scheduled rebuild</td>
+        <td data-label="Kind"><a href="../decisions/kind-owner-direction.html">owner-<wbr>direction</a></td>
+        <td data-label="Status"><span class="state ok">In force</span></td>
+        <td data-label="At (UTC)"><time datetime="2026-12-03T02:58Z">3 Dec 2026, 02:58</time></td>
+        <td data-label="Signed"><span class="sig yes">Signed</span></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__p55-p56-website-publishing.json">091e59d</a></td>
+      </tr>
+      <tr id="d-2026-12-03__new-library-refactor">
+        <th scope="row"><span class="mono slug"><span class="date">2026-12-03</span>__<wbr>new-<wbr>library-<wbr>refactor</span></th>
+        <td data-label="Item">Refactor into the new Library (PrompTugal__<wbr>News__<wbr>Library: catalogue of collections, new materials, raw material in vaults); the Web Summit edition (PrompTugal__<wbr>News__<wbr>Library__<wbr>WebSumit-Edition) stays as it is, read only; cl-6.library refreshes into a new session</td>
+        <td data-label="Kind"><a href="../decisions/kind-owner-direction.html">owner-<wbr>direction</a></td>
+        <td data-label="Status"><span class="state ok">In force</span></td>
+        <td data-label="At (UTC)"><time datetime="2026-12-03T02:58Z">3 Dec 2026, 02:58</time></td>
+        <td data-label="Signed"><span class="sig yes">Signed</span></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__new-library-refactor.json">091e59d</a></td>
+      </tr>
+      <tr id="d-2026-12-03__dados-gov-pt-use">
+        <th scope="row"><span class="mono slug"><span class="date">2026-12-03</span>__<wbr>dados-<wbr>gov-<wbr>pt-<wbr>use</span></th>
+        <td data-label="Item">Use dados.gov.pt: its documented API and its open-licence datasets, which Dinis says we have every right to use</td>
+        <td data-label="Kind"><a href="../decisions/kind-owner-direction.html">owner-<wbr>direction</a></td>
+        <td data-label="Status"><span class="state ok">In force</span></td>
+        <td data-label="At (UTC)"><time datetime="2026-12-03T02:11Z">3 Dec 2026, 02:11</time></td>
+        <td data-label="Signed"><span class="sig yes">Signed</span></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__dados-gov-pt-use.json">091e59d</a></td>
+      </tr>
+      <tr id="d-2026-12-03__journalist-content-repo">
+        <th scope="row"><span class="mono slug"><span class="date">2026-12-03</span>__<wbr>journalist-<wbr>content-<wbr>repo</span></th>
+        <td data-label="Item">cl-6.journalist gets its own public content repository, holding vaults and publishing its articles as JSON and some Markdown; loaded copies of source pages go in public vaults in the Library, as library items</td>
+        <td data-label="Kind"><a href="../decisions/kind-owner-direction.html">owner-<wbr>direction</a></td>
+        <td data-label="Status"><span class="state ok">In force</span></td>
+        <td data-label="At (UTC)"><time datetime="2026-12-03T02:08Z">3 Dec 2026, 02:08</time></td>
+        <td data-label="Signed"><span class="sig yes">Signed</span></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__journalist-content-repo.json">091e59d</a></td>
+      </tr>
       <tr id="d-2026-12-03__vault-deleted-public-only">
         <th scope="row"><span class="mono slug"><span class="date">2026-12-03</span>__<wbr>vault-<wbr>deleted-<wbr>public-<wbr>only</span></th>
         <td data-label="Item">No private vaults: delete the private vault; share data only in public vaults; publish a page on the website listing every vault we share</td>
@@ -87,7 +160,7 @@
         <td data-label="Status"><span class="state ok">In force</span></td>
         <td data-label="At (UTC)"><time datetime="2026-12-03T01:50Z">3 Dec 2026, 01:50</time></td>
         <td data-label="Signed"><span class="sig yes">Signed</span></td>
-        <td data-label="Record"><a class="mono" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__vault-deleted-public-only.json">9bccbba</a></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__vault-deleted-public-only.json">091e59d</a></td>
       </tr>
       <tr id="d-2026-12-03__london-paused">
         <th scope="row"><span class="mono slug"><span class="date">2026-12-03</span>__<wbr>london-<wbr>paused</span></th>
@@ -96,7 +169,7 @@
         <td data-label="Status"><span class="state ok">In force</span></td>
         <td data-label="At (UTC)"><time datetime="2026-12-03T01:50Z">3 Dec 2026, 01:50</time></td>
         <td data-label="Signed"><span class="sig yes">Signed</span></td>
-        <td data-label="Record"><a class="mono" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__london-paused.json">9bccbba</a></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__london-paused.json">091e59d</a></td>
       </tr>
       <tr id="d-2026-12-03__facts-own-words">
         <th scope="row"><span class="mono slug"><span class="date">2026-12-03</span>__<wbr>facts-<wbr>own-<wbr>words</span></th>
@@ -105,16 +178,7 @@
         <td data-label="Status"><span class="state ok">In force</span></td>
         <td data-label="At (UTC)"><time datetime="2026-12-03T01:42Z">3 Dec 2026, 01:42</time></td>
         <td data-label="Signed"><span class="sig yes">Signed</span></td>
-        <td data-label="Record"><a class="mono" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__facts-own-words.json">9bccbba</a></td>
-      </tr>
-      <tr id="d-2026-12-03__library-in-place">
-        <th scope="row"><span class="mono slug"><span class="date">2026-12-03</span>__<wbr>library-<wbr>in-<wbr>place</span></th>
-        <td data-label="Item">Keep PrompTugal__<wbr>News__<wbr>Library and refactor it in place; no rename, no new repository</td>
-        <td data-label="Kind"><a href="../decisions/kind-owner-direction.html">owner-<wbr>direction</a></td>
-        <td data-label="Status"><span class="state ok">In force</span></td>
-        <td data-label="At (UTC)"><time datetime="2026-12-03T01:38Z">3 Dec 2026, 01:38</time></td>
-        <td data-label="Signed"><span class="sig yes">Signed</span></td>
-        <td data-label="Record"><a class="mono" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__library-in-place.json">9bccbba</a></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__facts-own-words.json">091e59d</a></td>
       </tr>
       <tr id="d-2026-12-03__the-library">
         <th scope="row"><span class="mono slug"><span class="date">2026-12-03</span>__<wbr>the-<wbr>library</span></th>
@@ -123,7 +187,7 @@
         <td data-label="Status"><span class="state ok">In force</span></td>
         <td data-label="At (UTC)"><time datetime="2026-12-03T01:36Z">3 Dec 2026, 01:36</time></td>
         <td data-label="Signed"><span class="sig yes">Signed</span></td>
-        <td data-label="Record"><a class="mono" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__the-library.json">9bccbba</a></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__the-library.json">091e59d</a></td>
       </tr>
       <tr id="d-2026-12-03__source-archive-and-licence-rule">
         <th scope="row"><span class="mono slug"><span class="date">2026-12-03</span>__<wbr>source-<wbr>archive-<wbr>and-<wbr>licence-<wbr>rule</span></th>
@@ -132,7 +196,7 @@
         <td data-label="Status"><span class="state ok">In force</span></td>
         <td data-label="At (UTC)"><time datetime="2026-12-03T01:34Z">3 Dec 2026, 01:34</time></td>
         <td data-label="Signed"><span class="sig yes">Signed</span></td>
-        <td data-label="Record"><a class="mono" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__source-archive-and-licence-rule.json">9bccbba</a></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__source-archive-and-licence-rule.json">091e59d</a></td>
       </tr>
       <tr id="d-2026-12-03__vault-key-custody">
         <th scope="row"><span class="mono slug"><span class="date">2026-12-03</span>__<wbr>vault-<wbr>key-<wbr>custody</span></th>
@@ -141,7 +205,7 @@
         <td data-label="Status"><span class="state ok">In force</span></td>
         <td data-label="At (UTC)"><time datetime="2026-12-03T01:31Z">3 Dec 2026, 01:31</time></td>
         <td data-label="Signed"><span class="sig yes">Signed</span></td>
-        <td data-label="Record"><a class="mono" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__vault-key-custody.json">9bccbba</a></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__vault-key-custody.json">091e59d</a></td>
       </tr>
       <tr id="d-2026-12-03__back-office-split-and-seeding">
         <th scope="row"><span class="mono slug"><span class="date">2026-12-03</span>__<wbr>back-<wbr>office-<wbr>split-<wbr>and-<wbr>seeding</span></th>
@@ -150,7 +214,7 @@
         <td data-label="Status"><span class="state ok">In force</span></td>
         <td data-label="At (UTC)"><time datetime="2026-12-03T01:29Z">3 Dec 2026, 01:29</time></td>
         <td data-label="Signed"><span class="sig yes">Signed</span></td>
-        <td data-label="Record"><a class="mono" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__back-office-split-and-seeding.json">9bccbba</a></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__back-office-split-and-seeding.json">091e59d</a></td>
       </tr>
       <tr id="d-2026-12-03__data-vault-and-our-articles">
         <th scope="row"><span class="mono slug"><span class="date">2026-12-03</span>__<wbr>data-<wbr>vault-<wbr>and-<wbr>our-<wbr>articles</span></th>
@@ -159,7 +223,7 @@
         <td data-label="Status"><span class="state ok">In force</span></td>
         <td data-label="At (UTC)"><time datetime="2026-12-03T01:28Z">3 Dec 2026, 01:28</time></td>
         <td data-label="Signed"><span class="sig yes">Signed</span></td>
-        <td data-label="Record"><a class="mono" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__data-vault-and-our-articles.json">9bccbba</a></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__data-vault-and-our-articles.json">091e59d</a></td>
       </tr>
       <tr id="d-2026-12-03__official-sources-wikidata-vault">
         <th scope="row"><span class="mono slug"><span class="date">2026-12-03</span>__<wbr>official-<wbr>sources-<wbr>wikidata-<wbr>vault</span></th>
@@ -168,7 +232,7 @@
         <td data-label="Status"><span class="state ok">In force</span></td>
         <td data-label="At (UTC)"><time datetime="2026-12-03T01:17Z">3 Dec 2026, 01:17</time></td>
         <td data-label="Signed"><span class="sig yes">Signed</span></td>
-        <td data-label="Record"><a class="mono" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__official-sources-wikidata-vault.json">9bccbba</a></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__official-sources-wikidata-vault.json">091e59d</a></td>
       </tr>
       <tr id="d-2026-12-03__sources-homepage-scouts">
         <th scope="row"><span class="mono slug"><span class="date">2026-12-03</span>__<wbr>sources-<wbr>homepage-<wbr>scouts</span></th>
@@ -177,7 +241,7 @@
         <td data-label="Status"><span class="state ok">In force</span></td>
         <td data-label="At (UTC)"><time datetime="2026-12-03T00:46Z">3 Dec 2026, 00:46</time></td>
         <td data-label="Signed"><span class="sig yes">Signed</span></td>
-        <td data-label="Record"><a class="mono" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__sources-homepage-scouts.json">9bccbba</a></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__sources-homepage-scouts.json">091e59d</a></td>
       </tr>
       <tr id="d-2026-12-02__realtime-mode-direction">
         <th scope="row"><span class="mono slug"><span class="date">2026-12-02</span>__<wbr>realtime-<wbr>mode-<wbr>direction</span></th>
@@ -186,7 +250,7 @@
         <td data-label="Status"><span class="state ok">In force</span></td>
         <td data-label="At (UTC)"><time datetime="2026-12-02T13:04Z">2 Dec 2026, 13:04</time></td>
         <td data-label="Signed"><span class="sig yes">Signed</span></td>
-        <td data-label="Record"><a class="mono" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-02__realtime-mode-direction.json">9bccbba</a></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-02__realtime-mode-direction.json">091e59d</a></td>
       </tr>
       <tr id="d-2026-12-02__site-agent-role">
         <th scope="row"><span class="mono slug"><span class="date">2026-12-02</span>__<wbr>site-<wbr>agent-<wbr>role</span></th>
@@ -195,7 +259,7 @@
         <td data-label="Status"><span class="state ok">In force</span></td>
         <td data-label="At (UTC)"><time datetime="2026-12-02T12:06Z">2 Dec 2026, 12:06</time></td>
         <td data-label="Signed"><span class="sig yes">Signed</span></td>
-        <td data-label="Record"><a class="mono" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-02__site-agent-role.json">9bccbba</a></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-02__site-agent-role.json">091e59d</a></td>
       </tr>
       <tr id="d-2026-12-02__sourced-local-news-mode">
         <th scope="row"><span class="mono slug"><span class="date">2026-12-02</span>__<wbr>sourced-<wbr>local-<wbr>news-<wbr>mode</span></th>
@@ -204,7 +268,7 @@
         <td data-label="Status"><span class="state ok">In force</span></td>
         <td data-label="At (UTC)"><time datetime="2026-12-02T03:08Z">2 Dec 2026, 03:08</time></td>
         <td data-label="Signed"><span class="sig yes">Signed</span></td>
-        <td data-label="Record"><a class="mono" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-02__sourced-local-news-mode.json">9bccbba</a></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-02__sourced-local-news-mode.json">091e59d</a></td>
       </tr>
       <tr id="d-2026-11-27__dinis-four-actions">
         <th scope="row"><span class="mono slug"><span class="date">2026-11-27</span>__<wbr>dinis-<wbr>four-<wbr>actions</span></th>
@@ -213,7 +277,7 @@
         <td data-label="Status"><span class="state ok">In force</span></td>
         <td data-label="At (UTC)"><time datetime="2026-11-27T10:35:34Z">27 Nov 2026, 10:35</time></td>
         <td data-label="Signed"><span class="sig yes">Signed</span></td>
-        <td data-label="Record"><a class="mono" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-27__dinis-four-actions.json">9bccbba</a></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-27__dinis-four-actions.json">091e59d</a></td>
       </tr>
       <tr id="d-2026-11-27__human-provenance-admin-crm">
         <th scope="row"><span class="mono slug"><span class="date">2026-11-27</span>__<wbr>human-<wbr>provenance-<wbr>admin-<wbr>crm</span></th>
@@ -222,7 +286,7 @@
         <td data-label="Status"><span class="state ok">In force</span></td>
         <td data-label="At (UTC)"><time datetime="2026-11-27T00:57:40Z">27 Nov 2026, 00:57</time></td>
         <td data-label="Signed"><span class="sig yes">Signed</span></td>
-        <td data-label="Record"><a class="mono" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-11-27__human-provenance-admin-crm.json">9bccbba</a></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-27__human-provenance-admin-crm.json">091e59d</a></td>
       </tr>
         </tbody>
       </table>
@@ -230,7 +294,7 @@
   </section>
 
   <section id="past" aria-labelledby="h-past">
-    <h2 id="h-past">Done or superseded <span class="meta">(1)</span></h2>
+    <h2 id="h-past">Done or superseded <span class="meta">(2)</span></h2>
     <p class="meta">Carried out, or replaced by a later decision. Newest first.</p>
     <div class="table-scroll">
       <table class="stack">
@@ -239,6 +303,15 @@
           <tr><th scope="col">ID</th><th scope="col">Item</th><th scope="col">Kind</th><th scope="col">Status</th><th scope="col">At (UTC)</th><th scope="col">Signed</th><th scope="col">Record</th></tr>
         </thead>
         <tbody>
+      <tr id="d-2026-12-03__library-in-place">
+        <th scope="row"><span class="mono slug"><span class="date">2026-12-03</span>__<wbr>library-<wbr>in-<wbr>place</span></th>
+        <td data-label="Item">Keep PrompTugal__<wbr>News__<wbr>Library and refactor it in place; no rename, no new repository</td>
+        <td data-label="Kind"><a href="../decisions/kind-owner-direction.html">owner-<wbr>direction</a></td>
+        <td data-label="Status"><span class="state idle">Superseded</span></td>
+        <td data-label="At (UTC)"><time datetime="2026-12-03T01:38Z">3 Dec 2026, 01:38</time></td>
+        <td data-label="Signed"><span class="sig yes">Signed</span></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__library-in-place.json">091e59d</a></td>
+      </tr>
       <tr id="d-2026-12-03__library-websummit-edition">
         <th scope="row"><span class="mono slug"><span class="date">2026-12-03</span>__<wbr>library-<wbr>websummit-<wbr>edition</span></th>
         <td data-label="Item">Rename PrompTugal__<wbr>News__<wbr>Library to its Web Summit edition and start a new Library repository</td>
@@ -246,14 +319,14 @@
         <td data-label="Status"><span class="state idle">Superseded</span></td>
         <td data-label="At (UTC)"><time datetime="2026-12-03T01:37Z">3 Dec 2026, 01:37</time></td>
         <td data-label="Signed"><span class="sig yes">Signed</span></td>
-        <td data-label="Record"><a class="mono" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/blob/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records/2026-12-03__library-websummit-edition.json">9bccbba</a></td>
+        <td data-label="Record"><a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__library-websummit-edition.json">091e59d</a></td>
       </tr>
         </tbody>
       </table>
     </div>
   </section>
 
-  <p class="updated">Page built <time datetime="2026-12-12">12 Dec 2026</time> from <span class="mono">SovereignWebsite/<wbr>Site__<wbr>Agent__<wbr>Decisions</span> <span class="mono">site/<wbr>factory/<wbr>dinis-cruz/<wbr>account-f/<wbr>records</span> at <a class="mono" href="https://github.com/SovereignWebsite/Site__Agent__Decisions/tree/9bccbba541f0339bbb36127313824af622a36340/site/factory/dinis-cruz/account-f/records">9bccbba</a> <span class="lic unknown">(licence not stated)</span>.</p>
+  <p class="updated">Page built <time datetime="2026-12-12">12 Dec 2026</time> from <span class="mono">PrompTugal/<wbr>PrompTugal__<wbr>Agent__<wbr>Decisions</span> <span class="mono">site/<wbr>factory/<wbr>dinis-cruz/<wbr>account-f/<wbr>records</span> at <a class="mono" href="https://github.com/PrompTugal/PrompTugal__Agent__Decisions/tree/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records">091e59d</a> <span class="lic unknown">(licence not stated)</span>.</p>
 </main>
 
 <footer class="foot">

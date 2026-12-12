@@ -4,18 +4,21 @@
     "kind": "agents",
     "repo": "self",
     "dir": "site/factory/dinis-cruz/account-f",
-    "commit": "1d9c05762795166df3c2178115918970595d06b3",
-    "read_at": "2026-12-03T03:12Z"
+    "commit": "b0e92198dff762a6afeefa1aae4ac189b6c40252",
+    "read_at": "2026-12-12T00:43Z"
   },
   {
     "id": "decisions",
     "kind": "dir",
-    "repo": "SovereignWebsite/Site__Agent__Decisions",
+    "repo": "PrompTugal/PrompTugal__Agent__Decisions",
     "dir": "site/factory/dinis-cruz/account-f/records",
-    "commit": "9bccbba541f0339bbb36127313824af622a36340",
+    "commit": "091e59d77fafe475b20780012917d42a7daee50c",
     "signer_key": "site/keys/cl-6.decisions.json",
     "sig_namespace": "sovereignwebsite-decision",
-    "read_at": "2026-12-03T01:56Z"
+    "read_at": "2026-12-12T00:43Z",
+    "superseded_dir": "site/keys/superseded",
+    "history_repo": "SovereignWebsite/Site__Agent__Decisions",
+    "history_commit": "beaf2baf54bd6ca7b4d6ff1801242dc2bd793264"
   },
   {
     "id": "stories",
