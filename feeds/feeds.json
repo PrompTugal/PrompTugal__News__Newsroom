@@ -56,8 +56,8 @@
     "repo": "self",
     "path": "site/vaults/vaults.json",
     "howto": "site/vaults/howto.md",
-    "commit": "5903393bb9f966236d15f238d37020a7e3e5f756",
-    "read_at": "2026-12-03T03:09Z"
+    "commit": "171061cc721652b6fd62f00eba1dbfe37bc85901",
+    "read_at": "2026-12-12T01:05Z"
   },
   {
     "id": "data",
