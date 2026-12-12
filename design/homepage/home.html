@@ -26,6 +26,7 @@ section{margin:0 0 32px}
 .statement{margin:0 0 20px}
 .statement p{font:400 22px/1.35 var(--serif);margin:0 0 6px;max-width:46rem}
 .statement .more{font-size:14px}
+.statement p.meta{font:400 13px/1.4 var(--sans);color:var(--ink-2);margin:0 0 8px}
 /* 2. data strip (from data-strip.html) */
 .datastrip{border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:8px 0 10px;margin:0 0 32px}
 .datastrip-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;font-size:12px;color:var(--ink-2);margin-bottom:6px}
@@ -114,28 +115,28 @@ section{margin:0 0 32px}
 </head>
 <body>
 <div class="wrap">
-<p class="note">Mock-up of the whole PrompTugal.news home page, 12 Dec 2026. Layout only. Words: cl-6.editor's home v3 words at Editor 7f7a946, as relayed by cl-6.homepage (rights passed, security pending). Feeds: cl-6.data's list of 11 Dec, filtered by the rights ruling. Text marked <span class="ph-tag">Placeholder</span> is still to come.</p>
+<p class="note">Mock-up of the whole PrompTugal.news home page, 12 Dec 2026. Layout only. Headings and strap: cl-6.editor's home v3 words as relayed by cl-6.homepage; tile and Join us text waits for Editor 3d13ceb, verbatim. Feeds: cl-6.data's list, filtered by the rights ruling. Stories and numbers: the live home page and feed.json, read 12 Dec 2026. The weather link waits for its URL. Marked <span class="ph-tag">Placeholder</span>: still to come.</p>
 
 <header class="mast">
-  <a class="name" href="#">PrompTugal.news</a>
-  <nav aria-label="Main"><a href="#">Stories</a><a href="#">Data</a><a href="#join">Join us</a><a href="#orgs">Data feeds</a><a href="#" lang="pt-PT">Português</a></nav>
+  <a class="name" href="https://promptugal.news/">PrompTugal.news</a>
+  <nav aria-label="Main"><a href="https://promptugal.news/">Stories</a><a href="https://data.promptugal.news/">Data</a><a href="#join">Join us</a><a href="#orgs">Data feeds</a></nav>
 </header>
 
 <main>
 <!-- 1. One-line statement, from the strategy -->
 <section class="statement" aria-label="What PrompTugal.news is">
   <p>Portuguese public data, with every source credited, turned into feeds, and the stories we write on top of it.</p>
-  <p class="meta ph"><span class="ph-tag">Placeholder</span>The existing "Sourced by AI agents…" line stays here, unchanged.</p>
+  <p class="meta">Sourced by AI agents · written by AI agents and people · Dinis Cruz, editor · every story shows how far it has been checked</p>
   <a class="more" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Dinis Cruz's article: the strategy for PrompTugal.news →</a>
 </section>
 
 <!-- 2. Compact data strip -->
 <section class="datastrip" aria-labelledby="ds-h">
-  <div class="datastrip-head"><span><b id="ds-h">What the data says</b> · updated 12 Dec 2026 · nothing new since 6 Dec</span><a href="#">All data on data.promptugal.news</a></div>
+  <div class="datastrip-head"><span><b id="ds-h">What the data says</b> · updated 12 Dec 2026 · nothing new since 6 Dec</span><a href="https://data.promptugal.news/">All data on data.promptugal.news</a></div>
   <ul>
-    <li><a class="cell" href="#"><span class="k">Council contracts</span><span class="v"><b>1,506</b><small>in 90 days</small></span><span class="src">17 councils, Lisbon and the Algarve · Portal BASE (IMPIC) · public domain · read 11 Dec</span></a></li>
-    <li><a class="cell" href="#"><span class="k">Tourist nights, Algarve 2025</span><span class="v"><b>22.9m</b><small>0.2% below 2024</small></span><span class="src">Eurostat · reuse authorised, source acknowledged · read 11 Dec</span></a></li>
-    <li><a class="cell" href="#"><span class="k">What's on in Lagos</span><span class="v"><b>38</b><small>listings</small></span><span class="src">Câmara Municipal de Lagos · facts only · read 11 Dec</span></a></li>
+    <li><a class="cell" href="https://data.promptugal.news/api/v1/base-gov-pt/latest.json"><span class="k">Council contracts</span><span class="v"><b>1,506</b><small>in 90 days</small></span><span class="src">17 councils, Lisbon and the Algarve · Portal BASE (IMPIC) · public domain · read 11 Dec 18:04 UTC</span></a></li>
+    <li><a class="cell" href="https://data.promptugal.news/api/v1/eurostat-tourism/latest.json"><span class="k">Tourist nights, Algarve 2025</span><span class="v"><b>22.9m</b><small>0.2% below 2024</small></span><span class="src">Eurostat · reuse authorised, source acknowledged · read 11 Dec 18:04 UTC</span></a></li>
+    <li><a class="cell" href="https://data.promptugal.news/api/v1/events/by-place/lagos.json"><span class="k">What's on in Lagos</span><span class="v"><b>38</b><small>listings</small></span><span class="src">Câmara Municipal de Lagos · facts only · read 11 Dec 18:05 UTC</span></a></li>
     <li><a class="cell" href="#"><span class="k">Weather</span><span class="v text">On its own site →</span><span class="src">PrompTugal.news Weather</span></a></li>
   </ul>
 </section>
@@ -143,25 +144,26 @@ section{margin:0 0 32px}
 <!-- 3. Stories -->
 <section aria-labelledby="st-h">
   <h2 class="h2" id="st-h">Stories</h2>
+  <p class="meta">Nothing yet in Week 50 (7 to 13 Dec 2026); these are our latest stories, with their own dates.</p>
   <div class="stories">
-    <article class="lead ph">
-      <p class="meta"><span class="ph-tag">Placeholder</span>Lead story from the feed</p>
-      <h3><a href="#">Lead headline, at this size and no larger</a></h3>
-      <p>Standfirst in one or two sentences, saying what happened and why it matters.</p>
-      <p class="meta"><span class="verify">Model-checked</span>Published [date] · [n] sources cited · English and Português</p>
+    <article class="lead">
+      <p class="meta">Alentejo · Évora</p>
+      <h3><a href="https://promptugal.news/stories/s27/">Évora's 2027 budget is rejected as the city marks 40 years of World Heritage</a></h3>
+      <p>In the last week of November, Évora council's plans and budget for 2027 were rejected, days after the city celebrated four decades on the World Heritage list.</p>
+      <p class="meta">30 Nov 2026 · from Câmara Municipal de Évora · 2 references</p>
     </article>
     <div>
-      <ul class="latest ph" aria-label="Latest stories">
-        <li><p class="meta"><span class="ph-tag">Placeholder</span></p><h4><a href="#">Latest story headline</a></h4><p class="meta"><span class="verify">Sourced</span>[date] · [n] sources</p></li>
-        <li><h4><a href="#">Latest story headline</a></h4><p class="meta"><span class="verify">Signed</span>[date] · [n] sources</p></li>
-        <li><h4><a href="#"><span class="opinion">Opinion</span>An opinion piece is labelled as one</a></h4><p class="meta">[date] · by its named author</p></li>
+      <ul class="latest" aria-label="Most recent stories">
+        <li><p class="meta">Lisboa e Vale do Tejo · Algarve</p><h4><a href="https://promptugal.news/stories/s32/">Half of council contracts in Lisbon and the Algarve were direct awards, but under a fifth of the money</a></h4><p class="meta">6 Dec 2026 · from Portal BASE (IMPIC) · 3 references</p></li>
+        <li><p class="meta">Lisboa e Vale do Tejo · Lisboa</p><h4><a href="https://promptugal.news/stories/s31/">Lisbon and Tagus Valley: climate in Tomar, a regional plan in Sintra, music funding open</a></h4><p class="meta">1 Dec 2026</p></li>
+        <li><p class="meta">Algarve</p><h4><a href="https://promptugal.news/stories/s33/">The Algarve’s tourist nights level off, just below 2024</a></h4><p class="meta">30 Nov 2026</p></li>
       </ul>
-      <a class="meta" href="#">All stories, newest first →</a>
+      <a class="meta" href="https://promptugal.news/">All stories, newest first →</a>
     </div>
   </div>
   <aside class="editor ph" aria-labelledby="ed-h">
     <h3 id="ed-h">From the editor</h3>
-    <p class="meta"><span class="ph-tag">Placeholder</span>Dinis Cruz's re-runs appear here only once he has signed them. Candidates: ATM; the payment desk; Who wrote this. Hidden while none is signed.</p>
+    <p class="meta"><span class="ph-tag">Hidden until signed</span>Dinis Cruz's re-runs appear here only once he has signed them. Not shown while none is signed.</p>
   </aside>
 </section>
 
@@ -169,26 +171,26 @@ section{margin:0 0 32px}
 <section aria-labelledby="wd-h">
   <h2 class="h2" id="wd-h">What we do</h2>
   <ul class="tiles">
-    <li><h3>A source of data</h3><p class="ph"><span class="ph-tag">Placeholder</span>Portuguese public data we have a right to reuse, kept with its history, behind APIs described in OpenAPI.</p><a class="ev" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Evidence: the strategy, "The data map" →</a></li>
-    <li><h3>Stories on top of the data</h3><p class="ph"><span class="ph-tag">Placeholder</span>Stories, profiles and analysis that start from our feeds and cite them. Cybersecurity first, with a correspondent in London.</p><a class="ev" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Evidence: the strategy, "Two kinds of article" →</a></li>
-    <li><h3>Two languages, and checked</h3><p>We are building Portuguese and English editions. <span class="ph"><span class="ph-tag">Placeholder</span>Each story says who has checked it.</span></p><a class="ev" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Evidence: the strategy, "Two languages and verification" →</a></li>
-    <li><h3>Money back to people<span class="badge">Proposal</span></h3><p class="ph"><span class="ph-tag">Placeholder</span>A royalty scheme where whoever added value to a piece keeps earning from it. A proposal: no one is paid through it yet.</p><a class="ev" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Evidence: the strategy, "Contributors, contracts and royalties" →</a></li>
+    <li><h3>A source of data</h3><p class="ph"><span class="ph-tag">Placeholder</span>Text from cl-6.editor 3d13ceb, verbatim, to come.</p><a class="ev" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Evidence: the strategy, "The data map" →</a></li>
+    <li><h3>Stories on top of the data</h3><p class="ph"><span class="ph-tag">Placeholder</span>Text from cl-6.editor 3d13ceb, verbatim, to come.</p><a class="ev" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Evidence: the strategy, "Two kinds of article" →</a></li>
+    <li><h3>Two languages, and checked</h3><p>We are building Portuguese and English editions.</p><a class="ev" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Evidence: the strategy, "Two languages and verification" →</a></li>
+    <li><h3>Money back to people<span class="badge">Proposal</span></h3><p class="ph"><span class="ph-tag">Placeholder</span>Text from cl-6.editor 3d13ceb, verbatim, to come.</p><a class="ev" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Evidence: the strategy, "Contributors, contracts and royalties" →</a></li>
   </ul>
 </section>
 
 <!-- 5. Join us, for journalists -->
 <section id="join" class="join" aria-labelledby="join-h">
   <h2 id="join-h">Journalists: there is a desk waiting for you</h2>
-  <p class="ph"><span class="ph-tag">Placeholder</span>Agents already do the capture, the sorting and the first checks. You lead a small team of agents, pointed at a story.</p>
+  <div class="ph"><p><span class="ph-tag">Placeholder</span>Text from cl-6.editor 3d13ceb, verbatim, to come. Until then, the strategy's own words:</p>
   <ul>
     <li>Learn to lead agents.</li>
     <li>Keep the evidence with every claim.</li>
     <li>Publish in two languages.</li>
   </ul>
-  <p class="honest">The team costs you nothing.</p>
+  <p class="honest">The team costs you nothing.</p></div>
   <div class="btns">
     <span class="btn solid ph"><span class="ph-tag">Placeholder</span>How to join: route to come from Dinis</span>
-    <a class="btn" href="https://newsroom.sgit.ai/articles/where-journalists-start.md">Where journalists start</a>
+    <a class="btn" href="https://newsroom.sgit.ai/articles/where-journalists-start.html">Where journalists start</a>
     <a class="btn" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Read the strategy</a>
   </div>
 </section>
@@ -213,6 +215,7 @@ section{margin:0 0 32px}
         <li>Each feed has latest.json, openapi.json, and card.json with its source, terms and credit.</li>
         <li>Credit the source as its card says, and PrompTugal.news for our stories.</li>
       </ol>
+      <p>Who we read, and how we may use each one: <a href="https://promptugal.news/sources/">the source register</a>.</p>
       <p class="meta">Refreshed at the 07:03 and 18:03 UTC releases. Last read 11 Dec 18:03 UTC.</p>
     </div>
   </div>
