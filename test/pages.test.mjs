@@ -81,6 +81,7 @@ test('Data as of: the data date, where from, its age against the build; Old data
   assert.doesNotMatch(fr, /Old data/, 'never both');
   assert.match(asOfLine([S({ licence: { name: 'CC BY 4.0', url: 'https://x.test/L', covers: 'content' } })], '2026-12-12'), /<\/a> <a class="lic" href="https:\/\/x.test\/L">\(CC BY 4.0\)<\/a>\./);
   assert.match(asOfLine([S({ licence: { name: 'Apache 2.0', url: 'https://x.test/L', covers: 'code' } })], '2026-12-12'), /<\/a> <span class="lic-code">\(repository licence <a href="https:\/\/x.test\/L">Apache 2.0<\/a> \(code\); content licence not stated\)<\/span>\./, 'a code licence never passes as the content licence');
+  assert.match(asOfLine([S({ licence: { name: 'Apache 2.0', url: 'https://x.test/L', covers: 'code', content: 'data licences per source, not stated here' } })], '2026-12-12'), /\(code\); data licences per source, not stated here\)<\/span>\./);
   const home = asOfLine([S({ id: 'a', as_of: '2026-12-11T00:00:00Z' }), S({ id: 'b' }), S({ id: 's', frozen: true, as_of: '2026-11-01T00:00:00Z' })], '2026-12-12');
   assert.match(home, /3 Dec 2026, 01:50 UTC<\/strong><\/time>, the oldest of this page's 2 changing sources \(1 more is frozen\): <code>o\/<wbr>r<\/code> at /);
   assert.doesNotMatch(home, /ago/);

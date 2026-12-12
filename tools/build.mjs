@@ -41,8 +41,8 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(builtOn)) { console.error('build: NEWSROOM_BUILT
 function ageInfo(f, asOf) {
   if (f.frozen !== undefined && typeof f.frozen !== 'boolean') throw new Error(`${f.id}: frozen must be true or false`);
   if (f.old_after_days !== undefined && !(Number.isInteger(f.old_after_days) && f.old_after_days >= 0)) throw new Error(`${f.id}: old_after_days must be a whole number`);
-  if (f.licence !== undefined && !(f.licence && typeof f.licence.name === 'string' && /^[A-Za-z0-9 .-]{1,40}$/.test(f.licence.name) && /^https:\/\/[^\s"'<>]+$/.test(f.licence.url || '') && ['content', 'code'].includes(f.licence.covers))) throw new Error(`${f.id}: licence must be { name, url, covers: "content" or "code" }`);
-  return { as_of: asOf, frozen: f.frozen === true, old_after_days: f.old_after_days ?? 2, ...(f.licence ? { licence: { name: f.licence.name, url: f.licence.url, covers: f.licence.covers } } : {}) };
+  if (f.licence !== undefined && !(f.licence && typeof f.licence.name === 'string' && /^[A-Za-z0-9 .-]{1,40}$/.test(f.licence.name) && /^https:\/\/[^\s"'<>]+$/.test(f.licence.url || '') && ['content', 'code'].includes(f.licence.covers) && (f.licence.content === undefined || /^[A-Za-z0-9 ,.'-]{1,80}$/.test(f.licence.content)))) throw new Error(`${f.id}: licence must be { name, url, covers: "content" or "code" }`);
+  return { as_of: asOf, frozen: f.frozen === true, old_after_days: f.old_after_days ?? 2, ...(f.licence ? { licence: { name: f.licence.name, url: f.licence.url, covers: f.licence.covers, ...(f.licence.content ? { content: f.licence.content } : {}) } } : {}) };
 }
 
 // Where a feed's files come from: the source repository at the pinned commit, or (tests only) a local fixture

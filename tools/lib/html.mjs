@@ -24,10 +24,10 @@ export const wbr = (s) => esc(s).replace(/(\/|__|@|:(?=[0-9a-f]{8}))/g, '$1<wbr>
 // A source's licence beside its values (designer rev 11), exactly as the source states it, never assumed: the feed
 // names it (licence: { name, url, covers }). covers "content": "(Apache 2.0)", linked. covers "code": a repository's
 // LICENSE file covers its code, so the content's licence stays unstated (cl-6.newsroom, 12 Dec 2026). None: "(licence
-// not stated)". We never relicense; class "ours" is for our own sources that state CC BY 4.0, and none does yet.
+// not stated)". A feed may word the content part ("content", e.g. the data desk: data licences per source). We never relicense; class "ours" is for our own sources that state CC BY 4.0, and none does yet.
 export const lic = (s) => {
   if (!s.licence) return '<span class="lic unknown">(licence not stated)</span>';
-  if (s.licence.covers === 'code') return html`<span class="lic-code">(repository licence <a href="${s.licence.url}">${s.licence.name}</a> (code); content licence not stated)</span>`;
+  if (s.licence.covers === 'code') return html`<span class="lic-code">(repository licence <a href="${s.licence.url}">${s.licence.name}</a> (code); ${s.licence.content || 'content licence not stated'})</span>`;
   return html`<a class="lic" href="${s.licence.url}">(${s.licence.name})</a>`;
 };
 

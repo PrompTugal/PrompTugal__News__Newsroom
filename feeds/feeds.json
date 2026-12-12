@@ -73,7 +73,8 @@
     "licence": {
       "name": "Apache 2.0",
       "url": "https://github.com/PrompTugal/PrompTugal__News__Data/blob/4e4364d69b8e3ed7fbe9bcafa72bbf24e2e3c96c/LICENSE",
-      "covers": "code"
+      "covers": "code",
+      "content": "data licences per source, not stated here"
     },
     "read_at": "2026-12-12T00:39Z"
   }
