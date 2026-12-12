@@ -115,7 +115,7 @@ section{margin:0 0 32px}
 </head>
 <body>
 <div class="wrap">
-<p class="note">Mock-up of the whole PrompTugal.news home page, 12 Dec 2026. Layout only. Headings and strap: cl-6.editor's home v3 words as relayed by cl-6.homepage; tile and Join us text waits for Editor 3d13ceb, verbatim. Feeds: cl-6.data's list, filtered by the rights ruling. Stories and numbers: the live home page and feed.json, read 12 Dec 2026. The weather link waits for its URL. Marked <span class="ph-tag">Placeholder</span>: still to come.</p>
+<p class="note">Mock-up of the whole PrompTugal.news home page, 12 Dec 2026. Layout only. Words: verbatim from cl-6.editor's home v3 words, Editor dev 3d13ceb. Feeds: cl-6.data's list, filtered by the rights ruling. Stories and numbers: the live home page and feed.json, read 12 Dec 2026. Marked <span class="ph-tag">Placeholder</span>: still to come (the join route, the weather link).</p>
 
 <header class="mast">
   <a class="name" href="https://promptugal.news/">PrompTugal.news</a>
@@ -142,7 +142,7 @@ section{margin:0 0 32px}
 </section>
 
 <!-- 3. Stories -->
-<section aria-labelledby="st-h">
+<section id="stories" aria-labelledby="st-h">
   <h2 class="h2" id="st-h">Stories</h2>
   <p class="meta">Nothing yet in Week 50 (7 to 13 Dec 2026); these are our latest stories, with their own dates.</p>
   <div class="stories">
@@ -163,60 +163,49 @@ section{margin:0 0 32px}
   </div>
   <aside class="editor ph" aria-labelledby="ed-h">
     <h3 id="ed-h">From the editor</h3>
-    <p class="meta"><span class="ph-tag">Hidden until signed</span>Dinis Cruz's re-runs appear here only once he has signed them. Not shown while none is signed.</p>
+    <p class="meta"><span class="ph-tag">Hidden until signed</span>A short note by Dinis Cruz, byline "Dinis Cruz, editor", shown only when he has written one and signed that exact text. Never filled by an agent.</p>
   </aside>
 </section>
 
-<!-- 4. What we do, mapped to the strategy -->
+<!-- 4. What we do, words verbatim from Editor 3d13ceb -->
 <section aria-labelledby="wd-h">
   <h2 class="h2" id="wd-h">What we do</h2>
   <ul class="tiles">
-    <li><h3>A source of data</h3><p class="ph"><span class="ph-tag">Placeholder</span>Text from cl-6.editor 3d13ceb, verbatim, to come.</p><a class="ev" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Evidence: the strategy, "The data map" →</a></li>
-    <li><h3>Stories on top of the data</h3><p class="ph"><span class="ph-tag">Placeholder</span>Text from cl-6.editor 3d13ceb, verbatim, to come.</p><a class="ev" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Evidence: the strategy, "Two kinds of article" →</a></li>
-    <li><h3>Two languages, and checked</h3><p>We are building Portuguese and English editions.</p><a class="ev" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Evidence: the strategy, "Two languages and verification" →</a></li>
-    <li><h3>Money back to people<span class="badge">Proposal</span></h3><p class="ph"><span class="ph-tag">Placeholder</span>Text from cl-6.editor 3d13ceb, verbatim, to come.</p><a class="ev" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Evidence: the strategy, "Contributors, contracts and royalties" →</a></li>
+    <li><h3>A source of data</h3><p>We read official open sources, such as public contracts, Eurostat tourism figures and councils' own agendas, on a set schedule, and keep every read with its date and its source.</p><a class="ev" href="https://promptugal.news/sources/">How we read our sources →</a></li>
+    <li><h3>Stories on top of the data</h3><p>Our stories start from those records and link every figure back to them and to the source.</p><a class="ev" href="#stories">Latest stories →</a></li>
+    <li><h3>Two languages, and checked</h3><p>We are building Portuguese and English editions. Every story shows how far it has been checked: by agents, by Dinis Cruz, or by more than one person.</p><a class="ev" href="https://promptugal.news/sources/#verification">How we check →</a></li>
+    <li><h3>Money back to people<span class="badge">A proposal</span></h3><p>The plan is that revenue pays journalists, and that whoever added value to a piece keeps earning from it, like a songwriter. It is a proposal: no one is paid through it yet.</p><a class="ev" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Read the strategy →</a></li>
   </ul>
 </section>
 
 <!-- 5. Join us, for journalists -->
 <section id="join" class="join" aria-labelledby="join-h">
-  <h2 id="join-h">Journalists: there is a desk waiting for you</h2>
-  <div class="ph"><p><span class="ph-tag">Placeholder</span>Text from cl-6.editor 3d13ceb, verbatim, to come. Until then, the strategy's own words:</p>
-  <ul>
-    <li>Learn to lead agents.</li>
-    <li>Keep the evidence with every claim.</li>
-    <li>Publish in two languages.</li>
-  </ul>
-  <p class="honest">The team costs you nothing.</p></div>
+  <h2 id="join-h">Journalists: there is a desk waiting for you.</h2>
+  <p>PrompTugal.news runs on small teams of agents that capture, sort and check, built so that a person can join and lead them. It is a free way to learn the next phase of the job: leading agents, keeping evidence with every claim, publishing in two languages.</p>
+  <p>We have a correspondent in London and want correspondents in Portugal; interviews are published only with the consent of the person interviewed.</p>
   <div class="btns">
     <span class="btn solid ph"><span class="ph-tag">Placeholder</span>How to join: route to come from Dinis</span>
-    <a class="btn" href="https://newsroom.sgit.ai/articles/where-journalists-start.html">Where journalists start</a>
     <a class="btn" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Read the strategy</a>
+    <a class="btn" href="https://newsroom.sgit.ai/articles/where-journalists-start.html">Where journalists start</a>
   </div>
 </section>
 
 <!-- 6. For news organisations -->
 <section id="orgs" aria-labelledby="org-h">
-  <h2 class="h2" id="org-h">News organisations: our data feeds</h2>
+  <h2 class="h2" id="org-h">News organisations: our data feeds.</h2>
   <div class="orgs">
     <div>
+      <p>What we write and compute ourselves is CC BY 4.0, with its sources and dates. Values from other sources keep the licence their source gave them, shown beside each value; some are facts only, so check each one before you reuse it.</p>
+      <p><a href="https://data.promptugal.news/">The data site →</a></p>
+      <p class="meta">For developers: the <a href="https://data.promptugal.news/api/v1/index.json">feed index</a> and the <a href="https://data.promptugal.news/api/v1/openapi.json">OpenAPI description</a>.</p>
+    </div>
+    <div>
       <ul class="feeds" aria-label="Feeds">
-        <li><b><a href="https://data.promptugal.news/api/v1/base-gov-pt/latest.json">Council contracts</a></b> · contract facts with links to Portal BASE · <a href="https://data.promptugal.news/api/v1/base-gov-pt/openapi.json">OpenAPI</a><br><span class="lic">IMPIC · public domain on dados.gov.pt · credit IMPIC and Portal BASE</span></li>
-        <li><b><a href="https://data.promptugal.news/api/v1/eurostat-tourism/latest.json">Tourist nights</a></b> · Portugal, the Algarve and Lisbon · <a href="https://data.promptugal.news/api/v1/eurostat-tourism/openapi.json">OpenAPI</a><br><span class="lic">Eurostat · reuse authorised, source acknowledged</span></li>
+        <li><b><a href="https://data.promptugal.news/api/v1/base-gov-pt/latest.json">Council contracts</a></b> · contract facts with links to Portal BASE<br><span class="lic">IMPIC · public domain on dados.gov.pt · credit IMPIC and Portal BASE</span></li>
+        <li><b><a href="https://data.promptugal.news/api/v1/eurostat-tourism/latest.json">Tourist nights</a></b><br><span class="lic">Eurostat · reuse authorised, source acknowledged</span></li>
         <li><b><a href="https://data.promptugal.news/api/v1/events/by-place/lagos.json">What's on in Lagos</a></b><br><span class="lic">Câmara Municipal de Lagos · facts only, in our words</span></li>
         <li><b><a href="https://promptugal.news/feed.json">Our stories</a></b> · JSON Feed 1.1<br><span class="lic"><a class="lic-ours" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · PrompTugal.news</span></li>
       </ul>
-      <p class="meta">Each dataset keeps its source's licence; we never relicense. Licence lines come from each feed's card.json.</p>
-    </div>
-    <div>
-      <h3>How to use them</h3>
-      <ol class="steps">
-        <li>Start at the <a href="https://data.promptugal.news/api/v1/index.json">feed index</a> or the <a href="https://data.promptugal.news/api/v1/openapi.json">OpenAPI description</a> of the whole API.</li>
-        <li>Each feed has latest.json, openapi.json, and card.json with its source, terms and credit.</li>
-        <li>Credit the source as its card says, and PrompTugal.news for our stories.</li>
-      </ol>
-      <p>Who we read, and how we may use each one: <a href="https://promptugal.news/sources/">the source register</a>.</p>
-      <p class="meta">Refreshed at the 07:03 and 18:03 UTC releases. Last read 11 Dec 18:03 UTC.</p>
     </div>
   </div>
 </section>
