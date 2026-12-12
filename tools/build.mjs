@@ -40,8 +40,8 @@ if (!/^\d{4}-\d{2}-\d{2}$/.test(builtOn)) { console.error('build: NEWSROOM_BUILT
 function ageInfo(f, asOf) {
   if (f.frozen !== undefined && typeof f.frozen !== 'boolean') throw new Error(`${f.id}: frozen must be true or false`);
   if (f.old_after_days !== undefined && !(Number.isInteger(f.old_after_days) && f.old_after_days >= 0)) throw new Error(`${f.id}: old_after_days must be a whole number`);
-  if (f.licence !== undefined && !(f.licence && typeof f.licence.name === 'string' && /^[A-Za-z0-9 .-]{1,40}$/.test(f.licence.name) && /^https:\/\/[^\s"'<>]+$/.test(f.licence.url || ''))) throw new Error(`${f.id}: licence must be { name, url }`);
-  return { as_of: asOf, frozen: f.frozen === true, old_after_days: f.old_after_days ?? 2, ...(f.licence ? { licence: { name: f.licence.name, url: f.licence.url } } : {}) };
+  if (f.licence !== undefined && !(f.licence && typeof f.licence.name === 'string' && /^[A-Za-z0-9 .-]{1,40}$/.test(f.licence.name) && /^https:\/\/[^\s"'<>]+$/.test(f.licence.url || '') && ['content', 'code'].includes(f.licence.covers))) throw new Error(`${f.id}: licence must be { name, url, covers: "content" or "code" }`);
+  return { as_of: asOf, frozen: f.frozen === true, old_after_days: f.old_after_days ?? 2, ...(f.licence ? { licence: { name: f.licence.name, url: f.licence.url, covers: f.licence.covers } } : {}) };
 }
 
 // Where a feed's files come from: the source repository at the pinned commit, or (tests only) a local fixture
@@ -112,7 +112,9 @@ async function loadFile(f) {
   const errs = FEEDS[f.id].check(doc);
   if (errs.length) throw new Error(`${f.id}: ${errs.length} schema error(s): ${errs.slice(0, 10).join('; ')}`);
   const howto = f.howto && src.paths.has(f.howto) ? (await src.read(f.howto)).toString('utf8') : null;
-  return { projected: FEEDS[f.id].project(doc), doc, howto, source: src.label, fixture: src.fixture };
+  // The file's own date for its data (vaults.json "updated") is closer to the data's age than the commit's time.
+  const own = typeof doc.updated === 'string' && READ_AT.test(doc.updated) ? { as_of: doc.updated } : {};
+  return { projected: FEEDS[f.id].project(doc), doc, howto, source: { ...src.label, ...own }, fixture: src.fixture };
 }
 
 async function loadAgents(f) {
@@ -179,7 +181,8 @@ async function loadData(f) {
     cards: [...src.paths].filter((p) => p.startsWith(f.cards_dir + '/') && /^[^/]+\/card\.json$/.test(p.slice(f.cards_dir.length + 1))).map((p) => p.split('/').slice(-2)[0]).sort() };
   const errs = data.check(doc);
   if (errs.length) throw new Error(`${f.id}: ${errs.length} schema error(s): ${errs.slice(0, 10).join('; ')}`);
-  return { projected: data.project(doc, src.fixture ? {} : { repo: f.repo, commit: f.commit }), doc, source: src.label, fixture: src.fixture };
+  // The release's own time (the last run) is the data's date, not the commit's.
+  return { projected: data.project(doc, src.fixture ? {} : { repo: f.repo, commit: f.commit }), doc, source: { ...src.label, as_of: doc.run.at }, fixture: src.fixture };
 }
 
 // ---------- Pages ----------

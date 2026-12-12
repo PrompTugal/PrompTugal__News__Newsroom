@@ -21,9 +21,15 @@ export function time(iso, { dateOnly = false, utc = true } = {}) {
 // Long paths and addresses: let them break after each slash, double underscore or @, so phones never scroll sideways.
 export const wbr = (s) => esc(s).replace(/(\/|__|@)/g, '$1<wbr>');
 
-// A source's licence beside its values (designer rev 11): the licence the feed names for it, linked; otherwise
-// "licence not stated", claiming nothing. Ours, CC BY 4.0, is in the foot.
-export const lic = (s) => (s.licence ? html`<a class="lic" href="${s.licence.url}">(${s.licence.name}, the source's licence)</a>` : '<span class="lic unknown">(licence not stated)</span>');
+// A source's licence beside its values (designer rev 11), exactly as the source states it, never assumed: the feed
+// names it (licence: { name, url, covers }). covers "content": "(Apache 2.0)", linked. covers "code": a repository's
+// LICENSE file covers its code, so the content's licence stays unstated (cl-6.newsroom, 12 Dec 2026). None: "(licence
+// not stated)". We never relicense; class "ours" is for our own sources that state CC BY 4.0, and none does yet.
+export const lic = (s) => {
+  if (!s.licence) return '<span class="lic unknown">(licence not stated)</span>';
+  if (s.licence.covers === 'code') return html`<span class="lic">(repository licence <a href="${s.licence.url}">${s.licence.name}</a> (code); content licence not stated)</span>`;
+  return html`<a class="lic" href="${s.licence.url}">(${s.licence.name})</a>`;
+};
 
 export const badge = (cls, word) => html`<span class="state ${cls}">${word}</span>`;
 
