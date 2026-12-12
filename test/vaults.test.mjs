@@ -111,3 +111,28 @@ test('end to end on the vaults fixture: build, then gate', () => {
     assert.deepEqual(gate(join(root, 'site')).findings, []);
   } finally { rmSync(root, { recursive: true }); }
 });
+
+test('vaults held elsewhere: holder is an agent or an account, link https, key under the same rule, own section', async () => {
+  const { vaultsPage } = await import('../tools/pages.mjs');
+  const { page } = await import('../tools/lib/html.mjs');
+  const shell = (o) => page({ ...o, config: {} });
+  const src = { id: 'vaults', fixture: 'f', read_at: '2026-01-01T00:00Z' };
+  const ok = { id: 'predictions-2027', name: 'Predictions 2027', purpose: 'Forecasts for 2027.', holder: 'account C', link: 'https://example.org/vault' };
+  const keyed = { ...ok, id: 'k', holder: 'cl-6.vault@PrompTugal.dinis', public_read_key: 'external-read-key-1', read_only: true, redistributable: true, read_only_confirmed: { at: '2026-01-01T08:00Z', ref: 'fixture commit 0000000' } };
+  assert.deepEqual(check({ ...doc(), external: [ok, keyed] }), []);
+  for (const patch of [{ holder: 'Jane Doe' }, { holder: 'jane' }, { link: 'http://x' }, { link: 'javascript:alert(1)' }, { id: '../x' }, { contact: 'x' }, { read_only: 'yes' }])
+    assert.ok(check({ ...doc(), external: [{ ...ok, ...patch }] }).length, JSON.stringify(patch));
+  const p = project({ ...doc(), read_keys_listed: true, external: [ok, keyed] });
+  assert.deepEqual(Object.keys(p.external[0]).sort(), ['holder', 'id', 'link', 'name', 'public_read_key', 'purpose']);
+  assert.equal(p.external[0].public_read_key, 'pending', 'no key, no confirmation');
+  assert.equal(p.external[1].public_read_key, 'external-read-key-1');
+  assert.equal(project({ ...doc(), read_keys_listed: false, external: [keyed] }).external[0].public_read_key, 'pending', 'keys not listed');
+  assert.equal(project({ ...doc(), read_keys_listed: true, external: [{ ...keyed, redistributable: false }] }).external[0].public_read_key, 'pending');
+  const h = vaultsPage(p, src, shell, { howto: null });
+  assert.match(h, /<h2 id="elsewhere">Vaults held elsewhere<\/h2>/);
+  assert.match(h, /<a class="mono external" href="https:\/\/example.org\/vault">predictions-2027<\/a>/);
+  assert.match(h, /data-label="Holder">account C<\/td>/);
+  assert.match(h, /<code>external-read-key-1<\/code>/);
+  assert.match(h, /<span class="n">2<\/span> <span class="label">Held elsewhere<\/span>/);
+  assert.doesNotMatch(vaultsPage(project(doc()), src, shell, { howto: null }), /Vaults held elsewhere/, 'no section without entries');
+});

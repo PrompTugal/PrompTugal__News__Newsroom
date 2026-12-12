@@ -49,6 +49,20 @@ export function check(doc) {
     if (p.owner_agent !== null && p.owner_agent !== undefined && !AGENT.test(p.owner_agent)) e.push(`planned[${i}].owner_agent`);
   });
   if (doc.read_keys_note !== undefined && !str(doc.read_keys_note, 600)) e.push('read_keys_note');
+  // external (Dinis, recorded by cl-6.newsroom, 12 Dec 2026): vaults held elsewhere. Holder is an agent id or an
+  // account name ("account F"), never a person; link is https; the key follows the same rule as ours.
+  if (doc.external !== undefined && !Array.isArray(doc.external)) e.push('external must be a list');
+  (doc.external || []).forEach((x, i) => {
+    if (!/^[A-Za-z0-9_-]{1,80}$/.test(x.id || '')) e.push(`external[${i}].id`);
+    if (!str(x.name, 120) || !x.name) e.push(`external[${i}].name`);
+    if (!str(x.purpose)) e.push(`external[${i}].purpose`);
+    if (!(AGENT.test(x.holder || '') || /^account [A-Z0-9]{1,8}$/.test(x.holder || ''))) e.push(`external[${i}].holder must be an agent id or "account <X>"`);
+    if (!/^https:\/\/[^\s"'<>]{1,300}$/.test(x.link || '')) e.push(`external[${i}].link must be an https URL`);
+    if (x.public_read_key != null && !/^[A-Za-z0-9:_.-]{8,200}$/.test(x.public_read_key)) e.push(`external[${i}].public_read_key`);
+    for (const k of ['read_only', 'redistributable']) if (x[k] !== undefined && x[k] !== null && typeof x[k] !== 'boolean') e.push(`external[${i}].${k} must be true or false`);
+    if (x.read_only_confirmed != null && !confirmed(x.read_only_confirmed)) e.push(`external[${i}].read_only_confirmed must be {at: UTC time, ref: reference}`);
+    for (const k of Object.keys(x)) if (!['id', 'name', 'purpose', 'holder', 'link', 'public_read_key', 'read_only', 'redistributable', 'read_only_confirmed'].includes(k)) e.push(`external[${i}].${k} is not a known field`);
+  });
   if (doc.not_public !== undefined && (!Array.isArray(doc.not_public) || !doc.not_public.every((n) => n && str(n.name, 120) && n.name && (n.note === undefined || n.note === null || str(n.note, 400))))) e.push('not_public must be a list of {name, note}');
   if (doc.library !== undefined) {
     const l = doc.library;
@@ -73,6 +87,8 @@ export function project(doc) {
     })),
     planned: (doc.planned || []).map((p) => ({ name: redact(p.name), purpose: redact(p.purpose), owner_agent: p.owner_agent ?? null })),
     read_keys_note: typeof doc.read_keys_note === 'string' ? redact(doc.read_keys_note) : null,
+    external: (doc.external || []).map((x) => ({ id: x.id, name: redact(x.name), purpose: redact(x.purpose), holder: x.holder, link: x.link,
+      public_read_key: keyShown(doc, x) ? x.public_read_key : 'pending' })),
     // Vaults that are not public: name and note only, never an id or a key (cl-6.vault, 02:38Z).
     not_public: (doc.not_public || []).map((n) => ({ name: redact(n.name), note: n.note ? redact(n.note) : null })),
     library: doc.library ? { name: redact(doc.library.name), purpose: redact(doc.library.purpose), item_fields: [...doc.library.item_fields], status: doc.library.status } : null,
@@ -84,6 +100,7 @@ import { phraseFlags } from '../lib/names.mjs';
 export const nameFlags = (doc, allowed) => phraseFlags([
   ...doc.vaults.flatMap((v) => [[v.id, v.name], [v.id, v.purpose], ...(v.source_ids || []).map((x) => [v.id, x])]),
   ...(doc.planned || []).flatMap((p) => [[`planned: ${p.name}`, p.name], [`planned: ${p.name}`, p.purpose]]),
+  ...(doc.external || []).flatMap((x) => [[`external: ${x.id}`, x.name], [`external: ${x.id}`, x.purpose]]),
   ['rule', doc.rule], ['read_keys_note', doc.read_keys_note], ...(doc.not_public || []).flatMap((n) => [['not public', n.name], ['not public', n.note]]),
   ...(doc.library ? [['library', doc.library.purpose]] : []),
 ], allowed);

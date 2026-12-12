@@ -41,6 +41,7 @@
       }
     ],
     "read_keys_note": "Per Dinis (cl-6.security a75d2da): public read-only keys are published here and on each vault's own page, once (a) the key is confirmed read-only from sgit guidance or a test, and (b) the vault is public (only our own or redistributable material). Until (a) is confirmed, keys show as 'pending'. Write keys, private vault ids, sealed payloads and tokens are never published.",
+    "external": [],
     "not_public": [
       {
         "name": "Account B showreel vault",

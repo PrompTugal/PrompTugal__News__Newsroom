@@ -242,6 +242,24 @@ ${rows}
     </table>
   </div>` : '  <p class="empty">No vaults yet.</p>';
   const planned = v.planned.length ? `  <ul class="links pages">\n${v.planned.map((p) => html`    <li>${p.name} <span class="meta">${p.purpose}. ${raw(p.owner_agent ? html`Owner ${raw(agentA(p.owner_agent))}.` : 'No owner yet.')}</span></li>`).join('\n')}\n  </ul>` : '  <p class="empty">None planned.</p>';
+  // Vaults held elsewhere (Dinis, 12 Dec 2026): name, purpose, holder, a link to the vault's own page, and the read key
+  // under the same rule as ours.
+  const external = v.external.length ? `  <h2 id="elsewhere">Vaults held elsewhere</h2>
+  <div class="table-scroll">
+    <table class="stack">
+      <caption class="visually-hidden">Vaults held elsewhere</caption>
+      <thead><tr><th scope="col">ID</th><th scope="col">Name</th><th scope="col">Purpose</th><th scope="col">Holder</th><th scope="col">Read key</th></tr></thead>
+      <tbody>
+${v.external.map((x) => html`        <tr id="x-${x.id}">
+          <th scope="row"><a class="mono external" href="${x.link}">${x.id}</a></th>
+          <td data-label="Name">${x.name}</td>
+          <td data-label="Purpose">${x.purpose}</td>
+          <td data-label="Holder">${raw(x.holder.includes('@') ? agentA(x.holder) : esc(x.holder))}</td>
+          <td data-label="Read key">${raw(keyCell(v, x))}</td>
+        </tr>`).join('\n')}
+      </tbody>
+    </table>
+  </div>\n\n` : '';
   const notPublic = v.not_public.length ? `  <h2 id="not-public">Not public</h2>
   <ul class="links pages">\n${v.not_public.map((n) => html`    <li>${n.name}${raw(n.note ? html` <span class="meta">${n.note}</span>` : '')}</li>`).join('\n')}\n  </ul>\n` : '';
   const lib = v.library ? html`  <aside class="note" aria-labelledby="h-library-status">
@@ -263,7 +281,7 @@ ${raw(custodians.length ? html`    <dt>Custodians</dt><dd>${raw(custodians.map((
   <ul class="counts">
     <li><span class="n">${v.vaults.length}</span> <span class="label">Vaults</span></li>
     <li><span class="n">${pending}</span> <span class="label">Read keys pending</span></li>
-    <li><span class="n">${v.planned.length}</span> <span class="label">Planned</span></li>
+    <li><span class="n">${v.planned.length}</span> <span class="label">Planned</span></li>${raw(v.external.length ? html`\n    <li><span class="n">${v.external.length}</span> <span class="label">Held elsewhere</span></li>` : '')}
   </ul>
 
   <h2 id="current">Vaults</h2>
@@ -272,7 +290,7 @@ ${raw(table)}
   <h2 id="planned">Planned</h2>
 ${raw(planned)}
 
-${raw(notPublic)}  <h2 id="library">The library</h2>
+${raw(external)}${raw(notPublic)}  <h2 id="library">The library</h2>
 ${raw(lib)}` });
 }
 
