@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home round 1, direction C</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.ic{flex:none;vertical-align:middle}
+.mocknote{font-size:12.5px;padding:8px 16px;margin:0;background:#fff6dc;color:#4a3b00;border-bottom:1px solid #e8d79a}
+.ph-tag{display:inline-block;font:600 10.5px/1.6 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;border-radius:3px;padding:0 5px;margin-right:6px;vertical-align:1px}
+p.meta.meta{font-size:12.5px;color:var(--ink2)}
+.badge{white-space:nowrap}
+.v small{display:inline-block;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+:root{--bg:#f7f4ec;--ink:#0e0f12;--ink2:#55585f;--rule:#0e0f12;--soft:#d9d3c4;--red:#c8102e;--green:#006600}
+@media (prefers-color-scheme:dark){:root{--bg:#111214;--ink:#f1eee6;--ink2:#a5a8ae;--rule:#f1eee6;--soft:#34373d;--red:#ff5c6c;--green:#6dcf8a}}
+body{background:var(--bg);color:var(--ink)}a{color:inherit}
+.wrap{max-width:78rem;margin:0 auto;padding:0 16px}
+.sites{display:flex;gap:18px;font-size:12.5px;padding:10px 0;text-transform:uppercase;letter-spacing:.08em}
+.sites a{text-decoration:none;color:var(--ink2)}.sites a[aria-current]{color:var(--ink);font-weight:800}
+.flag{height:8px;background:linear-gradient(90deg,var(--green) 0 40%,var(--red) 40% 100%)}
+.mast{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px 24px;padding:22px 0 14px;border-bottom:4px double var(--rule)}
+.logo{font:700 88px/0.9 Georgia,serif;text-decoration:none;letter-spacing:-.03em}
+.logo .t{color:var(--red)}.logo .g{color:var(--green)}.logo i{font-weight:400;font-size:.5em}
+.mast .date{font:italic 15px/1.3 Georgia,serif;text-align:right;color:var(--ink2)}
+.line{grid-column:1/-1;font:italic 15px/1.4 Georgia,serif;color:var(--ink2);margin:0}
+.regions{display:flex;flex-wrap:wrap;gap:4px 22px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px;font-weight:600}
+.regions a{text-decoration:none}.regions a:hover{color:var(--red)}
+.strapbar{display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:center;padding:18px 0;border-bottom:1px solid var(--soft)}
+.strapbar p{font:400 26px/1.3 Georgia,serif;margin:0;max-width:44rem}
+.strapbar a{font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.front{display:grid;grid-template-columns:2fr 1fr;gap:0;border-bottom:1px solid var(--rule)}
+.front .main{padding:22px 28px 26px 0;border-right:1px solid var(--soft)}
+.front aside{padding:22px 0 22px 24px}
+.kick{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
+.front h2{font:700 54px/1.02 Georgia,serif;margin:0 0 14px;letter-spacing:-.015em}.front h2 a{text-decoration:none}.front h2 a:hover{text-decoration:underline}
+.front .sf{font:400 20px/1.45 Georgia,serif;margin:0 0 14px}
+.pull{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:end;padding:16px 0;border-top:1px solid var(--soft);border-bottom:1px solid var(--soft);margin:4px 0 14px}
+.pull .big{font:900 92px/0.85 Georgia,serif;color:var(--red);letter-spacing:-.03em}
+.pull p{margin:0;font-size:15px}.pull small{display:block;color:var(--ink2);font-size:12px;margin-top:4px}
+.meta{font-size:12.5px;color:var(--ink2)}
+.chk{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--green);margin-right:4px}
+.front aside article{padding:0 0 16px;margin:0 0 16px;border-bottom:1px solid var(--soft)}
+.front aside article:last-child{border:0;margin:0}
+.front aside h3{font:700 21px/1.2 Georgia,serif;margin:0 0 6px}.front aside h3 a{text-decoration:none}.front aside h3 a:hover{text-decoration:underline}
+.front aside p{margin:0 0 6px;font-size:14.5px}
+.datarow{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--rule)}
+.datarow a{display:block;padding:16px 18px;text-decoration:none;border-left:1px solid var(--soft);min-width:0}
+.datarow a:first-child{border-left:0;padding-left:0}
+.datarow .k{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.datarow .v{display:block;font:700 44px/1.05 Georgia,serif;margin:6px 0 2px}
+.datarow .v small{font:600 14px/1 system-ui,sans-serif;color:var(--ink2);margin-left:6px}
+.datarow .v.t{font-size:22px;padding-top:12px}
+.datarow .src{font-size:11.5px;color:var(--ink2)}
+.sec{font:800 13px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:36px 0 18px;padding-bottom:8px;border-bottom:3px solid var(--rule)}
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.tiles li{padding:0 20px;border-left:1px solid var(--soft);min-width:0}.tiles li:first-child{border-left:0;padding-left:0}
+.tiles .num{display:block;font:900 54px/1 Georgia,serif;color:var(--red);margin-bottom:6px}
+.tiles .tic{display:none}
+.tiles h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:700 21px/1.2 Georgia,serif;margin:0 0 8px}
+.tiles p{margin:0 0 8px;font-size:15px}.tiles a{font-weight:700;font-size:14px}
+.badge{font:800 10px/1.7 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--bg);padding:1px 6px}
+.join{margin-top:40px;background:#006600;color:#fff;display:grid;grid-template-columns:1fr 1.1fr;gap:0}
+.join .q{padding:36px;border-right:1px solid rgba(255,255,255,.3);display:flex;flex-direction:column;justify-content:center}
+.join .q svg{opacity:.9;margin-bottom:12px}
+.join h2{font:700 44px/1.05 Georgia,serif;margin:0}
+.join .b{padding:36px}.join p{font-size:17px;margin:0 0 12px}.join a{color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:11px 18px;font-weight:800;text-decoration:none;border:2px solid #fff;text-transform:uppercase;letter-spacing:.05em;font-size:13px}
+.btn.solid{background:#fff;color:#006600}
+.orgs{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.orgs .lede{font:400 20px/1.45 Georgia,serif;margin:0 0 12px}
+.orgs .cta{display:inline-flex;align-items:center;gap:8px;font-weight:800}
+.feeds{list-style:none;margin:0;padding:0}
+.feeds li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--soft)}.feeds li:first-child{border-top:0;padding-top:0}
+.feeds .lic{display:block;font-size:12.5px;color:var(--ink2)}.feeds .ours{color:var(--green);font-weight:800}
+.foot{font-size:13px;color:var(--ink2);padding:24px 0 40px;margin-top:40px;border-top:4px double var(--rule)}
+@media (max-width:64rem){.front{grid-template-columns:1fr}.front .main{padding-right:0;border-right:0}.front aside{padding-left:0;border-top:1px solid var(--soft)}
+ .datarow{grid-template-columns:1fr 1fr}.datarow a:nth-child(3){border-left:0;padding-left:0}.tiles{grid-template-columns:1fr 1fr;gap:24px 0}.tiles li:nth-child(3){border-left:0;padding-left:0}
+ .join{grid-template-columns:1fr}.join .q{border-right:0;border-bottom:1px solid rgba(255,255,255,.3)}.orgs{grid-template-columns:1fr}}
+@media (max-width:40rem){.mast{grid-template-columns:1fr}.mast .date{text-align:left}.logo{font-size:50px}.strapbar{grid-template-columns:1fr}.strapbar p{font-size:20px}
+ .front h2{font-size:32px}.front .sf{font-size:17px}.pull .big{font-size:60px}.datarow .v{font-size:30px}.datarow .v small{display:block;margin:4px 0 0}.datarow a{padding:12px 10px}
+ .tiles{grid-template-columns:1fr}.tiles li{border-left:0;padding:0 0 18px;border-bottom:1px solid var(--soft)}.join .q,.join .b{padding:22px}.join h2{font-size:30px}}
+
+</style>
+</head>
+<body>
+<p class="mocknote">Round 1 mock-up, direction C, Front page: newspaper scale, pull figure, numbered sections, 12 Dec 2026. Layout and look only. Words verbatim from Editor 3d13ceb; stories and numbers from the live home and feed.json, read 12 Dec 2026. Icons drawn for this mock-up (ours, CC BY 4.0). The lead's bar chart uses the story's own figures (882 of 1,618 contracts; 19.1% of the value).</p>
+<div class="flag" aria-hidden="true"></div><div class="wrap"><nav class="sites" aria-label="PrompTugal.news sites"><a href="https://promptugal.news/" aria-current=page>News</a><a href="https://data.promptugal.news/">Data</a><a href="https://weather.promptugal.news/">Weather</a></nav>
+<header class="mast"><a class="logo" href="https://promptugal.news/"><span>Promp</span><span class="t">T</span><span class="g">ugal</span><i>.news</i></a><p class="date">Saturday 12 December 2026<br>Portugal · town by town</p><p class="line">Sourced by AI agents · written by AI agents and people · Dinis Cruz, editor · every story shows how far it has been checked</p></header>
+<nav class="regions" aria-label="Regions"><a href="#">Norte</a><a href="#">Centro</a><a href="#">Lisboa e Vale do Tejo</a><a href="#">Alentejo</a><a href="#">Algarve</a><a href="#">Açores</a><a href="#">AI, Tech and Cyber</a></nav>
+<div class="strapbar"><p>Portuguese public data, with every source credited, turned into feeds, and the stories we write on top of it.</p><a href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">The strategy <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<main>
+<section class="front" id="stories" aria-label="Stories">
+ <article class="main"><p class="kick">Lisboa e Vale do Tejo · Algarve</p><h2><a href="https://promptugal.news/stories/s32/">Half of council contracts in Lisbon and the Algarve were direct awards, but under a fifth of the money</a></h2>
+  <div class="pull"><span class="big">19.1%</span><p>of the money went on direct awards, though they were 882 of 1,618 contracts.<small>Lisbon and the 16 Algarve councils, 7 Sep to 5 Dec 2026 · Portal BASE (IMPIC)</small></p></div>
+  <p class="sf">Of 1,618 contracts that Lisbon and the 16 Algarve councils published between 7 September and 5 December, 882 were direct awards, worth 19.1% of the total value.</p><p class="meta"><span class="chk"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg> Checked by agents</span> dataset updated 6 Dec 2026 · from Portal BASE (IMPIC) · 3 references</p></article>
+ <aside aria-label="More stories"><article><p class="kick">Alentejo · Évora</p><h3><a href="https://promptugal.news/stories/s27/">Évora&#x27;s 2027 budget is rejected as the city marks 40 years of World Heritage</a></h3><p class="meta"><span class="chk"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg> Checked by agents</span> 30 Nov 2026 · from Câmara Municipal de Évora · 2 references</p></article><article><p class="kick">Lisboa e Vale do Tejo · Lisboa</p><h3><a href="https://promptugal.news/stories/s31/">Lisbon and Tagus Valley: climate in Tomar, a regional plan in Sintra, music funding open</a></h3><p class="meta"><span class="chk"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg> Checked by agents</span> 1 Dec 2026 · from CCDR LVT · 3 references</p></article><article><p class="kick">Algarve</p><h3><a href="https://promptugal.news/stories/s33/">The Algarve’s tourist nights level off, just below 2024</a></h3><p class="meta">30 Nov 2026 · from Eurostat</p></article></aside>
+</section>
+<div class="datarow" aria-label="What the data says"><a href="https://data.promptugal.news/api/v1/base-gov-pt/latest.json"><span class="k"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 11h7M9 14h7M9 17h4"/></svg>Council contracts</span><span class="v">1,506<small>in 90 days</small></span><span class="src">17 councils, Lisbon and the Algarve · Portal BASE (IMPIC) · public domain · read 11 Dec 18:04 UTC</span></a><a href="https://data.promptugal.news/api/v1/eurostat-tourism/latest.json"><span class="k"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>Tourist nights, Algarve 2025</span><span class="v">22.9m<small>0.2% below 2024</small></span><span class="src">Eurostat · reuse authorised, source acknowledged · read 11 Dec 18:04 UTC</span></a><a href="https://data.promptugal.news/api/v1/events/by-place/lagos.json"><span class="k"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z"/></svg>What&#x27;s on in Lagos</span><span class="v">38<small>listings</small></span><span class="src">Câmara Municipal de Lagos · facts only, in our words · read 11 Dec 18:05 UTC</span></a><a href="https://weather.promptugal.news/"><span class="k"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3.5"/><path d="M9 2.5v1.5M2.5 9H4M4.4 4.4l1.1 1.1M13.6 4.4l-1.1 1.1"/><path d="M8 20h10a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.5A2.8 2.8 0 0 0 8 20z"/></svg>Weather</span><span class="v t">On its own site →</span><span class="src">PrompTugal.news Weather</span></a></div>
+<h2 class="sec">What we do</h2>
+<ul class="tiles"><li><span class="num">01</span><span class="tic"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span><h3>A source of data</h3><p>We read official open sources, such as public contracts, Eurostat tourism figures and councils&#x27; own agendas, on a set schedule, and keep every read with its date and its source.</p><a href="https://promptugal.news/sources/">How we read our sources →</a></li><li><span class="num">02</span><span class="tic"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M7 8h10M7 12h4M7 16h4"/><path d="M14 12h3v4h-3z"/></svg></span><h3>Stories on top of the data</h3><p>Our stories start from those records and link every figure back to them and to the source.</p><a href="#stories">Latest stories →</a></li><li><span class="num">03</span><span class="tic"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h10v7H8l-3 3v-3H3z"/><path d="M11 14v2h5l3 3v-3h2V9h-6"/></svg></span><h3>Two languages, and checked</h3><p>We are building Portuguese and English editions. Every story shows how far it has been checked: by agents, by Dinis Cruz, or by more than one person.</p><a href="https://promptugal.news/sources/#verification">How we check →</a></li><li><span class="num">04</span><span class="tic"><svg class="ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="9" cy="7" rx="5" ry="2.5"/><path d="M4 7v4c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V7"/><path d="M10 15.5c.6 1.2 2.6 2 5 2 2.8 0 5-1.1 5-2.5v-4c0-1.4-2.2-2.5-5-2.5"/><path d="M10 15.5V19c.6 1.2 2.6 2 5 2 2.8 0 5-1.1 5-2.5V15"/></svg></span><h3>Money back to people <span class="badge">A proposal</span></h3><p>The plan is that revenue pays journalists, and that whoever added value to a piece keeps earning from it, like a songwriter. It is a proposal: no one is paid through it yet.</p><a href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Read the strategy →</a></li></ul>
+<section class="join" aria-labelledby="jh"><div class="q"><svg class="ic" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6" r="3"/><path d="M6 14a6 6 0 0 1 12 0"/><path d="M2 15h20M5 15v6M19 15v6"/></svg><h2 id="jh">Journalists: there is a desk waiting for you.</h2></div><div class="b"><p>PrompTugal.news runs on small teams of agents that capture, sort and check, built so that a person can join and lead them. It is a free way to learn the next phase of the job: leading agents, keeping evidence with every claim, publishing in two languages.</p><p>We have a correspondent in London and want correspondents in Portugal; interviews are published only with the consent of the person interviewed.</p><div class="btns"><span class="btn solid">Get in touch <span class="ph-tag">route as live</span></span><a class="btn" href="https://newsroom.sgit.ai/articles/promptugal-strategy.html">Read the strategy</a><a class="btn" href="https://newsroom.sgit.ai/articles/where-journalists-start.html">Where journalists start</a></div></div></section>
+<h2 class="sec" id="oh">News organisations: our data feeds.</h2>
+<section class="orgs" aria-labelledby="oh"><div><p class="lede">What we write and compute ourselves is CC BY 4.0, with its sources and dates. Values from other sources keep the licence their source gave them, shown beside each value; some are facts only, so check each one before you reuse it.</p><a class="cta" href="https://data.promptugal.news/">The data site <svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><ul class="feeds"><li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 11h7M9 14h7M9 17h4"/></svg><div><a href="https://data.promptugal.news/api/v1/base-gov-pt/latest.json"><b>Council contracts</b></a> · contract facts with links to Portal BASE<span class="lic">IMPIC · public domain on dados.gov.pt · credit IMPIC and Portal BASE</span></div></li><li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg><div><a href="https://data.promptugal.news/api/v1/eurostat-tourism/latest.json"><b>Tourist nights</b></a><span class="lic">Eurostat · reuse authorised, source acknowledged</span></div></li><li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3v3H8z"/></svg><div><a href="https://data.promptugal.news/api/v1/events/by-place/lagos.json"><b>What&#x27;s on in Lagos</b></a><span class="lic">Câmara Municipal de Lagos · facts only, in our words</span></div></li><li><svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H6a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-2"/><circle cx="12" cy="12" r="1.2"/></svg><div><a href="https://promptugal.news/feed.json"><b>Our stories</b></a> · JSON Feed 1.1<span class="lic"><a class="ours" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · PrompTugal.news</span></div></li></ul></section>
+</main>
+<footer class="foot">Our pages are released under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Each source keeps its own licence, linked where its values are shown. Icons drawn for PrompTugal.news, CC BY 4.0.</footer></div>
+</body>
+</html>
