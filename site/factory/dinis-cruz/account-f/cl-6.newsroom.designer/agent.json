@@ -6,8 +6,8 @@
   "role_line": "Designs the back office site: its look, the one stylesheet and the page templates, to cl-6.newsroom's briefs.",
   "lead": "cl-6.newsroom@PrompTugal.dinis",
   "repo": "PrompTugal/PrompTugal__News__Newsroom",
-  "state": "waiting",
-  "last_wake": "2026-12-12T00:27Z",
+  "state": "awake",
+  "last_wake": "2026-12-12T00:30Z",
   "counts": {},
   "links": {
     "Role": "site/factory/dinis-cruz/account-f/cl-6.newsroom.designer/role.md",
@@ -15,5 +15,5 @@
     "Strategy reading": "site/factory/dinis-cruz/account-f/cl-6.newsroom.designer/strategy-reading.md",
     "Design": "design/README.md"
   },
-  "updated": "2026-12-12T00:27Z"
+  "updated": "2026-12-12T00:30Z"
 }
