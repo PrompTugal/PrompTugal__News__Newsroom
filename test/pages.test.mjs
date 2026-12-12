@@ -96,3 +96,27 @@ test('Data as of: the data date, where from, its age against the build; Old data
     assert.equal(bad.status, 1);
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
+
+test('data desk: counts and times only; never contact_channel, notes or entry names; bad shapes refused', async () => {
+  const data = await import('../tools/feeds/data.mjs');
+  const { dataSection } = await import('../tools/pages.mjs');
+  const doc = {
+    run: { at: '2026-12-11T18:18:29Z', sources: [{ id: 'a', ok: 1, failed: 0, wrote: true }, { id: 'b', ok: 5, failed: 5 }] },
+    status: { generated_utc: '2026-12-11T18:18:39Z', last_collection_commit: '256ab26', sources: [{ id: 'a', files_data: 3, files_vault: 0, title: 'T' }, { id: 'b', files_data: 2, files_vault: 7 }] },
+    register: { entries: [{ id: 'x', name: 'Jane Doe Newsletter', status: 'not-read', kind: 'newsletter', contact_channel: 'jane@example.org', notes: 'secret' }, { id: 'y', name: 'Y', status: 'read', kind: 'blog' }] },
+    cards: ['a', 'b', 'c'],
+  };
+  assert.deepEqual(data.check(doc), []);
+  const p = data.project(doc, { repo: 'o/r', commit: 'c'.repeat(40) });
+  const all = JSON.stringify(p);
+  for (const bad of ['Jane', 'example.org', 'secret', 'contact', 'notes']) assert.ok(!all.includes(bad), bad);
+  assert.equal(p.run.clean, 1); assert.equal(p.run.failed, 1); assert.equal(p.collected, 3); assert.equal(p.register.entries, 2);
+  assert.equal(p.status.files_data, 5); assert.equal(p.status.files_vault, 7);
+  assert.equal(p.status.last_collection_link, 'https://github.com/o/r/commit/256ab26');
+  const h = dataSection(p, { repo: 'o/r', commit: 'c'.repeat(40) });
+  assert.match(h, /<span class="n">3<\/span> <span class="label">Collected sources<\/span>/);
+  assert.match(h, /<span class="n">2<\/span> <span class="label">Hand-kept entries<\/span>/);
+  assert.doesNotMatch(h, /object Object|Jane/);
+  for (const patch of [{ run: { at: 'x', sources: [] } }, { status: { ...doc.status, last_collection_commit: 'main' } }, { register: { entries: [{ id: 'Bad Id', status: 'read', kind: 'blog' }] } }, { cards: ['../x'] }])
+    assert.ok(data.check({ ...doc, ...patch }).length, JSON.stringify(patch));
+});

@@ -24,7 +24,7 @@ const KEY = `  <h2 id="key">What the states mean</h2>
     <dt>${badge('idle unknown', 'Unknown')}</dt><dd>No state published by the agent.</dd>
   </dl>`;
 
-export function boardPage(p, source, shell) {
+export function boardPage(p, source, shell, { data = null, dataSource = null } = {}) {
   const tiles = ['awake', 'waiting', 'blocked', 'idle', 'unknown'].map((s) => html`    <li><span class="n">${p.byState[s]}</span> <span class="label">${raw(state(s))}</span></li>`).join('\n');
   const sections = p.cells.map((cell) => {
     const members = p.agents.filter((a) => a.cell === cell);
@@ -50,7 +50,7 @@ ${raw(rows)}
     </div>
   </section>`;
   }).join('\n\n');
-  return shell({ path: 'board.html', title: 'Board', crumbs: [['index.html', 'Home']], sources: [source],
+  return shell({ path: 'board.html', title: 'Board', crumbs: [['index.html', 'Home']], sources: dataSource ? [source, dataSource] : [source],
     description: 'Back office board: every cell and agent, with state and last wake.', body: `  <p class="lead">Every cell and agent, with state and last wake.</p>
   <h2 id="summary">Agents by state</h2>
   <ul class="counts">
@@ -64,8 +64,29 @@ ${tiles}
   </nav>
 
 ${sections}
-
+${data ? '\n' + dataSection(data, dataSource) + '\n' : ''}
 ${KEY}` });
+}
+
+// The data desk on the Board (cl-6.data's release): counts and times only, each with where it was read.
+export function dataSection(d, src) {
+  const repo = src.repo || '';
+  const at = (p) => (src.fixture ? html`<code>${p}</code>` : html`<a class="mono" href="https://github.com/${repo}/${p.endsWith('.json') ? 'blob' : 'tree'}/${src.commit}/${p}">${raw(wbr(p))}</a>`);
+  const lc = d.status.last_collection_link ? html`<a class="mono" href="${d.status.last_collection_link}">${d.status.last_collection_commit}</a>` : html`<span class="mono">${d.status.last_collection_commit}</span>`;
+  const list = (xs) => xs.map((x) => html`${x.k} ${x.n}`).join(', ');
+  return `  <section id="data-desk" aria-labelledby="h-data-desk">
+    <h2 id="h-data-desk">Data desk</h2>
+    <p class="meta">From cl-6.data's release${src.commit ? html` at <span class="mono">${src.commit.slice(0, 7)}</span>` : ''}. Counts only; no usage numbers are published yet.</p>
+    <ul class="counts">
+      <li><span class="n">${d.collected}</span> <span class="label">Collected sources</span></li>
+      <li><span class="n">${d.register.entries}</span> <span class="label">Hand-kept entries</span></li>
+      <li><span class="n">${d.run.clean}</span> <span class="label">Sources clean at the last run</span></li>
+      <li><span class="n">${d.run.failed}</span> <span class="label">Sources with a failure</span></li>
+    </ul>
+    <p>Last run ${time(d.run.at)}: ${d.run.sources} sources, ${d.run.clean} without a failure and ${d.run.failed} with at least one (${at('data/run.json')}).</p>
+    <p>Status file of ${time(d.status.generated_utc)}, collection commit ${lc}: ${d.status.files_data} data files and ${d.status.files_vault} vault files over ${d.status.sources} sources (${at('src/status/files.json')}).</p>
+    <p>Collected sources: ${d.collected}, one card each under ${at('sources')}. Hand-kept entries (sources cl-6.data does not collect): ${d.register.entries} (${at('register/sources.json')}); by status: ${list(d.register.byStatus)}; by kind: ${list(d.register.byKind)}.</p>
+  </section>`;
 }
 
 export function teamPages(p, source, shell) {

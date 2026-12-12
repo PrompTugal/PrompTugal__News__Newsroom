@@ -53,5 +53,22 @@
     "howto": "site/vaults/howto.md",
     "commit": "5903393bb9f966236d15f238d37020a7e3e5f756",
     "read_at": "2026-12-03T03:09Z"
+  },
+  {
+    "id": "data",
+    "kind": "data",
+    "repo": "PrompTugal/PrompTugal__News__Data",
+    "dir": "data",
+    "run": "data/run.json",
+    "status": "src/status/files.json",
+    "register": "register/sources.json",
+    "cards_dir": "sources",
+    "commit": "4e4364d69b8e3ed7fbe9bcafa72bbf24e2e3c96c",
+    "old_after_days": 1,
+    "licence": {
+      "name": "Apache 2.0",
+      "url": "https://github.com/PrompTugal/PrompTugal__News__Data/blob/4e4364d69b8e3ed7fbe9bcafa72bbf24e2e3c96c/LICENSE"
+    },
+    "read_at": "2026-12-12T00:39Z"
   }
 ]

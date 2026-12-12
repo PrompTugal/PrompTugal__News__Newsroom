@@ -1,0 +1,193 @@
+{
+  "source": {
+    "id": "data",
+    "repo": "PrompTugal/PrompTugal__News__Data",
+    "path": "data",
+    "commit": "4e4364d69b8e3ed7fbe9bcafa72bbf24e2e3c96c",
+    "read_at": "2026-12-12T00:39Z",
+    "as_of": "2026-12-11T18:18:55Z",
+    "frozen": false,
+    "old_after_days": 1,
+    "licence": {
+      "name": "Apache 2.0",
+      "url": "https://github.com/PrompTugal/PrompTugal__News__Data/blob/4e4364d69b8e3ed7fbe9bcafa72bbf24e2e3c96c/LICENSE"
+    }
+  },
+  "data": {
+    "total": 175,
+    "run": {
+      "at": "2026-12-11T18:18:29Z",
+      "sources": 22,
+      "clean": 19,
+      "failed": 3
+    },
+    "status": {
+      "generated_utc": "2026-12-11T18:18:39Z",
+      "last_collection_commit": "256ab26",
+      "last_collection_link": "https://github.com/PrompTugal/PrompTugal__News__Data/commit/256ab26",
+      "sources": 29,
+      "files_data": 121,
+      "files_vault": 3369
+    },
+    "register": {
+      "entries": 146,
+      "byStatus": [
+        {
+          "k": "not-read",
+          "n": 130
+        },
+        {
+          "k": "read",
+          "n": 16
+        }
+      ],
+      "byKind": [
+        {
+          "k": "public body",
+          "n": 17
+        },
+        {
+          "k": "cyber data source",
+          "n": 15
+        },
+        {
+          "k": "blog",
+          "n": 13
+        },
+        {
+          "k": "open-data API",
+          "n": 11
+        },
+        {
+          "k": "agenda",
+          "n": 10
+        },
+        {
+          "k": "social network",
+          "n": 10
+        },
+        {
+          "k": "airport data",
+          "n": 6
+        },
+        {
+          "k": "event platform",
+          "n": 6
+        },
+        {
+          "k": "open-data portal",
+          "n": 6
+        },
+        {
+          "k": "events agenda",
+          "n": 5
+        },
+        {
+          "k": "news feed",
+          "n": 5
+        },
+        {
+          "k": "newsletter",
+          "n": 5
+        },
+        {
+          "k": "public live camera",
+          "n": 5
+        },
+        {
+          "k": "events guide",
+          "n": 3
+        },
+        {
+          "k": "public portal",
+          "n": 3
+        },
+        {
+          "k": "statistics",
+          "n": 3
+        },
+        {
+          "k": "news outlet",
+          "n": 2
+        },
+        {
+          "k": "open data",
+          "n": 2
+        },
+        {
+          "k": "search or AI service",
+          "n": 2
+        },
+        {
+          "k": "air quality forecast API (needs an account and key)",
+          "n": 1
+        },
+        {
+          "k": "airport operator",
+          "n": 1
+        },
+        {
+          "k": "climate data API (needs an account and key)",
+          "n": 1
+        },
+        {
+          "k": "drought indicators",
+          "n": 1
+        },
+        {
+          "k": "environmental data API",
+          "n": 1
+        },
+        {
+          "k": "events data source",
+          "n": 1
+        },
+        {
+          "k": "flood forecasts",
+          "n": 1
+        },
+        {
+          "k": "land cover data",
+          "n": 1
+        },
+        {
+          "k": "ocean data (needs an account)",
+          "n": 1
+        },
+        {
+          "k": "official statistics API",
+          "n": 1
+        },
+        {
+          "k": "open data catalogue",
+          "n": 1
+        },
+        {
+          "k": "public money data",
+          "n": 1
+        },
+        {
+          "k": "public procurement API",
+          "n": 1
+        },
+        {
+          "k": "security API",
+          "n": 1
+        },
+        {
+          "k": "solar radiation data",
+          "n": 1
+        },
+        {
+          "k": "weather forecast data",
+          "n": 1
+        },
+        {
+          "k": "weather warnings feed",
+          "n": 1
+        }
+      ]
+    },
+    "collected": 29
+  }
+}

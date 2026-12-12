@@ -1,0 +1,43 @@
+// The data desk feed: cl-6.data's PrompTugal/PrompTugal__News__Data at a pinned release (cl-6.newsroom, 12 Dec 2026).
+// Shown, and nothing else: the last run's time and how many sources ran clean or failed (data/run.json); the status
+// file's time, its collection commit and file counts (src/status/files.json); the hand-kept register's entries
+// counted by status and kind (register/sources.json); the number of collected sources (sources/<id>/card.json).
+// Per-entry names are not shown: the register names people (cl-6.newsroom to decide). Never contact_channel or notes.
+import { redact } from '../lib/redact.mjs';
+import { phraseFlags } from '../lib/names.mjs';
+const TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z$/;
+const ID = /^[a-z0-9][a-z0-9-]{0,79}$/;
+const LABEL = /^[A-Za-z0-9 ,.'()-]{1,80}$/;
+const count = (n) => Number.isInteger(n) && n >= 0;
+
+export function check({ run, status, register, cards }) {
+  const e = [];
+  if (!run || !TIME.test(run.at || '')) e.push('run.at must be a UTC time');
+  if (!Array.isArray(run?.sources)) e.push('run.sources must be a list');
+  (run?.sources || []).forEach((s, i) => { if (!ID.test(s.id || '') || !count(s.ok) || !count(s.failed)) e.push(`run.sources[${i}]`); });
+  if (!status || !TIME.test(status.generated_utc || '')) e.push('status.generated_utc must be a UTC time');
+  if (!/^[0-9a-f]{7,40}$/.test(status?.last_collection_commit || '')) e.push('status.last_collection_commit must be a commit');
+  if (!Array.isArray(status?.sources)) e.push('status.sources must be a list');
+  (status?.sources || []).forEach((s, i) => { if (!ID.test(s.id || '') || !count(s.files_data) || !count(s.files_vault)) e.push(`status.sources[${i}]`); });
+  if (!Array.isArray(register?.entries)) e.push('register.entries must be a list');
+  (register?.entries || []).forEach((x, i) => { if (!ID.test(x.id || '') || !/^[a-z-]{1,30}$/.test(x.status || '') || !LABEL.test(x.kind || '')) e.push(`register.entries[${i}]`); });
+  if (!Array.isArray(cards) || !cards.every((c) => ID.test(c))) e.push('cards must be a list of source ids');
+  return e;
+}
+
+const tally = (xs) => Object.entries(xs.reduce((m, x) => ((m[x] = (m[x] || 0) + 1), m), {})).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([k, n]) => ({ k: redact(k), n }));
+
+export function project({ run, status, register, cards }, { repo, commit } = {}) {
+  const lc = status.last_collection_commit;
+  return {
+    total: register.entries.length + cards.length,
+    run: { at: run.at, sources: run.sources.length, clean: run.sources.filter((s) => s.failed === 0).length, failed: run.sources.filter((s) => s.failed > 0).length },
+    status: { generated_utc: status.generated_utc, last_collection_commit: lc, ...(repo ? { last_collection_link: `https://github.com/${repo}/commit/${lc}` } : {}),
+      sources: status.sources.length, files_data: status.sources.reduce((a, s) => a + s.files_data, 0), files_vault: status.sources.reduce((a, s) => a + s.files_vault, 0) },
+    register: { entries: register.entries.length, byStatus: tally(register.entries.map((x) => x.status)), byKind: tally(register.entries.map((x) => x.kind)) },
+    collected: cards.length,
+  };
+}
+
+// Only status words and kinds reach the page, all lower-case labels; they are still checked.
+export const nameFlags = (doc, allowed = []) => phraseFlags((doc?.register?.entries || []).map((x) => [x.id, `${x.status} ${x.kind}`]), allowed);

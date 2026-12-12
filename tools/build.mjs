@@ -13,14 +13,15 @@ import * as vaults from './feeds/vaults.mjs';
 import * as agents from './feeds/agents.mjs';
 import * as stories from './feeds/stories.mjs';
 import * as proof from './feeds/proof.mjs';
+import * as data from './feeds/data.mjs';
 import { markdown } from './lib/markdown.mjs';
-import { setTeam, boardPage, teamPages, homePage, vaultsPage, vaultPages, howItWorksPage, storiesPage, proofPage } from './pages.mjs';
+import { setTeam, dataSection, boardPage, teamPages, homePage, vaultsPage, vaultPages, howItWorksPage, storiesPage, proofPage } from './pages.mjs';
 import { phraseFlags } from './lib/names.mjs';
 import { redact } from './lib/redact.mjs';
 import { execFileSync } from 'node:child_process';
 
 const ROOT = process.env.NEWSROOM_ROOT || join(dirname(new URL(import.meta.url).pathname), '..');
-const FEEDS = { decisions, vaults, agents, stories, proof };
+const FEEDS = { decisions, vaults, agents, stories, proof, data };
 const READ_AT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z$/;
 const DIR = /^(?!\/)(?!.*\.\.)[A-Za-z0-9_./-]+$/;
 const args = process.argv.slice(2);
@@ -168,6 +169,19 @@ async function loadProof(f) {
   return { projected: proof.project(caps, conn, slugToStory), doc: null, source: { ...src.label, path: f.captures.replace(/\/[^/]+$/, '') === f.connections.replace(/\/[^/]+$/, '') ? f.captures.replace(/\/[^/]+$/, '') : 'data' }, fixture: src.fixture };
 }
 
+// The data desk (cl-6.data's release): four files at one commit; only counts and times are kept.
+async function loadData(f) {
+  if (!READ_AT.test(f.read_at || '')) throw new Error(`${f.id}: read_at must be a UTC time`);
+  for (const k of ['dir', 'run', 'status', 'register', 'cards_dir']) if (!DIR.test(f[k] || '')) throw new Error(`${f.id}: ${k} must be a plain path`);
+  const src = source(f);
+  const read = async (p) => { if (!src.paths.has(p)) throw new Error(`${f.id}: ${p} is not in the source`); try { return JSON.parse((await src.read(p)).toString('utf8')); } catch { throw new Error(`${f.id}: ${p} is not JSON`); } };
+  const doc = { run: await read(f.run), status: await read(f.status), register: await read(f.register),
+    cards: [...src.paths].filter((p) => p.startsWith(f.cards_dir + '/') && /^[^/]+\/card\.json$/.test(p.slice(f.cards_dir.length + 1))).map((p) => p.split('/').slice(-2)[0]).sort() };
+  const errs = data.check(doc);
+  if (errs.length) throw new Error(`${f.id}: ${errs.length} schema error(s): ${errs.slice(0, 10).join('; ')}`);
+  return { projected: data.project(doc, src.fixture ? {} : { repo: f.repo, commit: f.commit }), doc, source: src.label, fixture: src.fixture };
+}
+
 // ---------- Pages ----------
 const shell = (o) => page({ ...o, builtAt, builtOn, config });
 const counts = (items) => `<ul class="counts">\n${items.map(([n, label]) => html`  <li><span class="n">${n}</span> <span class="label">${label}</span></li>`).join('\n')}\n</ul>`;
@@ -247,7 +261,7 @@ if (!Array.isArray(feeds)) fail(`${feedsFile} must be a list`);
 const built = {};
 const flags = [];
 for (const f of feeds) {
-  const loader = { dir: loadDir, file: loadFile, agents: loadAgents, stories: loadStories, proof: loadProof }[f.kind];
+  const loader = { dir: loadDir, file: loadFile, agents: loadAgents, stories: loadStories, proof: loadProof, data: loadData }[f.kind];
   if (!FEEDS[f.id] || !loader) fail(`${f.id}: unknown feed or kind`);
   let r;
   try { r = await loader(f); } catch (e) { fail(e.message); }
@@ -270,7 +284,7 @@ if (built.vaults) {
     description: 'How to store data in a vault, kept by cl-6.vault.', body: markdown(redact(built.vaults.howto.replace(/^#\s+.*\n/, ''))) }));
 }
 if (built.agents) {
-  out('site/board.html', boardPage(built.agents.projected, built.agents.source, shell));
+  out('site/board.html', boardPage(built.agents.projected, built.agents.source, shell, built.data ? { data: built.data.projected, dataSource: built.data.source } : {}));
   for (const [path, body] of teamPages(built.agents.projected, built.agents.source, shell)) out(`site/${path}`, body);
 }
 if (built.stories) out('site/stories.html', storiesPage(built.stories.projected, built.stories.source, shell, { proofIds: new Set((built.proof?.projected.stories || []).map((x) => x.id)) }));
