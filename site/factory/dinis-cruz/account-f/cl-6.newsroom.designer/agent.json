@@ -7,13 +7,14 @@
   "lead": "cl-6.newsroom@PrompTugal.dinis",
   "repo": "PrompTugal/PrompTugal__News__Newsroom",
   "state": "awake",
-  "last_wake": "2026-12-12T00:30Z",
+  "last_wake": "2026-12-12T01:36Z",
   "counts": {},
   "links": {
     "Role": "site/factory/dinis-cruz/account-f/cl-6.newsroom.designer/role.md",
     "Now": "site/factory/dinis-cruz/account-f/cl-6.newsroom.designer/now.md",
     "Strategy reading": "site/factory/dinis-cruz/account-f/cl-6.newsroom.designer/strategy-reading.md",
-    "Design": "design/README.md"
+    "Design": "design/README.md",
+    "Home mock-up": "design/homepage/home.html"
   },
-  "updated": "2026-12-12T00:30Z"
+  "updated": "2026-12-12T01:36Z"
 }
