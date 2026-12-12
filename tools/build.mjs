@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 import { fetchBlob, pool } from './lib/fetch.mjs';
-import { treePaths } from './lib/tree.mjs';
+import { treePaths, commitTime } from './lib/tree.mjs';
 import { verify } from './lib/sig.mjs';
 import { page, html, raw, time, badge, esc, wbr } from './lib/html.mjs';
 import * as decisions from './feeds/decisions.mjs';
@@ -29,7 +29,18 @@ const fail = (m) => { console.error(`build: ${m}`); process.exit(1); };
 const readJson = (rel) => JSON.parse(readFileSync(join(ROOT, rel), 'utf8'));
 const out = (rel, body) => { const p = join(ROOT, rel); mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, body); };
 const config = readJson('site.config.json');
-let builtAt = null; // set below to the latest read_at of all feeds, so a rebuild of the same data changes nothing
+let builtAt = null; // set below to the latest read_at of all feeds
+// The build day (UTC), for the age of each feed. NEWSROOM_BUILT_ON pins it (tests; rebuilding a past commit's pages).
+const builtOn = process.env.NEWSROOM_BUILT_ON || new Date().toISOString().slice(0, 10);
+if (!/^\d{4}-\d{2}-\d{2}$/.test(builtOn)) { console.error('build: NEWSROOM_BUILT_ON must be YYYY-MM-DD'); process.exit(1); }
+
+// The data's own date (the pinned commit's time) and how the "Data as of" line treats it: "frozen": true for a source
+// that no longer changes; "old_after_days" (default 2) before the line says "Old data.".
+function ageInfo(f, asOf) {
+  if (f.frozen !== undefined && typeof f.frozen !== 'boolean') throw new Error(`${f.id}: frozen must be true or false`);
+  if (f.old_after_days !== undefined && !(Number.isInteger(f.old_after_days) && f.old_after_days >= 0)) throw new Error(`${f.id}: old_after_days must be a whole number`);
+  return { as_of: asOf, frozen: f.frozen === true, old_after_days: f.old_after_days ?? 2 };
+}
 
 // Where a feed's files come from: the source repository at the pinned commit, or (tests only) a local fixture
 // folder laid out like that repository.
@@ -38,17 +49,17 @@ function source(f) {
     const base = normalize(f.fixture_root);
     if (!/^feeds\/fixtures\/[A-Za-z0-9_-]+$/.test(base)) throw new Error(`${f.id}: fixture_root must be feeds/fixtures/<name>`);
     const walk = (d) => readdirSync(join(ROOT, base, d), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`.replace(/^\//, '')]);
-    return { fixture: true, paths: new Set(walk('')), read: async (p) => readFileSync(join(ROOT, base, p)), label: { id: f.id, fixture: base, read_at: f.read_at } };
+    return { fixture: true, paths: new Set(walk('')), read: async (p) => readFileSync(join(ROOT, base, p)), label: { id: f.id, fixture: base, read_at: f.read_at, ...ageInfo(f, f.as_of || f.read_at) } };
   }
   if (f.repo === 'self') {
     // This repository, at a pinned commit of ours (files other agents commit here, e.g. cl-6.vault's vaults.json).
     if (!/^[0-9a-f]{40}$/.test(f.commit || '')) throw new Error(`${f.id}: commit must be a full 40-hex SHA`);
     const git = (...a) => execFileSync('git', ['-C', ROOT, ...a], { maxBuffer: 64 << 20 });
     const paths = new Set(git('ls-tree', '-r', '--name-only', f.commit).toString('utf8').split('\n').filter(Boolean));
-    return { fixture: false, paths, read: async (p) => git('show', `${f.commit}:${p}`), label: { id: f.id, self: true, path: f.path || f.dir, commit: f.commit, read_at: f.read_at } };
+    return { fixture: false, paths, read: async (p) => git('show', `${f.commit}:${p}`), label: { id: f.id, self: true, path: f.path || f.dir, commit: f.commit, read_at: f.read_at, ...ageInfo(f, commitTime(ROOT, config.repo, f.commit, join(ROOT, '.git'))) } };
   }
   return { fixture: false, paths: treePaths(ROOT, f.repo, f.commit), read: (p) => fetchBlob({ repo: f.repo, commit: f.commit, path: p }, { cacheRoot: ROOT }),
-    label: { id: f.id, repo: f.repo, path: f.dir, commit: f.commit, read_at: f.read_at } };
+    label: { id: f.id, repo: f.repo, path: f.dir, commit: f.commit, read_at: f.read_at, ...ageInfo(f, commitTime(ROOT, f.repo, f.commit)) } };
 }
 
 async function loadDir(f) {
@@ -145,7 +156,7 @@ async function loadProof(f) {
 }
 
 // ---------- Pages ----------
-const shell = (o) => page({ ...o, builtAt, config });
+const shell = (o) => page({ ...o, builtAt, builtOn, config });
 const counts = (items) => `<ul class="counts">\n${items.map(([n, label]) => html`  <li><span class="n">${n}</span> <span class="label">${label}</span></li>`).join('\n')}\n</ul>`;
 
 // Decisions (designer rev 4): Open, In force, Done or superseded; a page per kind under decisions/.

@@ -1,6 +1,6 @@
 /* PrompTugal.news back office: the one stylesheet.
    No external fonts or scripts. Light and dark via prefers-color-scheme.
-   Design: cl-6.newsroom.designer. Rev 10 (live check: tablets get cards, narrower slugs), 3 Dec 2026. */
+   Design: cl-6.newsroom.designer. Rev 11 (strategy: data age, licences, verification, usage), 12 Dec 2026. */
 
 /* ---------- Tokens ---------- */
 :root {
@@ -219,6 +219,34 @@ tbody th .slug { white-space: normal; display: inline-block; max-width: 11rem; }
 .note { background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: var(--s3) var(--s4); max-width: var(--measure); margin: 0 0 var(--s4); }
 .note p:last-child { margin-bottom: 0; }
 .empty { background: var(--surface); border: 1px dashed var(--rule); border-radius: var(--radius); padding: var(--s4); color: var(--ink-2); max-width: var(--measure); }   /* empty list or table */
+
+/* ---------- Data age (from the PrompTugal strategy, 11 Dec 2026): never show old data as current ---------- */
+/* One line under each page's lead: "Data as of {source date}, from {repo path} at {commit}".
+   Age is said against the build ("9 days old when this page was built"), never "ago". */
+.asof { font-size: var(--step--1); color: var(--ink-2); border-left: 3px solid var(--rule); padding: var(--s1) var(--s3); margin: 0 0 var(--s4); max-width: var(--measure); }
+.asof strong { color: var(--ink); font-weight: 600; }
+.asof.old { border-left-color: var(--wait); background: var(--wait-bg); color: var(--ink); }
+.asof .flag { font-weight: 650; color: var(--wait); }   /* the words "Old data." are in the markup, so screen readers say them */
+.asof.frozen { border-left-color: var(--idle); background: var(--idle-bg); color: var(--ink); }
+.asof.frozen .flag { color: var(--idle); }   /* "Frozen." for sources that no longer change (cl-6.newsroom, 12 Dec 2026) */
+.asof code { overflow-wrap: anywhere; }
+
+/* ---------- Licence beside a value: ours green, others on their own terms ---------- */
+.lic { font-size: var(--step--1); white-space: nowrap; margin-left: 0.35em; color: var(--ink-2); }
+a.lic, a.lic:visited { color: var(--ink-2); }
+a.lic.ours, a.lic.ours:visited { color: var(--accent); font-weight: 600; }
+.lic.unknown { font-style: italic; }
+.foot .licence a, .foot .licence a:visited { color: var(--accent); font-weight: 600; }
+
+/* ---------- Verification scale: five levels, a word and a mark each; shown only when the data carries it ---------- */
+.verify { list-style: none; padding: 0; margin: 0; display: inline-flex; flex-wrap: wrap; gap: var(--s1) var(--s2); font-size: var(--step--1); }
+.verify li { max-width: none; display: inline-flex; align-items: center; gap: 0.3em; color: var(--ink-2); }
+.verify li::before { content: ""; width: 0.6em; height: 0.6em; border-radius: 50%; border: 2px solid currentColor; }
+.verify li.done { color: var(--ok); font-weight: 600; }
+.verify li.done::before { background: currentColor; }
+
+/* ---------- Counts the build cannot get ---------- */
+.counts .n.na { color: var(--ink-2); font-weight: 500; }
 
 /* ---------- Link lists ---------- */
 .links { list-style: none; padding: 0; }

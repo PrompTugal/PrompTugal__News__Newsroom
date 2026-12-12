@@ -21,7 +21,7 @@ test('record schema', () => {
   assert.deepEqual(checkRecord(ok, '2026-01-01__x.json'), []);
   assert.deepEqual(checkRecord({ ...ok, at: '2026-01-01T10:00Z' }, '2026-01-01__x.json'), [], 'minute precision is fine');
   assert.ok(checkRecord(ok, 'other.json').length, 'id must match file name');
-  for (const patch of [{ id: '../x' }, { at: 'yesterday' }, { kind: 'Choice!' }, { status: 'In force' }, { item: '' }, { item: 'x'.repeat(301) }])
+  for (const patch of [{ id: '../x' }, { at: 'yesterday' }, { kind: 'Choice!' }, { status: 'In force' }, { item: '' }])
     assert.ok(checkRecord({ ...ok, ...patch }, `${patch.id || ok.id}.json`).length, JSON.stringify(patch));
 });
 
@@ -104,4 +104,13 @@ test('end to end on the signed fixture: build refuses bad records, then the gate
     assert.match(page, /aria-current="page">Decisions/);
     assert.deepEqual(gate(join(root, 'site')).findings, []);
   } finally { rmSync(root, { recursive: true }); }
+});
+
+test('a long item is never refused: it shows its first 600 characters and "...", and the row links to the record', () => {
+  assert.deepEqual(checkRecord({ ...ok, item: 'x'.repeat(5000) }, '2026-01-01__x.json'), []);
+  const all = JSON.stringify(project([{ doc: { ...ok, item: 'y'.repeat(601) }, path: 'r/2026-01-01__x.json', signed: true }], { repo: 'o/r', commit: 'a'.repeat(40) }));
+  assert.ok(all.includes('y'.repeat(600) + '...') && !all.includes('y'.repeat(601)), 'cut at 600');
+  assert.ok(all.includes('https://github.com/o/r/blob/' + 'a'.repeat(40) + '/r/2026-01-01__x.json'), 'linked');
+  const short = JSON.stringify(project([{ doc: { ...ok, item: 'z'.repeat(600) }, path: 'r/x.json', signed: true }], {}));
+  assert.ok(short.includes('z'.repeat(600)) && !short.includes('z'.repeat(600) + '...'), '600 exactly is kept whole');
 });

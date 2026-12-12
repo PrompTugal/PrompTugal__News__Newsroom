@@ -4,7 +4,10 @@
     "self": true,
     "path": "site/factory/dinis-cruz/account-f",
     "commit": "1d9c05762795166df3c2178115918970595d06b3",
-    "read_at": "2026-12-03T03:12Z"
+    "read_at": "2026-12-03T03:12Z",
+    "as_of": "2026-12-03T03:12:17Z",
+    "frozen": false,
+    "old_after_days": 2
   },
   "data": {
     "total": 4,

@@ -4,7 +4,10 @@
     "repo": "SovereignWebsite/Site__Agent__Decisions",
     "path": "site/factory/dinis-cruz/account-f/records",
     "commit": "9bccbba541f0339bbb36127313824af622a36340",
-    "read_at": "2026-12-03T01:56Z"
+    "read_at": "2026-12-03T01:56Z",
+    "as_of": "2026-12-03T01:50:30Z",
+    "frozen": false,
+    "old_after_days": 2
   },
   "data": {
     "total": 58,

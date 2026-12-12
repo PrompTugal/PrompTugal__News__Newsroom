@@ -62,3 +62,34 @@ test('home with no feeds says n/a and nothing needs attention', async () => {
   assert.equal((h.match(/>n\/a</g) || []).length, 7);
   assert.match(h, /Nothing needs attention\./);
 });
+
+test('Data as of: the data date, where from, its age against the build; Old data past the threshold; Frozen apart', async () => {
+  const { ageDays, asOfLine } = await import('../tools/lib/html.mjs');
+  assert.equal(ageDays('2026-12-03T01:56:00Z', '2026-12-12'), 9);
+  assert.equal(ageDays('2026-12-12T23:59:00Z', '2026-12-12'), 0);
+  assert.equal(ageDays(null, '2026-12-12'), null);
+  const S = (o) => ({ id: 'd', repo: 'o/r', path: 'p/q', commit: 'a'.repeat(40), as_of: '2026-12-03T01:50:30Z', frozen: false, old_after_days: 2, ...o });
+  const one = asOfLine([S()], '2026-12-12');
+  assert.match(one, /^  <p class="asof old"><span class="flag">Old data\.<\/span> Data as of <time datetime="2026-12-03T01:50:30Z"><strong>3 Dec 2026, 01:50 UTC<\/strong><\/time>, from <code>o\/<wbr>r<\/code> <code>p\/<wbr>q<\/code> at <a class="mono" href="https:\/\/github.com\/o\/r\/tree\/a{40}\/p\/q">aaaaaaa<\/a>\. 9 days old when this page was built\.<\/p>\n$/);
+  assert.match(asOfLine([S({ as_of: '2026-12-10T00:00:00Z' })], '2026-12-12'), /<p class="asof">Data as of .*2 days old when/, 'two days is not old');
+  assert.match(asOfLine([S({ as_of: '2026-12-10T00:00:00Z', old_after_days: 1 })], '2026-12-12'), /class="asof old"/, 'the data release is old after one day');
+  assert.match(asOfLine([S({ as_of: '2026-12-12T00:00:00Z' })], '2026-12-12'), /From the day this page was built\./);
+  const fr = asOfLine([S({ frozen: true })], '2026-12-12');
+  assert.match(fr, /class="asof frozen"><span class="flag">Frozen\.<\/span> Data as of/);
+  assert.doesNotMatch(fr, /Old data/, 'never both');
+  const home = asOfLine([S({ id: 'a', as_of: '2026-12-11T00:00:00Z' }), S({ id: 'b' }), S({ id: 's', frozen: true, as_of: '2026-11-01T00:00:00Z' })], '2026-12-12');
+  assert.match(home, /3 Dec 2026, 01:50 UTC<\/strong><\/time>, the oldest of this page's 2 changing sources \(1 more is frozen\): <code>o\/<wbr>r<\/code> at /);
+  assert.doesNotMatch(home, /ago/);
+  assert.equal(asOfLine([], '2026-12-12'), '');
+  const root = mkdtempSync(join(tmpdir(), 'nr-'));
+  try {
+    for (const p of ['tools', 'feeds', 'site/assets', 'site.config.json']) cpSync(join(ROOT, p), join(root, p), { recursive: true });
+    const r = spawnSync('node', [join(root, 'tools/build.mjs'), '--feeds', 'feeds/fixtures/all-feeds.json'], { env: { ...process.env, NEWSROOM_ROOT: root, NEWSROOM_BUILT_ON: '2030-01-01' }, encoding: 'utf8' });
+    assert.equal(r.status, 3, r.stderr);
+    const board = readFileSync(join(root, 'site/board.html'), 'utf8');
+    assert.match(board, /<p class="lead">[^]*?<\/p>\n  <p class="asof old"><span class="flag">Old data\.<\/span> Data as of [^]*?fixture <code>/, 'right after the lead');
+    assert.match(board, /Page built <time datetime="2030-01-01">1 Jan 2030<\/time>/);
+    const bad = spawnSync('node', [join(root, 'tools/build.mjs'), '--feeds', 'feeds/fixtures/all-feeds.json'], { env: { ...process.env, NEWSROOM_ROOT: root, NEWSROOM_BUILT_ON: 'soon' }, encoding: 'utf8' });
+    assert.equal(bad.status, 1);
+  } finally { rmSync(root, { recursive: true, force: true }); }
+});

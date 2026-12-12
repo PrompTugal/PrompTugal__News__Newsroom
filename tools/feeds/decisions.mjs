@@ -28,9 +28,13 @@ export function checkRecord(doc, file) {
   if (!AT.test(doc.at || '')) errs.push(`${file}: at`);
   if (!WORD.test(doc.kind || '')) errs.push(`${file}: kind`);
   if (typeof doc.status !== 'string' || !statusWord(doc.status)) errs.push(`${file}: status must start with a word`);
-  if (typeof doc.item !== 'string' || !doc.item || doc.item.length > 300) errs.push(`${file}: item`);
+  if (typeof doc.item !== 'string' || !doc.item) errs.push(`${file}: item`);
   return errs;
 }
+
+// Items over ITEM_MAX characters show their start and "..."; every row links to its full record (cl-6.newsroom, 12 Dec 2026).
+export const ITEM_MAX = 600;
+export const cut = (s) => (s.length > ITEM_MAX ? s.slice(0, ITEM_MAX).trimEnd() + '...' : s);
 
 // Which signer keys may have signed a record made at `at`: the current key always; a superseded key only for
 // records made before it was superseded (the key file's own rule).
@@ -43,7 +47,7 @@ export function keysFor(keyFile, at) {
 // rows: [{ doc, path, signed }] for records that passed check and signature. refused: [{ id, why }].
 export function project(rows, { repo, commit, refused = [] } = {}) {
   const records = rows.map(({ doc, path, signed }) => ({
-    id: doc.id, kind: doc.kind, status: statusWord(doc.status), at: doc.at, item: redact(doc.item), signed: signed === true,
+    id: doc.id, kind: doc.kind, status: statusWord(doc.status), at: doc.at, item: cut(redact(doc.item)), signed: signed === true,
     ...(repo && commit ? { link: `https://github.com/${repo}/blob/${commit}/${path}` } : {}),
   }));
   const counts = {};
