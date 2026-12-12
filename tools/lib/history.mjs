@@ -23,9 +23,11 @@ export function history(root, repo, commit) {
     // true when `a` is `b` or one of its ancestors
     isAncestor: (a, b) => SHA.test(a) && SHA.test(b) && tryRun('merge-base', '--is-ancestor', a, b) !== null,
     // the blob id of path at a revision ("<sha>", "<sha>^"), or null when it is not there
-    blobAt: (rev, path) => tryRun('rev-parse', '--verify', '-q', `${rev}:${path}`),
+    blobAt: (rev, path) => (/^[0-9a-f]{40}\^?$/.test(rev) ? tryRun('rev-parse', '--verify', '-q', `${rev}:${path}`) : null),
+    // the full sha of a revision ("<sha>" or "<sha>^"), or null
+    commitOf: (rev) => (/^[0-9a-f]{40}\^?$/.test(rev) ? tryRun('rev-parse', '--verify', '-q', `${rev}^{commit}`) : null),
     // the first commit, in the history of `commit`, that added path
-    firstAdd: (path) => (tryRun('log', '--diff-filter=A', '--format=%H', commit, '--', path) || '').split('\n').filter(Boolean).pop() || null,
+    firstAdd: (path) => (tryRun('log', '--full-history', '--diff-filter=A', '--format=%H', commit, '--', path) || '').split('\n').filter(Boolean).pop() || null,
   };
 }
 

@@ -1,5 +1,6 @@
 // The decisions feed (kind "dir"): one signed record per file, <dir>/<id>.json with <id>.json.sig beside it,
-// in SovereignWebsite/Site__Agent__Decisions. Only id, kind, status (its leading word), at and item reach the site,
+// in the repository feeds.json names (PrompTugal/PrompTugal__Agent__Decisions; until 7 Dec 2026
+// SovereignWebsite/Site__Agent__Decisions, which build.mjs reads as history for earlier keys). Only id, kind, status (its leading word), at and item reach the site,
 // with "signed" and a link to the record at the pinned commit. No other field is carried: summaries and the rest
 // name events and session details (cl-6.newsroom, 02:00Z).
 import { redact } from '../lib/redact.mjs';

@@ -19,7 +19,7 @@ export function time(iso, { dateOnly = false, utc = true } = {}) {
 }
 
 // Long paths and addresses: let them break after each slash, double underscore or @, so phones never scroll sideways.
-export const wbr = (s) => esc(s).replace(/(\/|__|@|:(?=[0-9a-f]{8}))/g, '$1<wbr>');
+export const wbr = (s) => esc(s).replace(/(\/|__|@|:(?=[0-9a-f]{8})|\.(?=[a-z]{2,}))/g, '$1<wbr>');
 
 // A source's licence beside its values (designer rev 11), exactly as the source states it, never assumed: the feed
 // names it (licence: { name, url, covers }). covers "content": "(Apache 2.0)", linked. covers "code": a repository's

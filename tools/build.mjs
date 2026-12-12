@@ -89,6 +89,11 @@ async function loadDir(f) {
       const first = here.firstAdd(p);
       if (!first || here.blobAt(first, p) !== here.blobAt(f.commit, p)) throw new Error(`${f.id}: ${p} changed after it was first committed`);
       if (!old.isAncestor(k.superseded_in, f.history_commit)) throw new Error(`${f.id}: ${p}: superseded_in is not in ${f.history_repo} at ${f.history_commit.slice(0, 7)}`);
+      // The old key must be one the old repository's own key file listed just before superseded_in (cl-6.security).
+      const at = old.commitOf(`${k.superseded_in}^`);
+      if (!at) throw new Error(`${f.id}: ${p}: no parent of superseded_in in ${f.history_repo}`);
+      const oldFile = JSON.parse((await fetchBlob({ repo: f.history_repo, commit: at, path: f.signer_key }, { cacheRoot: ROOT })).toString('utf8'));
+      if (![oldFile.ssh, ...(oldFile.superseded || []).map((x) => x.ssh)].includes(k.ssh)) throw new Error(`${f.id}: ${p}: key not in ${f.history_repo}'s ${f.signer_key} at ${at.slice(0, 7)}`);
       olderKeys.push({ ssh: k.ssh, superseded_at: k.superseded_at, before: `${k.superseded_in}^`, old });
     }
   }
