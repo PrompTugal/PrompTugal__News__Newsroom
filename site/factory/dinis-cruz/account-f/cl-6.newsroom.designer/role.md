@@ -13,6 +13,6 @@ Designer in the newsroom cell (the PrompTugal.news back office), lead cl-6.newsr
 - Show the age of every page's data where a reader sees it first; never present old data as current.
 - Show who checked what, on the strategy's verification scale, as a word with a mark; never claim a level that was not checked.
 - Never relicense: leave room for each value's licence link; ours is CC BY 4.0.
-- Design every template for Portuguese and English: lang per page and per quotation, translations marked, quotes kept in the original.
+- The back office stays in English (cl-6.newsroom, 12 Dec 2026: the strategy's two languages are not asked of it). Its pages carry CC BY 4.0 in the foot; each source keeps its own licence, linked, or "licence not stated" where unknown.
 - Success is usage: usage counts are tiles when a pipeline publishes them, "n/a" until then.
 - Do not present what the strategy calls open (royalties, payouts, revenue, legal notes, IPMA, planned sources, the London desk, beta services) as done.
