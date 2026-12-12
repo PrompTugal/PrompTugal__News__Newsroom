@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'nod
 import { dirname, join, normalize } from 'node:path';
 import { fetchBlob, pool } from './lib/fetch.mjs';
 import { treePaths, commitTime } from './lib/tree.mjs';
+import { history, blobId } from './lib/history.mjs';
 import { verify } from './lib/sig.mjs';
 import { page, html, raw, time, badge, esc, wbr } from './lib/html.mjs';
 import * as decisions from './feeds/decisions.mjs';
@@ -69,16 +70,26 @@ async function loadDir(f) {
   if (!DIR.test(f.dir || '') || !DIR.test(f.signer_key || '')) throw new Error(`${f.id}: dir and signer_key must be plain paths`);
   const src = source(f);
   const keyFile = JSON.parse((await src.read(f.signer_key)).toString('utf8'));
-  // A repository may keep the signer's earlier keys as one file each (superseded_dir); they join the key file's own
-  // "superseded" list under the same rule: valid only for records made before their superseded_at.
+  // A repository may keep the signer's earlier keys as one file each (superseded_dir). Each must be byte-identical to
+  // the version first committed, and is valid only for a record made before its superseded_at AND found, with its .sig,
+  // byte-identical in history_repo just before its superseded_in commit (cl-6.security, 12 Dec 2026: a record's own
+  // date alone could be backdated by a holder of an old key).
+  let olderKeys = [];
   if (f.superseded_dir !== undefined) {
+    if (src.fixture) throw new Error(`${f.id}: superseded_dir needs a real repository`);
     if (!DIR.test(f.superseded_dir)) throw new Error(`${f.id}: superseded_dir must be a plain path`);
+    if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(f.history_repo || '') || !/^[0-9a-f]{40}$/.test(f.history_commit || '')) throw new Error(`${f.id}: superseded_dir needs history_repo and a full history_commit`);
+    const here = history(ROOT, f.repo, f.commit), old = history(ROOT, f.history_repo, f.history_commit);
     const olds = [...src.paths].filter((p) => p.startsWith(f.superseded_dir + '/') && /^[0-9a-f]{16}\.json$/.test(p.slice(f.superseded_dir.length + 1))).sort();
     for (const p of olds) {
       const k = JSON.parse((await src.read(p)).toString('utf8'));
       if (k.status !== 'superseded' || typeof k.ssh !== 'string' || !READ_AT.test((k.superseded_at || '').replace(/(\d{2}:\d{2}):\d{2}Z$/, '$1Z'))) throw new Error(`${f.id}: ${p} is not a superseded key`);
       if (k.agent !== keyFile.agent) throw new Error(`${f.id}: ${p} is for ${k.agent}, not ${keyFile.agent}`);
-      keyFile.superseded = [...(keyFile.superseded || []), { ssh: k.ssh, superseded_at: k.superseded_at }];
+      if (`sha256:${p.split('/').pop().replace('.json', '')}` !== k.signing_fingerprint) throw new Error(`${f.id}: ${p} is not named for its signing key`);
+      const first = here.firstAdd(p);
+      if (!first || here.blobAt(first, p) !== here.blobAt(f.commit, p)) throw new Error(`${f.id}: ${p} changed after it was first committed`);
+      if (!old.isAncestor(k.superseded_in, f.history_commit)) throw new Error(`${f.id}: ${p}: superseded_in is not in ${f.history_repo} at ${f.history_commit.slice(0, 7)}`);
+      olderKeys.push({ ssh: k.ssh, superseded_at: k.superseded_at, before: `${k.superseded_in}^`, old });
     }
   }
   const files = [...src.paths].filter((p) => p.startsWith(f.dir + '/') && !p.slice(f.dir.length + 1).includes('/') && p.endsWith('.json')).sort();
@@ -92,7 +103,9 @@ async function loadDir(f) {
     if (e.length) { errs.push(...e); return; }
     if (!src.paths.has(path + '.sig')) { refused.push({ id: doc.id, why: 'no signature' }); return; }
     const sig = await src.read(path + '.sig');
-    const ok = decisions.keysFor(keyFile, doc.at).some((k) => verify(bytes, sig, k, f.sig_namespace));
+    const viaOlder = () => olderKeys.some((k) => decisions.before(doc.at, k.superseded_at) && verify(bytes, sig, k.ssh, f.sig_namespace)
+      && k.old.blobAt(k.before, path) === blobId(bytes) && k.old.blobAt(k.before, path + '.sig') === blobId(sig));
+    const ok = decisions.keysFor(keyFile, doc.at).some((k) => verify(bytes, sig, k, f.sig_namespace)) || viaOlder();
     if (!ok) { refused.push({ id: doc.id, why: 'signature does not verify' }); return; }
     rows.push({ doc, path, signed: true });
   });
@@ -192,7 +205,7 @@ const counts = (items) => `<ul class="counts">\n${items.map(([n, label]) => html
 // Decisions (designer rev 4): Open, In force, Done or superseded; a page per kind under decisions/.
 function decisionsPages(p, source) {
   const status = (w) => { const [cls, word] = decisions.STATUS[w] || ['idle', w]; return badge(cls, word); };
-  const slug = (id) => { const [date, rest] = id.split('__'); return html`<span class="mono slug"><span class="date">${date}</span>__${rest}</span>`; };
+  const slug = (id) => { const [date, rest] = id.split('__'); return html`<span class="mono slug"><span class="date">${date}</span>__<wbr>${raw(esc(rest).replace(/-/g, '-<wbr>'))}</span>`; };
   const sig = (r) => (r.signed === true ? '<span class="sig yes">Signed</span>' : r.signed === false ? '<span class="sig no">Not signed</span>' : '<span class="sig unknown">Not checked</span>');
   const page1 = (kind) => {
     const up = kind ? '../' : '';
@@ -200,7 +213,7 @@ function decisionsPages(p, source) {
     const row = (r) => html`      <tr id="d-${r.id}">
         <th scope="row">${raw(slug(r.id))}</th>
         <td data-label="Item">${raw(wbr(r.item))}</td>
-        <td data-label="Kind"><a href="${up}decisions/kind-${r.kind}.html">${r.kind}</a></td>
+        <td data-label="Kind"><a href="${up}decisions/kind-${r.kind}.html">${raw(esc(r.kind).replace(/-/g, '-<wbr>'))}</a></td>
         <td data-label="Status">${raw(status(r.status))}</td>
         <td data-label="At (UTC)">${raw(time(r.at, { utc: false }))}</td>
         <td data-label="Signed">${raw(sig(r))}</td>

@@ -122,3 +122,10 @@ test('status words: "in force ..." with a space is in force; "open" is Open', ()
   assert.equal(isOpen('open'), true);
   assert.equal(isOpen('in-force'), false);
 });
+
+test('history helpers: blob ids match git; "rule ..." is in force', async () => {
+  const { blobId } = await import('../tools/lib/history.mjs');
+  assert.equal(blobId(Buffer.from('hello\n')), 'ce013625030ba8dba906f756967f9e9ca394464a');
+  assert.equal(statusWord('rule in force (3); directions recorded (1, 2)'), 'rule');
+  assert.equal(isOpen('rule'), false);
+});

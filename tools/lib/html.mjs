@@ -19,7 +19,7 @@ export function time(iso, { dateOnly = false, utc = true } = {}) {
 }
 
 // Long paths and addresses: let them break after each slash, double underscore or @, so phones never scroll sideways.
-export const wbr = (s) => esc(s).replace(/(\/|__|@)/g, '$1<wbr>');
+export const wbr = (s) => esc(s).replace(/(\/|__|@|:(?=[0-9a-f]{8}))/g, '$1<wbr>');
 
 // A source's licence beside its values (designer rev 11), exactly as the source states it, never assumed: the feed
 // names it (licence: { name, url, covers }). covers "content": "(Apache 2.0)", linked. covers "code": a repository's
@@ -27,7 +27,7 @@ export const wbr = (s) => esc(s).replace(/(\/|__|@)/g, '$1<wbr>');
 // not stated)". We never relicense; class "ours" is for our own sources that state CC BY 4.0, and none does yet.
 export const lic = (s) => {
   if (!s.licence) return '<span class="lic unknown">(licence not stated)</span>';
-  if (s.licence.covers === 'code') return html`<span class="lic">(repository licence <a href="${s.licence.url}">${s.licence.name}</a> (code); content licence not stated)</span>`;
+  if (s.licence.covers === 'code') return html`<span class="lic-code">(repository licence <a href="${s.licence.url}">${s.licence.name}</a> (code); content licence not stated)</span>`;
   return html`<a class="lic" href="${s.licence.url}">(${s.licence.name})</a>`;
 };
 

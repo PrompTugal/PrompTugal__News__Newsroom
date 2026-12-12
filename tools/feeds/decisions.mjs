@@ -13,7 +13,7 @@ const WORD = /^[a-z][a-z0-9-]{0,40}$/;
 // cl-6.newsroom 02:10Z). Settled: in-force, done, superseded. Open: held, paused, waiting, direction, and any
 // word not listed here (shown as written, class idle, and printed by the build).
 export const STATUS = {
-  'in-force': ['ok', 'In force', 'in-force'], done: ['ok', 'Done', 'past'], superseded: ['idle', 'Superseded', 'past'],
+  'in-force': ['ok', 'In force', 'in-force'], rule: ['ok', 'In force', 'in-force'], done: ['ok', 'Done', 'past'], superseded: ['idle', 'Superseded', 'past'],
   held: ['wait', 'Held', 'open'], open: ['wait', 'Open', 'open'], waiting: ['wait', 'Waiting', 'open'], direction: ['wait', 'Direction', 'open'], paused: ['idle', 'Paused', 'open'],
 };
 export const section = (w) => (STATUS[w] ? STATUS[w][2] : 'open');
@@ -39,6 +39,7 @@ export const cut = (s) => (s.length > ITEM_MAX ? s.slice(0, ITEM_MAX).trimEnd() 
 
 // Which signer keys may have signed a record made at `at`: the current key always; a superseded key only for
 // records made before it was superseded (the key file's own rule).
+export const before = (at, cut) => norm(at) < norm(cut);
 export function keysFor(keyFile, at) {
   const keys = [keyFile.ssh];
   for (const old of keyFile.superseded || []) if (old.ssh && old.superseded_at && norm(at) < norm(old.superseded_at)) keys.push(old.ssh);
