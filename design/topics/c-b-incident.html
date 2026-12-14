@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber round 3, B Incident</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#fbfaf7;--card:#fff;--ink:#1a1c20;--ink2:#5d6068;--rule:#e6e2d8;--red:#c8102e;--green:#006600;--sea:#0b5fa5;--tile:#0b5fa5}
+@media (prefers-color-scheme:dark){:root{--bg:#15161a;--card:#1e2025;--ink:#eceae4;--ink2:#a6a9b0;--rule:#33363d;--red:#ff6b7a;--green:#6dcf8a;--sea:#6fb2ef;--tile:#6fb2ef}}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit}a:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.ic{flex:none;vertical-align:middle}
+.mocknote{font-size:12.5px;padding:8px 16px;margin:0;background:#fff6dc;color:#4a3b00;border-bottom:1px solid #e8d79a}
+.wrap{max-width:76rem;margin:0 auto;padding:0 16px}
+.sites{display:flex;gap:18px;font-size:13px;padding:10px 0}
+.sites a{text-decoration:none;color:var(--ink2)}.sites a[aria-current]{color:var(--ink);font-weight:700}
+.logo{font:700 58px/1 Georgia,serif;text-decoration:none;letter-spacing:-.02em}
+.logo .t{color:var(--red)}.logo .g{color:var(--green)}.logo i{font-weight:400;font-size:.55em}
+.h2{display:flex;align-items:center;gap:10px;font:800 28px/1.15 Georgia,serif;margin:0 0 4px}
+.sub{color:var(--ink2);margin:0 0 16px;font-size:14px}
+.sec{margin-top:40px}
+.calc{display:block;margin:40px 0 0}
+.meta{font-size:12.5px;color:var(--ink2)}
+p.meta.meta{font-size:12.5px}
+.chk{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--green);margin-right:4px}
+.badge{white-space:nowrap;font:700 10px/1.7 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid currentColor;border-radius:999px;padding:0 7px;margin-left:6px;vertical-align:3px}
+.opinion{display:inline-block;font:800 10.5px/1.7 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--bg);border-radius:3px;padding:0 6px;margin-right:6px;vertical-align:2px}
+/* data postcards */
+.post{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.post a{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:18px;min-width:0;position:relative;overflow:hidden}
+.post a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--c)}
+.post .icw{display:inline-flex;width:44px;height:44px;border-radius:12px;align-items:center;justify-content:center;color:#fff;background:var(--c);margin-bottom:10px}
+.post .k{font-size:13px;font-weight:700}
+.post .v{font:800 40px/1.1 system-ui,sans-serif;letter-spacing:-.02em;margin:4px 0}
+.post .v small{display:inline-block;white-space:nowrap;font:600 14px/1 system-ui,sans-serif;color:var(--ink2);margin-left:6px;letter-spacing:0}
+.post .v.t{font-size:20px;padding:10px 0}
+.post .src{font-size:11.5px;color:var(--ink2)}
+.post .lic{align-self:flex-start;font-size:11px;font-weight:600;border:1px solid var(--rule);border-radius:999px;padding:1px 8px;margin-top:8px}
+/* stories */
+.st{background:var(--card);border:1px solid var(--rule);border-radius:16px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.st .band{display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:700;padding:9px 16px}
+.st .in{padding:16px 18px 18px}
+.st h3{font:700 21px/1.22 Georgia,serif;margin:0 0 8px}.st h3 a{text-decoration:none}.st h3 a:hover{text-decoration:underline}
+.st p{margin:0 0 10px;font-size:15px;color:var(--ink2)}
+.lead{display:grid;grid-template-columns:1.3fr 1fr}
+.lead .band{grid-column:1/-1}
+.lead h3{font-size:36px;line-height:1.1}
+.lead p{font-size:17px}
+.when{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;background:color-mix(in srgb,#e0662a 10%,var(--card));color:#e0662a;text-align:center}
+.when b{font:800 64px/0.95 Georgia,serif}.when span{font:700 15px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.when small{font-size:12.5px;color:var(--ink2)}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.editor{margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:0;background:var(--card);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.editor .fig{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px 26px;background:#1a1c20;color:#f3efe6;text-align:center}
+.editor .fig b{font:800 56px/1 Georgia,serif;color:#ffb3bc}.editor .fig span{font-size:12.5px;max-width:9rem}
+.editor .in{padding:18px 22px}
+.editor .tag{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin:0 0 6px}
+.editor h3{font:700 25px/1.2 Georgia,serif;margin:0 0 8px}.editor h3 a{text-decoration:none}.editor h3 a:hover{text-decoration:underline}
+.editor p{margin:0 0 8px;font-size:15.5px}
+.signed{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:var(--green)}
+/* predictions */
+.pred{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}
+.pred .main{background:#14213d;color:#f3efe6;border-radius:16px;padding:24px;position:relative;overflow:hidden}
+.pred .main .azul{position:absolute;inset:0}
+.pred .main > *{position:relative}
+.pred .main .k{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ffd23f;display:flex;gap:8px;align-items:center}
+.pred .main h3{font:700 30px/1.12 Georgia,serif;margin:10px 0}.pred .main a{color:inherit}
+.pred .big{font:800 72px/1 Georgia,serif;color:#ffd23f}
+.pred ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pred li a{display:block;height:100%;text-decoration:none;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;font:600 14.5px/1.3 Georgia,serif}
+.pred li a:hover{border-color:var(--ink2)}
+/* tiles */
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tiles li{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px;min-width:0}
+.tiles .tic{display:inline-flex;width:48px;height:48px;border-radius:14px;align-items:center;justify-content:center;color:#fff;margin-bottom:10px}
+.tiles h3{font:700 19px/1.25 Georgia,serif;margin:0 0 6px}.tiles p{margin:0 0 10px;font-size:14.5px;color:var(--ink2)}.tiles a{font-size:14px;font-weight:700}
+.tiles .badge{color:#b8860b}
+/* join */
+.join{margin-top:40px;border-radius:20px;padding:34px;background:linear-gradient(135deg,#006600,#0b7d4b);color:#fff;position:relative;overflow:hidden}
+.join .azul{position:absolute;inset:0}
+.join > *{position:relative}
+.join h2{font:700 38px/1.1 Georgia,serif;margin:0 0 14px;max-width:36rem}.join p{font-size:17px;margin:0 0 10px;max-width:44rem}.join a{color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid #fff;overflow-wrap:anywhere}
+.btn.solid{background:#fff;color:#006600!important}
+/* feeds */
+.orgs{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.orgs .cta{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--sea)}
+.feeds{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.feeds li{display:flex;gap:12px;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.feeds .ic{color:var(--sea)}
+.feeds .lic{display:block;font-size:12.5px;color:var(--ink2)}.feeds .ours{color:var(--green);font-weight:700}
+.foot{font-size:13px;color:var(--ink2);padding:28px 0 40px;margin-top:40px;border-top:1px solid var(--rule)}
+
+.mast{position:relative;text-align:center;padding:30px 16px 22px;border-radius:0 0 24px 24px;overflow:hidden;background:color-mix(in srgb,var(--tile) 7%,var(--bg))}
+.mast .azul{position:absolute;inset:0}
+.mast > *{position:relative}
+.strap{font:400 22px/1.35 Georgia,serif;margin:12px auto 6px;max-width:40rem}
+.line{font-size:13px;color:var(--ink2);margin:0 auto;max-width:46rem}
+.regions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 6px}
+.regions a{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;text-decoration:none;padding:7px 14px 7px 10px;border-radius:999px;color:#fff}
+.towns{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;font-size:13px;color:var(--ink2);margin:8px 0 0}
+.towns b{color:var(--ink)}
+@media (max-width:40rem){.strap{font-size:18px}.regions a{font-size:13px;padding:6px 11px 6px 8px}}
+
+.ph-tag{display:inline-block;font:700 10px/1.7 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1.5px dashed currentColor;border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:2px;color:#9a6a00}
+.topichead .ph-tag,.running .band .ph-tag,.adv .band .ph-tag{color:#ffe08a}
+.phbox{border:1.5px dashed #c9a24a;border-radius:16px;padding:16px 18px;background:color-mix(in srgb,#ffd23f 7%,var(--card))}
+.topichead{position:relative;overflow:hidden;border-radius:0 0 24px 24px;padding:26px 22px 22px;color:#fff;background:var(--hc)}
+.topichead .azul{position:absolute;inset:0}.topichead > *{position:relative}
+.topichead .crumb{font-size:13px;opacity:.85}.topichead .crumb a{color:#fff}
+.topichead h1{display:flex;align-items:center;gap:12px;font:700 46px/1.05 Georgia,serif;margin:8px 0 8px}
+.topichead p{margin:0;max-width:44rem;font-size:16px;opacity:.95}
+.topichead .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.topichead .stats span,.topichead .stats a{font-size:13px;font-weight:700;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 12px;text-decoration:none;color:#fff}
+.strands{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.strands a{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;text-decoration:none;padding:7px 14px;border-radius:999px;border:1.5px solid var(--rule);background:var(--card)}
+.strands a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.src1{font-size:12.5px;color:var(--ink2)}
+.beta{white-space:nowrap;font:800 10px/1.7 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:3px;padding:0 6px;background:#ffd23f;color:#1a1c20;margin-right:6px;vertical-align:2px}
+.kk{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.leadT{display:grid;grid-template-columns:1.5fr 1fr;border-radius:16px;overflow:hidden;border:1px solid var(--rule);background:var(--card)}
+.leadT .in{padding:22px 24px}
+.leadT h2{font:700 34px/1.1 Georgia,serif;margin:0 0 10px}.leadT h2 a{text-decoration:none}.leadT h2 a:hover{text-decoration:underline}
+.leadT p{font-size:17px;margin:0 0 10px}
+.leadT .fig{position:relative;overflow:hidden;background:#14213d;color:#f3efe6;display:flex;flex-direction:column;justify-content:center;padding:24px}
+.leadT .fig .azul{position:absolute;inset:0}.leadT .fig > *{position:relative}
+.leadT .fig b{font:800 84px/1 Georgia,serif;color:#ffd23f}.leadT .fig span{font-size:14px}
+.series{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.series li{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.series h3{font:700 16.5px/1.25 Georgia,serif;margin:0}.series h3 a{text-decoration:none}.series h3 a:hover{text-decoration:underline}
+.series p{margin:0;font-size:13.5px;color:var(--ink2)}
+.series .src1{margin-top:auto}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.view{background:var(--card);border:1px solid var(--rule);border-left:6px solid var(--ink);border-radius:14px;padding:16px 18px}
+.view h3{font:italic 700 21px/1.22 Georgia,serif;margin:0 0 6px}.view h3 a{text-decoration:none}
+.view p{margin:0 0 8px;font-size:14.5px;color:var(--ink2)}
+.cyberbox{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;border-radius:16px;padding:18px 20px;background:#22303c;color:#e8eef2;position:relative;overflow:hidden}
+.cyberbox .azul{position:absolute;inset:0}.cyberbox > *{position:relative}
+.cyberbox h3{font:700 22px/1.2 Georgia,serif;margin:0 0 4px}.cyberbox p{margin:0;font-size:14px;opacity:.9}
+.cyberbox a{color:#fff}
+.cyberbox .go{display:inline-flex;align-items:center;gap:6px;font-weight:800;background:#fff;color:#22303c!important;border-radius:12px;padding:10px 16px;text-decoration:none;white-space:nowrap}
+.wk{display:grid;grid-template-columns:9rem 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--rule)}
+.wk .lab b{display:block;font:800 22px/1.1 Georgia,serif}.wk .lab span{font-size:13px;color:var(--ink2)}
+.wk ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.wk li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 12px}
+.wk li .dot{display:inline-flex;width:30px;height:30px;border-radius:9px;align-items:center;justify-content:center;color:#fff}
+.wk li h3{font:700 16.5px/1.25 Georgia,serif;margin:0 0 2px}.wk li h3 a{text-decoration:none}
+.wk li.big{padding:14px 16px}.wk li.big h3{font-size:22px}.wk li.big p{margin:4px 0;font-size:14.5px;color:var(--ink2)}
+/* cyber */
+.cy{--hc:#22303c}
+.corr{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#0e7c86;border:1.5px solid #0e7c86;border-radius:999px;padding:2px 10px}
+.cgrid{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}
+.signals{background:var(--card);border:1px solid var(--rule);border-top:5px solid #0e7c86;border-radius:16px;padding:16px 18px}
+.signals h3,.side h3{display:flex;align-items:center;gap:8px;font:700 19px/1.2 Georgia,serif;margin:0 0 8px}
+.signals ul,.side ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.signals li{font-size:14px;padding:8px 0;border-top:1px solid var(--rule)}.signals li:first-child{border-top:0}
+.adv{background:var(--card);border:1px solid var(--rule);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.adv .band{display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:700;padding:9px 16px;background:#22303c}
+.adv .in{padding:14px 18px 16px}
+.adv h3{font:700 21px/1.22 Georgia,serif;margin:0 0 6px}.adv h3 a{text-decoration:none}.adv h3 a:hover{text-decoration:underline}
+.adv p{margin:0 0 8px;font-size:15px;color:var(--ink2)}
+.running{border-radius:16px;overflow:hidden;border:1.5px dashed #c9a24a;background:var(--card)}
+.running .band{display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-weight:800;padding:9px 16px;background:#b3261e}
+.running .in{padding:16px 18px}
+.running h3{font:700 26px/1.15 Georgia,serif;margin:0 0 8px}
+.side{display:grid;gap:12px}
+.side section{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px 18px}
+.side p{margin:0 0 6px;font-size:14px;color:var(--ink2)}
+.log{list-style:none;margin:0;padding:0;border-left:3px solid #0e7c86;margin-left:8px}
+.log li{position:relative;padding:0 0 16px 20px}
+.log li::before{content:"";position:absolute;left:-8px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid #0e7c86}
+.log time{display:block;font:800 13px/1.2 system-ui,sans-serif;color:#0e7c86}
+.log p{margin:4px 0 0;font-size:14.5px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.facts div{background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;font-size:13px}
+.facts b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+@media (max-width:64rem){.series{grid-template-columns:1fr 1fr}.leadT{grid-template-columns:1fr}.cgrid{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}}
+@media (max-width:40rem){.topichead h1{font-size:32px}.leadT h2{font-size:26px}.leadT .fig b{font-size:60px}.series{grid-template-columns:1fr}.views{grid-template-columns:1fr}
+ .cyberbox{grid-template-columns:1fr}.wk{grid-template-columns:1fr;gap:8px}.running h3{font-size:22px}}
+
+@media (max-width:64rem){.post{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:1fr 1fr}.lead{grid-template-columns:1fr}.row3{grid-template-columns:1fr 1fr}.pred{grid-template-columns:1fr}.orgs{grid-template-columns:1fr}}
+@media (max-width:40rem){.logo{font-size:42px}.post{gap:8px}.post a{padding:12px}.post .v{font-size:30px}.post .v small{display:block;margin:4px 0 0}
+ .lead h3{font-size:26px}.when b{font-size:48px}.row3{grid-template-columns:1fr}.editor{grid-template-columns:1fr}.editor .fig{flex-direction:row;gap:12px;justify-content:flex-start;padding:14px 18px}.editor .fig b{font-size:40px}
+ .pred ul{grid-template-columns:1fr}.pred .big{font-size:56px}.tiles{grid-template-columns:1fr}.h2{font-size:24px}.join{padding:22px}.join h2{font-size:27px}}
+</style>
+</head>
+<body>
+<p class="mocknote">Round 3 mock-up, Cyber space B, the incident page: status facts, a dated update log, references and check level beside it, 14 Dec 2026, B1 Postcard style. Layout and look only, no build. Stories, dates and reference counts copied from the live AI, Tech and Cyber page and feed.json, read 14 Dec 2026 15:36 UTC. Cyber labels from the agreed plan as relayed by cl-6.homepage; anything not yet published is marked Placeholder. Icons and patterns drawn for this mock-up (ours, CC BY 4.0).</p>
+<div class="wrap"><nav class="sites" aria-label="PrompTugal.news sites"><a href="https://promptugal.news/" aria-current=page>News</a><a href="https://data.promptugal.news/">Data</a><a href="https://weather.promptugal.news/">Weather</a></nav><header class="mast" style="padding:18px 16px 14px"><svg class="azul" aria-hidden="true" width="100%" height="100%" preserveAspectRatio="none"><defs><pattern id="mz" width="48" height="48" patternUnits="userSpaceOnUse">
+<g fill="none" style="stroke:var(--tile)" stroke-width="1.4" opacity="0.11"><rect x=".7" y=".7" width="46.6" height="46.6"/><path d="M24 6c5 6 5 12 0 18-5-6-5-12 0-18zM24 42c5-6 5-12 0-18-5 6-5 12 0 18zM6 24c6-5 12-5 18 0-6 5-12 5-18 0zM42 24c-6-5-12-5-18 0 6 5 12 5 18 0z"/>
+<circle cx="24" cy="24" r="3"/><path d="M0 8a8 8 0 0 0 8-8M40 0a8 8 0 0 0 8 8M48 40a8 8 0 0 0-8 8M8 48a8 8 0 0 0-8-8"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#mz)"/></svg><a class="logo" href="https://promptugal.news/"><span>Promp</span><span class="t">T</span><span class="g">ugal</span><i>.news</i></a><nav class="regions" aria-label="Regions"><a href="https://promptugal.news/regions/norte/" style="background:#2b59c3"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 6c2-2 4-2 5-1"/><circle cx="9.5" cy="10" r="2"/><circle cx="14.5" cy="10" r="2"/><circle cx="12" cy="13.5" r="2"/><circle cx="7.5" cy="13.5" r="2"/><circle cx="16.5" cy="13.5" r="2"/><circle cx="9.5" cy="17" r="2"/><circle cx="14.5" cy="17" r="2"/><circle cx="12" cy="20" r="1.6"/></svg>Norte</a><a href="https://promptugal.news/regions/centro/" style="background:#0f8b8d"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20l7-12 4 6 3-4 6 10z"/><path d="M7.4 11l1.6 1.5 1.6-1.6"/></svg>Centro</a><a href="https://promptugal.news/regions/lisboa-e-vale-do-tejo/" style="background:#7b3fa0"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="14" height="12" rx="2"/><path d="M5 12h14M9 6V3h6v3M12 3V1.5"/><circle cx="8.5" cy="15" r="1"/><circle cx="15.5" cy="15" r="1"/><path d="M7 18l-1.5 3M17 18l1.5 3"/></svg>Lisboa e Vale do Tejo</a><a href="https://promptugal.news/regions/alentejo/" style="background:#b8860b"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M12 14c-1-2-3-2.5-4-2"/><path d="M5 10a4 4 0 0 1 3-6 5 5 0 0 1 8 0 4 4 0 0 1 3 6 3.5 3.5 0 0 1-3 4H8a3.5 3.5 0 0 1-3-4z"/><path d="M8 21h8"/></svg>Alentejo</a><a href="https://promptugal.news/regions/algarve/" style="background:#e0662a"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="3.5"/><path d="M12 2v1.5M5 9H3.5M20.5 9H19M7 4l1 1M17 4l-1 1"/><path d="M2 17c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M2 21c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/></svg>Algarve</a><a href="https://promptugal.news/regions/acores/" style="background:#1a8a5a"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M6 15l4-7 2 3 2-2 4 6"/><path d="M10 8l1-3 1 3"/></svg>Açores</a><a href="https://promptugal.news/topics/ai-tech-cyber/" style="background:#4a4f5a"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>AI and Tech</a><a href="#" style="background:#22303c"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Cyber</a></nav></header>
+<main class="cy">
+<section class="topichead"><svg class="azul" aria-hidden="true" width="100%" height="100%" preserveAspectRatio="none"><defs><pattern id="cy" width="48" height="48" patternUnits="userSpaceOnUse">
+<g fill="none" style="stroke:#7fd3db" stroke-width="1.4" opacity="0.13"><rect x=".7" y=".7" width="46.6" height="46.6"/><path d="M24 6c5 6 5 12 0 18-5-6-5-12 0-18zM24 42c5-6 5-12 0-18-5 6-5 12 0 18zM6 24c6-5 12-5 18 0-6 5-12 5-18 0zM42 24c-6-5-12-5-18 0 6 5 12 5 18 0z"/>
+<circle cx="24" cy="24" r="3"/><path d="M0 8a8 8 0 0 0 8-8M40 0a8 8 0 0 0 8 8M48 40a8 8 0 0 0-8 8M8 48a8 8 0 0 0-8-8"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#cy)"/></svg><p class="crumb"><a href="https://promptugal.news/">Home</a> · <a href="#">Cyber</a> · Running story</p>
+<p style="margin:6px 0 0"><span class="stats" style="margin:0"><span><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a11 11 0 0 1 16 0"/><path d="M7 15a7 7 0 0 1 10 0"/><path d="M10 12.5a3 3 0 0 1 4 0"/><circle cx="12" cy="18" r="1.3"/></svg> Running</span><span><span class="ph-tag">Placeholder</span>T-0001</span></span></p>
+<h1><span class="ph-tag">Placeholder</span>Portugal security incidents: s36 headline, when released</h1>
+<p><span class="corr" style="color:#bfeff3;border-color:#bfeff3"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16.5h6"/><circle cx="12" cy="3.5" r="1"/></svg> Written by an AI correspondent (ChatGPT), checked by agents</span></p></section>
+<div class="cgrid sec"><div>
+<div class="facts"><div><b>Status</b><span class="ph-tag">Placeholder</span>[open / closed]</div><div><b>First reported</b><span class="ph-tag">Placeholder</span>[date]</div><div><b>Last update</b><span class="ph-tag">Placeholder</span>[date, time UTC]</div><div><b>References</b><span class="ph-tag">Placeholder</span>[n]</div></div>
+<section aria-labelledby="lgh"><h2 class="h2" id="lgh"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8 8h1M11 8h5M8 12h1M11 12h5M8 16h1M11 16h5"/></svg> Update log</h2><p class="sub">Newest first; every entry dated and referenced; corrections shown as dated entries</p><ol class="log"><li><time><span class="ph-tag">Placeholder</span>[date] [time UTC]</time><p><span class="ph-tag">Placeholder</span>Newest update: what changed, in our words, with its reference.</p></li><li><time><span class="ph-tag">Placeholder</span>[date] [time UTC]</time><p><span class="ph-tag">Placeholder</span>Earlier update: what the official source said at that time.</p></li><li><time><span class="ph-tag">Placeholder</span>[date] [time UTC]</time><p><span class="ph-tag">Placeholder</span>First report: who reported it, where, and its reference.</p></li></ol></section>
+</div>
+<div class="side">
+<section aria-labelledby="w1"><h3 id="w1"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg> Check level</h3><p><span class="ph-tag">Placeholder</span>[level], as on every story</p></section>
+<section aria-labelledby="w2"><h3 id="w2"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M7 8h10M7 12h4M7 16h4"/><path d="M14 12h3v4h-3z"/></svg> References</h3><p><span class="ph-tag">Placeholder</span>[official sources, each linked, with its licence]</p></section>
+<section aria-labelledby="w3"><h3 id="w3"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg> Also in Cyber</h3><ul><li><a href="https://promptugal.news/stories/s34/">Finish top post-quantum steps by 2031, NCSC tells critical systems</a><br><span class="src1">National Cyber Security Centre (NCSC) · 2 Dec 2026</span></li></ul></section>
+</div></div>
+</main><footer class="foot">Our pages are released under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Each source keeps its own licence, linked where its values are shown. Icons, azulejo pattern and calçada waves drawn for PrompTugal.news, CC BY 4.0.</footer></div>
+</body>
+</html>
