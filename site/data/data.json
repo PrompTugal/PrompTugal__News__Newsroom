@@ -3,14 +3,14 @@
     "id": "data",
     "repo": "PrompTugal/PrompTugal__News__Data",
     "path": "data",
-    "commit": "7372e6a052adfa5cb84da9c219b632b90fe0ddea",
-    "read_at": "2026-12-12T07:32Z",
-    "as_of": "2026-12-12T07:07:38Z",
+    "commit": "cae6027357270f9df9228352a595f4b0de3c8443",
+    "read_at": "2026-12-15T07:12Z",
+    "as_of": "2026-12-15T07:06:18Z",
     "frozen": false,
     "old_after_days": 1,
     "licence": {
       "name": "Apache 2.0",
-      "url": "https://github.com/PrompTugal/PrompTugal__News__Data/blob/7372e6a052adfa5cb84da9c219b632b90fe0ddea/LICENSE",
+      "url": "https://github.com/PrompTugal/PrompTugal__News__Data/blob/cae6027357270f9df9228352a595f4b0de3c8443/LICENSE",
       "covers": "code",
       "content": "data licences per source, not stated here"
     }
@@ -18,18 +18,18 @@
   "data": {
     "total": 187,
     "run": {
-      "at": "2026-12-12T07:07:38Z",
+      "at": "2026-12-15T07:06:18Z",
       "sources": 9,
-      "clean": 9,
-      "failed": 0
+      "clean": 8,
+      "failed": 1
     },
     "status": {
-      "generated_utc": "2026-12-12T07:07:51Z",
-      "last_collection_commit": "2ed15f3",
-      "last_collection_link": "https://github.com/PrompTugal/PrompTugal__News__Data/commit/2ed15f3",
+      "generated_utc": "2026-12-15T07:06:39Z",
+      "last_collection_commit": "3084bd4",
+      "last_collection_link": "https://github.com/PrompTugal/PrompTugal__News__Data/commit/3084bd4",
       "sources": 29,
       "files_data": 121,
-      "files_vault": 3416
+      "files_vault": 3692
     },
     "register": {
       "entries": 158,
@@ -604,6 +604,21 @@
       "held_for_review": 92,
       "held_withheld": 1
     },
-    "collected": 25
+    "collected": 25,
+    "contracts": {
+      "file_date": "2026-12-06",
+      "contracts": 1506,
+      "places": 17,
+      "refused_reads": [
+        "2026-12-13T18:03:45Z",
+        "2026-12-14T07:04:14Z",
+        "2026-12-14T18:04:04Z",
+        "2026-12-15T07:04:18Z"
+      ],
+      "newer_file_date": "2026-12-13",
+      "newer_file_bytes": 172,
+      "reads_path": "data/base-gov-pt/reads.json",
+      "latest_path": "data/base-gov-pt/latest.json"
+    }
   }
 }
