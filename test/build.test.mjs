@@ -129,3 +129,15 @@ test('history helpers: blob ids match git; "rule ..." is in force', async () => 
   assert.equal(statusWord('rule in force (3); directions recorded (1, 2)'), 'rule');
   assert.equal(isOpen('rule'), false);
 });
+
+test('decisions: the same records in any order give the same projection (security S-2026-12-15-a)', () => {
+  const rec = (id, status, at) => ({ doc: { id, kind: 'decision', status, at, item: 'x' }, path: `r/${id}.json`, signed: true });
+  const rows = [rec('2026-01-01__p10', 'in-force', '2026-01-01T00:00Z'), rec('2026-01-01__p3', 'in-force', '2026-01-01T00:00Z'),
+    rec('2026-01-01__q', 'done', '2026-01-01T00:00Z'), rec('2026-01-01__r', 'held', '2026-01-01T00:00Z')];
+  const a = JSON.stringify(project(rows, {}));
+  const b = JSON.stringify(project([...rows].reverse(), {}));
+  const c = JSON.stringify(project([rows[2], rows[0], rows[3], rows[1]], {}));
+  assert.equal(a, b);
+  assert.equal(a, c);
+  assert.deepEqual(Object.keys(project(rows, {}).counts), ['done', 'held', 'in-force']);
+});

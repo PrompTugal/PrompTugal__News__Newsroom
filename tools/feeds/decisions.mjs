@@ -49,12 +49,14 @@ export function keysFor(keyFile, at) {
 
 // rows: [{ doc, path, signed }] for records that passed check and signature. refused: [{ id, why }].
 export function project(rows, { repo, commit, refused = [] } = {}) {
-  const records = rows.map(({ doc, path, signed }) => ({
+  // Rows arrive in whatever order the reads finish, so sort by id first: the same records give the same output.
+  const records = [...rows].sort((a, b) => (a.doc.id < b.doc.id ? -1 : a.doc.id > b.doc.id ? 1 : 0)).map(({ doc, path, signed }) => ({
     id: doc.id, kind: doc.kind, status: statusWord(doc.status), at: doc.at, item: cut(redact(doc.item)), signed: signed === true,
     ...(repo && commit ? { link: `https://github.com/${repo}/blob/${commit}/${path}` } : {}),
   }));
-  const counts = {};
-  for (const r of records) counts[r.status] = (counts[r.status] || 0) + 1;
+  const tally = {};
+  for (const r of records) tally[r.status] = (tally[r.status] || 0) + 1;
+  const counts = Object.fromEntries(Object.keys(tally).sort().map((k) => [k, tally[k]]));
   const byAt = (a, b) => norm(a.at).localeCompare(norm(b.at));
   const open = records.filter((r) => section(r.status) === 'open').sort(byAt);              // oldest first: longest waiting on top
   const inForce = records.filter((r) => section(r.status) === 'in-force').sort(byAt).reverse(); // newest first

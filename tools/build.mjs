@@ -115,6 +115,7 @@ async function loadDir(f) {
     rows.push({ doc, path, signed: true });
   });
   if (errs.length) throw new Error(`${f.id}: ${errs.length} schema error(s): ${errs.slice(0, 10).join('; ')}`);
+  rows.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0)); // reads finish in any order; keep the log stable
   refused.sort((a, b) => a.id.localeCompare(b.id));
   for (const r of refused) console.error(`REFUSED ${f.id} ${r.id}: ${r.why}`);
   const projected = decisions.project(rows, { repo: src.fixture ? null : f.repo, commit: src.fixture ? null : f.commit, refused });

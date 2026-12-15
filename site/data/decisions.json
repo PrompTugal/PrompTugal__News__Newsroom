@@ -12,15 +12,15 @@
   "data": {
     "total": 149,
     "counts": {
+      "direction": 4,
+      "done": 2,
       "held": 5,
       "in-force": 128,
-      "done": 2,
-      "waiting": 1,
-      "direction": 4,
-      "superseded": 5,
-      "paused": 2,
       "open": 1,
-      "rule": 1
+      "paused": 2,
+      "rule": 1,
+      "superseded": 5,
+      "waiting": 1
     },
     "open": [
       {
