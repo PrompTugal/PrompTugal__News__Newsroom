@@ -133,3 +133,29 @@ test('data desk: counts and times only; never contact_channel, notes or entry na
   for (const patch of [{ run: { at: 'x', sources: [] } }, { status: { ...doc.status, last_collection_commit: 'main' } }, { register: { entries: [{ id: 'Bad Id', status: 'read', kind: 'blog' }] } }, { cards: [{ id: '../x', withheld: false }] }, { cards: ['a'] }, { register: { entries: [{ id: 'z', status: 'read', kind: 'blog' }] } }])
     assert.ok(data.check({ ...doc, ...patch }).length, JSON.stringify(patch));
 });
+
+test('public contracts line: parsed file date and counts; refused reads of the newer file; nothing else', async () => {
+  const data = await import('../tools/feeds/data.mjs');
+  const { dataSection } = await import('../tools/pages.mjs');
+  const zip = (day) => ({ name: 'contratos2026.zip', url: `https://x.test/r/${day}-100236-79f1ecac/contratos2026.zip`, status: 200, bytes: 172 });
+  const reads = { runs: [
+    { at: '2026-12-14T07:04:14Z', reads: [zip('20261213'), { name: 'parse-contratos2026.zip', status: 'error', error: 'no plain deflated .json entry in the zip' }] },
+    { at: '2026-12-13T18:03:45Z', reads: [zip('20261213'), { name: 'parse-contratos2026.zip', status: 'error' }] },
+    { at: '2026-12-13T07:03:37Z', reads: [{ name: 'dataset', status: 200 }] },
+  ] };
+  const latest = { dataset: { files: [{ resource_modified: '2026-12-06T10:06:33.109000+00:00', resource: 'https://x.test/secret' }] }, counts: { contracts: 1506, places: 17, by_place: { a: 1 } } };
+  assert.deepEqual(data.checkContracts(reads, latest), []);
+  const c = data.projectContracts(reads, latest);
+  assert.deepEqual(c, { file_date: '2026-12-06', contracts: 1506, places: 17, refused_reads: ['2026-12-13T18:03:45Z', '2026-12-14T07:04:14Z'], newer_file_date: '2026-12-13', newer_file_bytes: 172 });
+  assert.ok(!JSON.stringify(c).includes('x.test'), 'no address from either file');
+  for (const [r, l] of [[{ runs: 'x' }, latest], [reads, { ...latest, counts: { contracts: -1, places: 1 } }], [reads, { ...latest, dataset: { files: [] } }], [{ runs: [{ at: 'now', reads: [] }] }, latest]])
+    assert.ok(data.checkContracts(r, l).length);
+  const p = { ...data.project({ run: { at: '2026-12-15T07:04:18Z', sources: [] }, status: { generated_utc: '2026-12-15T07:04:18Z', last_collection_commit: 'abc1234', sources: [] }, register: { entries: [] }, cards: [] }),
+    contracts: { ...c, reads_path: 'data/base-gov-pt/reads.json', latest_path: 'data/base-gov-pt/latest.json' } };
+  const h = dataSection(p, { repo: 'o/r', commit: 'c'.repeat(40) });
+  assert.match(h, /Public contracts: 1506 in 17 places\. Figures from IMPIC's file of <time datetime="2026-12-06T00:00Z">6 Dec 2026<\/time>/);
+  assert.match(h, /The publisher's newer file \(<time[^>]*>13 Dec 2026<\/time>, 172 bytes\) held no contracts when read on <time[^>]*>13 Dec 2026, 18:03<\/time>; <time[^>]*>14 Dec 2026, 07:04<\/time> UTC/);
+  assert.match(h, /href="https:\/\/github.com\/o\/r\/blob\/c{40}\/data\/base-gov-pt\/reads.json"/);
+  assert.doesNotMatch(h, /x\.test|secret/);
+  assert.doesNotMatch(dataSection({ ...p, contracts: undefined }, { repo: 'o/r', commit: 'c'.repeat(40) }), /Public contracts/, 'no line without the files');
+});

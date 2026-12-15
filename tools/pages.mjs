@@ -86,9 +86,21 @@ export function dataSection(d, src) {
     <p>Last run ${time(d.run.at)}: ${d.run.sources} sources, ${d.run.clean} without a failure and ${d.run.failed} with at least one (${at('data/run.json')}).</p>
     <p>Status file of ${time(d.status.generated_utc)}, collection commit ${lc}: ${d.status.files_data} data files and ${d.status.files_vault} vault files over ${d.status.sources} sources (${at('src/status/files.json')}).</p>
     <p>Built sources: ${d.collected}, as cl-6.data builds them from the cards under ${at('sources')}; sources it withholds are not listed. Hand-kept entries (sources cl-6.data does not collect): ${d.register.entries} (${at('register/sources.json')}); by status: ${list(d.register.byStatus)}; by kind: ${list(d.register.byKind)}.</p>
-    <p><a href="data-desk.html">The hand-kept entries, one by one</a> <span class="meta">(${d.register.listed.length} shown${d.register.held_for_review ? `, ${d.register.held_for_review} waiting on a name review` : ''})</span></p>
+${d.contracts ? contractsLine(d.contracts, at) : ''}    <p><a href="data-desk.html">The hand-kept entries, one by one</a> <span class="meta">(${d.register.listed.length} shown${d.register.held_for_review ? `, ${d.register.held_for_review} waiting on a name review` : ''})</span></p>
   </section>`;
 }
+
+// Public contracts (cl-6.newsroom, 15 Dec 2026, option b): the parsed file's date and counts, and when the
+// publisher's newer file was read and held nothing to parse. Only dates, counts and links to the pinned files.
+const dayOf = (d) => time(`${d}T00:00Z`, { dateOnly: true });
+const contractsLine = (c, at) => {
+  const reads = c.refused_reads.map((t) => time(t, { utc: false })).join('; ');
+  const about = [c.newer_file_date ? dayOf(c.newer_file_date) : '', c.newer_file_bytes !== null ? html`${c.newer_file_bytes} bytes` : ''].filter(Boolean).join(', ');
+  const newer = c.refused_reads.length
+    ? ` The publisher's newer file${about ? ` (${about})` : ''} held no contracts when read on ${reads} UTC (${at(c.reads_path)}).`
+    : '';
+  return `    <p>Public contracts: ${c.contracts} in ${c.places} places. Figures from IMPIC's file of ${dayOf(c.file_date)} (${at(c.latest_path)}).${newer}</p>\n`;
+};
 
 // The hand-kept entries one by one (cl-6.newsroom, 12 Dec 07:14Z): id, name, status and link only.
 export function dataDeskPage(d, src, shell) {

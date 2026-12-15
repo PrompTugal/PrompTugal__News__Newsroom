@@ -207,7 +207,16 @@ async function loadData(f) {
   // The release's own time (the last run) is the data's date, not the commit's.
   const allowed = readJson('feeds/names-allow.json');
   for (const id of data.heldIds(doc, allowed)) console.log(`build: data: held for name review: ${id}`);
-  return { projected: data.project(doc, { ...(src.fixture ? {} : { repo: f.repo, commit: f.commit }), allowed }), doc, source: { ...src.label, as_of: doc.run.at }, fixture: src.fixture };
+  const projected = data.project(doc, { ...(src.fixture ? {} : { repo: f.repo, commit: f.commit }), allowed });
+  // Public contracts line (cl-6.newsroom, 15 Dec 2026): only when the feed names both files.
+  if (f.contracts_reads !== undefined || f.contracts_latest !== undefined) {
+    for (const k of ['contracts_reads', 'contracts_latest']) if (!DIR.test(f[k] || '')) throw new Error(`${f.id}: ${k} must be a plain path`);
+    const reads = await read(f.contracts_reads), latest = await read(f.contracts_latest);
+    const ce = data.checkContracts(reads, latest);
+    if (ce.length) throw new Error(`${f.id}: ${ce.join('; ')}`);
+    projected.contracts = { ...data.projectContracts(reads, latest), reads_path: f.contracts_reads, latest_path: f.contracts_latest };
+  }
+  return { projected, doc, source: { ...src.label, as_of: doc.run.at }, fixture: src.fixture };
 }
 
 // ---------- Pages ----------
