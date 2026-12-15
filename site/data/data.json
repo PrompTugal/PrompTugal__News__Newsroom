@@ -3,14 +3,14 @@
     "id": "data",
     "repo": "PrompTugal/PrompTugal__News__Data",
     "path": "data",
-    "commit": "cae6027357270f9df9228352a595f4b0de3c8443",
-    "read_at": "2026-12-15T07:12Z",
-    "as_of": "2026-12-15T07:06:18Z",
+    "commit": "e8b697c2440c2ce6650fb08d74b875a12adea8ff",
+    "read_at": "2026-12-15T18:10Z",
+    "as_of": "2026-12-15T18:06:13Z",
     "frozen": false,
     "old_after_days": 1,
     "licence": {
       "name": "Apache 2.0",
-      "url": "https://github.com/PrompTugal/PrompTugal__News__Data/blob/cae6027357270f9df9228352a595f4b0de3c8443/LICENSE",
+      "url": "https://github.com/PrompTugal/PrompTugal__News__Data/blob/e8b697c2440c2ce6650fb08d74b875a12adea8ff/LICENSE",
       "covers": "code",
       "content": "data licences per source, not stated here"
     }
@@ -18,18 +18,18 @@
   "data": {
     "total": 187,
     "run": {
-      "at": "2026-12-15T07:06:18Z",
+      "at": "2026-12-15T18:06:13Z",
       "sources": 9,
       "clean": 8,
       "failed": 1
     },
     "status": {
-      "generated_utc": "2026-12-15T07:06:39Z",
-      "last_collection_commit": "3084bd4",
-      "last_collection_link": "https://github.com/PrompTugal/PrompTugal__News__Data/commit/3084bd4",
+      "generated_utc": "2026-12-15T18:06:32Z",
+      "last_collection_commit": "cae6027",
+      "last_collection_link": "https://github.com/PrompTugal/PrompTugal__News__Data/commit/cae6027",
       "sources": 29,
       "files_data": 121,
-      "files_vault": 3692
+      "files_vault": 3737
     },
     "register": {
       "entries": 158,
@@ -609,15 +609,13 @@
       "file_date": "2026-12-06",
       "contracts": 1506,
       "places": 17,
-      "refused_reads": [
-        "2026-12-13T18:03:45Z",
-        "2026-12-14T07:04:14Z",
-        "2026-12-14T18:04:04Z",
-        "2026-12-15T07:04:18Z"
-      ],
-      "newer_file_date": "2026-12-13",
-      "newer_file_bytes": 172,
-      "reads_path": "data/base-gov-pt/reads.json",
+      "refused": {
+        "file_date": "2026-12-13",
+        "bytes": 172,
+        "first": "2026-12-13T18:03:45Z",
+        "last": "2026-12-15T18:04:14Z",
+        "times": 5
+      },
       "latest_path": "data/base-gov-pt/latest.json"
     }
   }

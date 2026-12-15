@@ -134,28 +134,26 @@ test('data desk: counts and times only; never contact_channel, notes or entry na
     assert.ok(data.check({ ...doc, ...patch }).length, JSON.stringify(patch));
 });
 
-test('public contracts line: parsed file date and counts; refused reads of the newer file; nothing else', async () => {
+test('public contracts line: parsed file date and counts; latest_file_refused only as date, size, count and span', async () => {
   const data = await import('../tools/feeds/data.mjs');
   const { dataSection } = await import('../tools/pages.mjs');
-  const zip = (day) => ({ name: 'contratos2026.zip', url: `https://x.test/r/${day}-100236-79f1ecac/contratos2026.zip`, status: 200, bytes: 172 });
-  const reads = { runs: [
-    { at: '2026-12-14T07:04:14Z', reads: [zip('20261213'), { name: 'parse-contratos2026.zip', status: 'error', error: 'no plain deflated .json entry in the zip' }] },
-    { at: '2026-12-13T18:03:45Z', reads: [zip('20261213'), { name: 'parse-contratos2026.zip', status: 'error' }] },
-    { at: '2026-12-13T07:03:37Z', reads: [{ name: 'dataset', status: 200 }] },
-  ] };
-  const latest = { dataset: { files: [{ resource_modified: '2026-12-06T10:06:33.109000+00:00', resource: 'https://x.test/secret' }] }, counts: { contracts: 1506, places: 17, by_place: { a: 1 } } };
-  assert.deepEqual(data.checkContracts(reads, latest), []);
-  const c = data.projectContracts(reads, latest);
-  assert.deepEqual(c, { file_date: '2026-12-06', contracts: 1506, places: 17, refused_reads: ['2026-12-13T18:03:45Z', '2026-12-14T07:04:14Z'], newer_file_date: '2026-12-13', newer_file_bytes: 172 });
-  assert.ok(!JSON.stringify(c).includes('x.test'), 'no address from either file');
-  for (const [r, l] of [[{ runs: 'x' }, latest], [reads, { ...latest, counts: { contracts: -1, places: 1 } }], [reads, { ...latest, dataset: { files: [] } }], [{ runs: [{ at: 'now', reads: [] }] }, latest]])
-    assert.ok(data.checkContracts(r, l).length);
-  const p = { ...data.project({ run: { at: '2026-12-15T07:04:18Z', sources: [] }, status: { generated_utc: '2026-12-15T07:04:18Z', last_collection_commit: 'abc1234', sources: [] }, register: { entries: [] }, cards: [] }),
-    contracts: { ...c, reads_path: 'data/base-gov-pt/reads.json', latest_path: 'data/base-gov-pt/latest.json' } };
-  const h = dataSection(p, { repo: 'o/r', commit: 'c'.repeat(40) });
-  assert.match(h, /Public contracts: 1506 in 17 places\. Figures from IMPIC's file of <time datetime="2026-12-06T00:00Z">6 Dec 2026<\/time>/);
-  assert.match(h, /The publisher's newer file \(<time[^>]*>13 Dec 2026<\/time>, 172 bytes\) held no contracts when read on <time[^>]*>13 Dec 2026, 18:03<\/time>; <time[^>]*>14 Dec 2026, 07:04<\/time> UTC/);
-  assert.match(h, /href="https:\/\/github.com\/o\/r\/blob\/c{40}\/data\/base-gov-pt\/reads.json"/);
-  assert.doesNotMatch(h, /x\.test|secret/);
-  assert.doesNotMatch(dataSection({ ...p, contracts: undefined }, { repo: 'o/r', commit: 'c'.repeat(40) }), /Public contracts/, 'no line without the files');
+  const refused = { about: 'text', file: 'contratos2026.zip', resource: 'https://x.test/secret.zip', resource_modified: '2026-12-13T10:02:36.948000+00:00', bytes: 172, sha256_prefix: 'd29a15174d3d898b', why: 'no plain deflated .json entry in the zip', first_refused: '2026-12-13T18:03:45Z', last_refused: '2026-12-15T18:04:14Z', times: 5 };
+  const latest = { dataset: { files: [{ resource_modified: '2026-12-06T10:06:33.109000+00:00', resource: 'https://x.test/old.zip' }] }, counts: { contracts: 1506, places: 17, by_place: { a: 1 } }, latest_file_refused: refused };
+  assert.deepEqual(data.checkContracts(latest), []);
+  const c = data.projectContracts(latest);
+  assert.deepEqual(c, { file_date: '2026-12-06', contracts: 1506, places: 17, refused: { file_date: '2026-12-13', bytes: 172, first: '2026-12-13T18:03:45Z', last: '2026-12-15T18:04:14Z', times: 5 } });
+  assert.ok(!/x\.test|d29a15|deflated|text/.test(JSON.stringify(c)), 'no address, hash or reason text');
+  for (const l of [{ ...latest, counts: { contracts: -1, places: 1 } }, { ...latest, dataset: { files: [] } }, { ...latest, latest_file_refused: { ...refused, times: 0 } }, { ...latest, latest_file_refused: { ...refused, first_refused: 'now' } }])
+    assert.ok(data.checkContracts(l).length);
+  assert.equal(data.projectContracts({ ...latest, latest_file_refused: undefined }).refused, null);
+  const base = data.project({ run: { at: '2026-12-15T07:04:18Z', sources: [] }, status: { generated_utc: '2026-12-15T07:04:18Z', last_collection_commit: 'abc1234', sources: [] }, register: { entries: [] }, cards: [] });
+  const h = dataSection({ ...base, contracts: { ...c, latest_path: 'data/base-gov-pt/latest.json' } }, { repo: 'o/r', commit: 'c'.repeat(40) });
+  assert.match(h, /Public contracts: 1506 in 17 places\. Figures from IMPIC's file of <time datetime="2026-12-06T00:00Z">6 Dec 2026<\/time>\./);
+  assert.match(h, /The publisher's newer file \(<time[^>]*>13 Dec 2026<\/time>, 172 bytes\) held no contracts when read 5 times, from <time[^>]*>13 Dec 2026, 18:03<\/time> to <time[^>]*>15 Dec 2026, 18:04<\/time> UTC\./);
+  assert.match(h, /href="https:\/\/github.com\/o\/r\/blob\/c{40}\/data\/base-gov-pt\/latest.json"/);
+  assert.doesNotMatch(h, /x\.test|secret|deflated/);
+  const one = dataSection({ ...base, contracts: { ...c, refused: { ...c.refused, times: 1 }, latest_path: 'l.json' } }, { repo: 'o/r', commit: 'c'.repeat(40) });
+  assert.match(one, /read 1 time, from/);
+  assert.doesNotMatch(dataSection({ ...base, contracts: { ...c, refused: null, latest_path: 'l.json' } }, { repo: 'o/r', commit: 'c'.repeat(40) }), /newer file/);
+  assert.doesNotMatch(dataSection(base, { repo: 'o/r', commit: 'c'.repeat(40) }), /Public contracts/, 'no line without the file');
 });

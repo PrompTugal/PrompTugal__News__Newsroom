@@ -6,10 +6,10 @@
 // removed the row that named a person): id, name, status and an https url only, never contact_channel, notes or any
 // other field. An entry whose name trips the name check is left out until cl-6.newsroom allows the phrase; an entry
 // whose id is a withheld source's is left out.
-// Public contracts (cl-6.newsroom, 15 Dec 2026, option b), when the feed names contracts_reads and contracts_latest:
-// the parsed IMPIC file's date and counts (latest.json), and the times the publisher's newer file was read and could
-// not be parsed (reads.json: runs whose "parse-contratos2026.zip" read has status "error"), with that newer file's
-// date as its address gives it and its size. Nothing else from either file reaches the site.
+// Public contracts (cl-6.newsroom, 15 Dec 2026, option b), when the feed names contracts_latest: the parsed IMPIC
+// file's date and counts, and, when cl-6.data records that the publisher's newer file could not be used
+// (latest_file_refused), that file's date and size and how many times, from when to when, it was refused. Nothing
+// else from latest.json reaches the site (no address, place list, hash or reason text).
 import { redact } from '../lib/redact.mjs';
 import { phraseFlags } from '../lib/names.mjs';
 const TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z$/;
@@ -17,27 +17,25 @@ const ID = /^[a-z0-9][a-z0-9-]{0,119}$/;
 const LABEL = /^[A-Za-z0-9 ,.'()-]{1,80}$/;
 const count = (n) => Number.isInteger(n) && n >= 0;
 
-const DAY8 = /\/(\d{4})(\d{2})(\d{2})-\d{6}-[0-9a-f]{8}\/contratos2026\.zip$/;
-export function checkContracts(reads, latest) {
+const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(\+00:00|Z)$/;
+export function checkContracts(latest) {
   const e = [];
-  if (!reads || !Array.isArray(reads.runs)) return ['contracts reads.runs must be a list'];
-  reads.runs.forEach((r, i) => { if (!TIME.test(r.at || '') || !Array.isArray(r.reads)) e.push(`contracts reads.runs[${i}]`); });
   const files = latest?.dataset?.files;
   if (!Array.isArray(files) || files.length !== 1) e.push('contracts latest.dataset.files must hold one file');
-  else if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?\+00:00$/.test(files[0].resource_modified || '')) e.push('contracts latest file resource_modified');
+  else if (!ISO.test(files[0].resource_modified || '')) e.push('contracts latest file resource_modified');
   if (!count(latest?.counts?.contracts) || !count(latest?.counts?.places)) e.push('contracts latest.counts');
+  const r = latest?.latest_file_refused;
+  if (r !== undefined && r !== null) {
+    if (!ISO.test(r.resource_modified || '') || !count(r.bytes) || !TIME.test(r.first_refused || '') || !TIME.test(r.last_refused || '') || !Number.isInteger(r.times) || r.times < 1) e.push('contracts latest_file_refused');
+  }
   return e;
 }
 
-export function projectContracts(reads, latest) {
-  const refused = reads.runs.filter((r) => r.reads.some((x) => x && x.name === 'parse-contratos2026.zip' && x.status === 'error'));
-  const zips = refused.map((r) => r.reads.find((x) => x && x.name === 'contratos2026.zip')).filter(Boolean);
-  const days = [...new Set(zips.map((z) => { const m = DAY8.exec(z.url || ''); return m ? `${m[1]}-${m[2]}-${m[3]}` : null; }))];
-  const sizes = [...new Set(zips.map((z) => z.bytes).filter((b) => count(b)))];
+export function projectContracts(latest) {
+  const r = latest.latest_file_refused;
   return {
     file_date: latest.dataset.files[0].resource_modified.slice(0, 10), contracts: latest.counts.contracts, places: latest.counts.places,
-    refused_reads: refused.map((r) => r.at).sort(),
-    newer_file_date: days.length === 1 && days[0] ? days[0] : null, newer_file_bytes: sizes.length === 1 ? sizes[0] : null,
+    refused: r ? { file_date: r.resource_modified.slice(0, 10), bytes: r.bytes, first: r.first_refused, last: r.last_refused, times: r.times } : null,
   };
 }
 

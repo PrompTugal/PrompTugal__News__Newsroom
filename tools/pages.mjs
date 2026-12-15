@@ -90,16 +90,15 @@ ${d.contracts ? contractsLine(d.contracts, at) : ''}    <p><a href="data-desk.ht
   </section>`;
 }
 
-// Public contracts (cl-6.newsroom, 15 Dec 2026, option b): the parsed file's date and counts, and when the
-// publisher's newer file was read and held nothing to parse. Only dates, counts and links to the pinned files.
+// Public contracts (cl-6.newsroom, 15 Dec 2026, option b): the parsed file's date and counts, and, from cl-6.data's
+// latest_file_refused, the newer file's date and size and how many times, from when to when, it held nothing to parse.
 const dayOf = (d) => time(`${d}T00:00Z`, { dateOnly: true });
 const contractsLine = (c, at) => {
-  const reads = c.refused_reads.map((t) => time(t, { utc: false })).join('; ');
-  const about = [c.newer_file_date ? dayOf(c.newer_file_date) : '', c.newer_file_bytes !== null ? html`${c.newer_file_bytes} bytes` : ''].filter(Boolean).join(', ');
-  const newer = c.refused_reads.length
-    ? ` The publisher's newer file${about ? ` (${about})` : ''} held no contracts when read on ${reads} UTC (${at(c.reads_path)}).`
+  const r = c.refused;
+  const newer = r
+    ? ` The publisher's newer file (${dayOf(r.file_date)}, ${r.bytes} bytes) held no contracts when read ${r.times} ${r.times === 1 ? 'time' : 'times'}, from ${time(r.first, { utc: false })} to ${time(r.last, { utc: false })} UTC.`
     : '';
-  return `    <p>Public contracts: ${c.contracts} in ${c.places} places. Figures from IMPIC's file of ${dayOf(c.file_date)} (${at(c.latest_path)}).${newer}</p>\n`;
+  return `    <p>Public contracts: ${c.contracts} in ${c.places} places. Figures from IMPIC's file of ${dayOf(c.file_date)}.${newer} (${at(c.latest_path)})</p>\n`;
 };
 
 // The hand-kept entries one by one (cl-6.newsroom, 12 Dec 07:14Z): id, name, status and link only.
