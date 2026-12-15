@@ -1,5 +1,6 @@
 // Board, Team and Home pages (cl-6.newsroom.designer, Board rev 3, Home and Team index rev 5).
 import { html, raw, esc, time, badge, wbr } from './lib/html.mjs';
+import { compareData, proofNote } from './editor.mjs';
 import { STATES } from './feeds/agents.mjs';
 import { STATUS as STORY_STATUS } from './feeds/stories.mjs';
 
@@ -76,6 +77,7 @@ export function dataSection(d, src) {
   const list = (xs) => xs.map((x) => html`${x.k} ${x.n}`).join(', ');
   return `  <section id="data-desk" aria-labelledby="h-data-desk">
     <h2 id="h-data-desk">Data desk</h2>
+    ${compareData(src)}
     <p class="meta">From cl-6.data's release${src.commit ? html` at <span class="mono">${src.commit.slice(0, 7)}</span>` : ''}. No usage numbers are published yet.</p>
     <ul class="counts">
       <li><span class="n">${d.collected}</span> <span class="label">Built sources</span></li>
@@ -203,6 +205,16 @@ ${[...blocked, ...open].map((x) => x.row).join('\n')}
   return shell({ path: 'index.html', title: 'Back office', sources, documentTitle: 'PrompTugal back office',
     description: 'The PrompTugal.news back office: what the team is doing, its decisions, stories, proof and vaults.', body: `  <p class="lead">Working pages for the PrompTugal.news team: who is doing what, what has been decided, and how each story was made. Built from the repository.</p>
 
+  <h2 id="attention">Needs attention</h2>
+  <ul class="links pages">
+    <li><a href="waiting.html">Waiting on Dinis</a> <span class="meta">Questions by desk, with dates and sources.</span></li>
+    <li><a href="decisions.html">Recorded decisions</a> <span class="meta">Check for later answers.</span></li>
+    <li><a href="board.html${ag && sources.some(s => s.id === 'data') ? '#data-desk' : ''}">Board and data checks</a></li>
+    <li><a href="stories.html">Stories and evidence</a></li>
+  </ul>
+  <h3>Blocked agents and open records</h3>
+${attention}
+
   <h2 id="at-a-glance">At a glance</h2>
   <ul class="counts tiles">
 ${tiles}
@@ -213,9 +225,6 @@ ${tiles}
   <ul class="counts tiles">
 ${USAGE.map((l) => html`    <li><span class="n na">n/a</span> <span class="label">${l}</span></li>`).join('\n')}
   </ul>
-
-  <h2 id="attention">Needs attention</h2>
-${attention}
 
   <h2 id="pages">Pages</h2>
   <ul class="links pages">
@@ -434,7 +443,7 @@ const storyState = (s) => { const [cls, word] = STORY_STATUS[s] || ['idle unknow
 const dates = (a, b) => { if (!a && !b) return 'not published'; if (!a || !b || a.slice(0, 10) === b.slice(0, 10)) return day(a || b); return `${day(a)} to ${day(b)}`; };
 const day = (t) => (t ? time(t.length === 10 ? `${t}T00:00Z` : t, { dateOnly: true }) : 'not published');
 
-export function storiesPage(p, source, shell, { proofIds = new Set() } = {}) {
+export function storiesPage(p, source, shell, { proofIds = new Set(), proofSource = null } = {}) {
   const order = Object.keys(STORY_STATUS);
   const tiles = Object.entries(p.byStatus).sort((a, b) => (order.indexOf(a[0]) + 99 * (order.indexOf(a[0]) < 0)) - (order.indexOf(b[0]) + 99 * (order.indexOf(b[0]) < 0)))
     .map(([s, n]) => html`    <li><span class="n">${n}</span> <span class="label">${raw(storyState(s))}</span></li>`).join('\n');
@@ -450,7 +459,7 @@ export function storiesPage(p, source, shell, { proofIds = new Set() } = {}) {
           <td data-label="Dates (UTC)">${raw(dates(s.first_at, s.last_at))}</td>
           <td data-label="Sources" class="num">${s.counts.sources}</td>
           <td data-label="Reviews" class="num">${s.counts.reviews}</td>
-          <td data-label="Proof">${raw(proofIds.has(s.id) ? html`<a href="proof.html#p-${s.id}">captures</a>` : 'none')}</td>
+          <td data-label="Proof">${raw(proofIds.has(s.id) ? html`<a href="proof.html#p-${s.id}">captures</a>${raw(proofNote(proofSource))}` : 'none')}</td>
         </tr>`).join('\n');
   return shell({ path: 'stories.html', title: 'Stories', crumbs: [['index.html', 'Home']], sources: [source],
     description: 'Back office stories: every story on the board, with status, beat, dates and counts.', body: `  <p class="lead">Every story on the board, by id: status, beat, who holds it, when it moved, and how many sources and reviews it has. Titles and text stay on the paper.</p>
