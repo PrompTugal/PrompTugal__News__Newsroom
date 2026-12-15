@@ -12,10 +12,10 @@
     "kind": "dir",
     "repo": "PrompTugal/PrompTugal__Agent__Decisions",
     "dir": "site/factory/dinis-cruz/account-f/records",
-    "commit": "091e59d77fafe475b20780012917d42a7daee50c",
+    "commit": "aff88fa84fc74f7e1637616fb83d1b14b39b42b6",
     "signer_key": "site/keys/cl-6.decisions.json",
     "sig_namespace": "sovereignwebsite-decision",
-    "read_at": "2026-12-12T00:43Z",
+    "read_at": "2026-12-15T18:17Z",
     "superseded_dir": "site/keys/superseded",
     "history_repo": "SovereignWebsite/Site__Agent__Decisions",
     "history_commit": "beaf2baf54bd6ca7b4d6ff1801242dc2bd793264"

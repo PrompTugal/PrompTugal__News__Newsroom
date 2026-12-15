@@ -3,19 +3,19 @@
     "id": "decisions",
     "repo": "PrompTugal/PrompTugal__Agent__Decisions",
     "path": "site/factory/dinis-cruz/account-f/records",
-    "commit": "091e59d77fafe475b20780012917d42a7daee50c",
-    "read_at": "2026-12-12T00:43Z",
-    "as_of": "2026-12-12T00:31:36Z",
+    "commit": "aff88fa84fc74f7e1637616fb83d1b14b39b42b6",
+    "read_at": "2026-12-15T18:17Z",
+    "as_of": "2026-12-15T18:09:58Z",
     "frozen": false,
     "old_after_days": 2
   },
   "data": {
-    "total": 149,
+    "total": 163,
     "counts": {
       "direction": 4,
       "done": 2,
       "held": 5,
-      "in-force": 128,
+      "in-force": 142,
       "open": 1,
       "paused": 2,
       "rule": 1,
@@ -30,7 +30,7 @@
         "at": "2026-11-26T16:30:48Z",
         "item": "P11 h",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p11-h.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p11-h.json"
       },
       {
         "id": "2026-11-26__abp-a4-infra",
@@ -39,7 +39,7 @@
         "at": "2026-11-26T16:36:04Z",
         "item": "A4 / P14",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-a4-infra.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-a4-infra.json"
       },
       {
         "id": "2026-11-26__abp-p10",
@@ -48,7 +48,7 @@
         "at": "2026-11-26T16:36:04Z",
         "item": "P10",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p10.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p10.json"
       },
       {
         "id": "2026-11-26__abp-p3",
@@ -57,7 +57,7 @@
         "at": "2026-11-26T16:36:04Z",
         "item": "P3",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p3.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p3.json"
       },
       {
         "id": "2026-11-26__abp-p5-p11a",
@@ -66,7 +66,7 @@
         "at": "2026-11-26T16:36:04Z",
         "item": "P5 and P11 a",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p5-p11a.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p5-p11a.json"
       },
       {
         "id": "2026-11-27__strikes-site-publish",
@@ -75,7 +75,7 @@
         "at": "2026-11-27T01:25:56Z",
         "item": "cl-6.place.london writes to PrompTugal/PrompTugal__Agent__Place__London__Strikes",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-27__strikes-site-publish.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-27__strikes-site-publish.json"
       },
       {
         "id": "2026-12-01__place-london-continue",
@@ -84,7 +84,7 @@
         "at": "2026-12-01T00:28Z",
         "item": "London place agents continue after 2026-11-26__place-london-start lapsed",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-01__place-london-continue.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-01__place-london-continue.json"
       },
       {
         "id": "2026-12-01__homepage-cell-direction",
@@ -93,7 +93,7 @@
         "at": "2026-12-01T02:49Z",
         "item": "Agile cells, a homepage cell, a homepage review, our published video on the homepage, a video-making agent",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-01__homepage-cell-direction.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-01__homepage-cell-direction.json"
       },
       {
         "id": "2026-12-01__london-start-and-news-london",
@@ -102,7 +102,7 @@
         "at": "2026-12-01T22:17Z",
         "item": "Start cl-6.london; cl-6.place.london leads PrompTugal__News__London",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-01__london-start-and-news-london.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-01__london-start-and-news-london.json"
       },
       {
         "id": "2026-12-05__porto-sensor-data-discussion",
@@ -111,7 +111,7 @@
         "at": "2026-12-05T01:24:49Z",
         "item": "Porto Digital urban sensor weather data (story s03): whether and how to collect",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-05__porto-sensor-data-discussion.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-05__porto-sensor-data-discussion.json"
       },
       {
         "id": "2026-12-05__vault-keys-held-by-maestro",
@@ -120,7 +120,7 @@
         "at": "2026-12-05T01:29:53Z",
         "item": "Vault keys held by the maestro in a master vault and handed on by PKI; sgit installed in cl-6.data's container",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-05__vault-keys-held-by-maestro.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-05__vault-keys-held-by-maestro.json"
       },
       {
         "id": "2026-12-05__home-banner-and-images-cell",
@@ -129,7 +129,7 @@
         "at": "2026-12-05T15:46:48Z",
         "item": "New home liked; keep the old design's banner; an AgileCell for story images and infographics; Higgsfield and ElevenLabs to be connected by him",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-05__home-banner-and-images-cell.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-05__home-banner-and-images-cell.json"
       },
       {
         "id": "2026-12-07__review-images-admin-section-and-vault",
@@ -138,10 +138,136 @@
         "at": "2026-12-07T00:27:12Z",
         "item": "Images for Dinis to decide on: an admin section of the newsroom site, images in a vault, the vault's read key on the website, a vault agent to help the images cell",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-07__review-images-admin-section-and-vault.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-07__review-images-admin-section-and-vault.json"
       }
     ],
     "inForce": [
+      {
+        "id": "2026-12-14__chatgpt-cyber-owns-its-repo-cyber-first-class",
+        "kind": "decision-words",
+        "status": "in-force",
+        "at": "2026-12-14T15:35:25Z",
+        "item": "Dinis, 14 Dec 15:34:04Z, in cl-6.maestro's session: a message to the maestro (pasted, first person) authorising the ChatGPT Cyber Correspondent to own and write directly to PrompTugal__Agent__ChatGPT__Cyber, and setting out the coordination and the priority",
+        "signed": true,
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-14__chatgpt-cyber-owns-its-repo-cyber-first-class.json"
+      },
+      {
+        "id": "2026-12-12__cyber-section-of-the-site",
+        "kind": "decision-words",
+        "status": "in-force",
+        "at": "2026-12-12T14:53:31Z",
+        "item": "Dinis, 12 Dec 14:51:38Z, in cl-6.maestro's session: first materials from the ChatGPT Cyber session; make the editor, website and homepage agents aware, since the site should have a complete section for this cyber content",
+        "signed": true,
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-12__cyber-section-of-the-site.json"
+      },
+      {
+        "id": "2026-12-12__chatgpt-watch-and-chatgpt-cyber-repo",
+        "kind": "decision-words",
+        "status": "in-force",
+        "at": "2026-12-12T14:51:19Z",
+        "item": "Dinis, 12 Dec 14:50:28Z, in cl-6.maestro's session: the twin keeps an eye on the ChatGPT agent, nudged in the maestro's wakes; infra is asked to create PrompTugal__Agent__ChatGPT__Cyber for a second ChatGPT session acting as the Cyber Correspondent",
+        "signed": true,
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-12__chatgpt-watch-and-chatgpt-cyber-repo.json"
+      },
+      {
+        "id": "2026-12-12__build-b1-postcard-admin-linked-from-home",
+        "kind": "decision-words",
+        "status": "in-force",
+        "at": "2026-12-12T13:29:59Z",
+        "item": "Dinis, 12 Dec 13:29:23Z, in cl-6.homepage's session: build B1 Postcard; admin linked from the home page",
+        "signed": true,
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-12__build-b1-postcard-admin-linked-from-home.json"
+      },
+      {
+        "id": "2026-12-12__homepage-round-2-direction-b-admin-section",
+        "kind": "decision-words",
+        "status": "in-force",
+        "at": "2026-12-12T13:21:56Z",
+        "item": "Dinis, 12 Dec 13:21:06Z, in cl-6.homepage's session: go with direction B, town by town, for design round 2; the admin section is also needed",
+        "signed": true,
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-12__homepage-round-2-direction-b-admin-section.json"
+      },
+      {
+        "id": "2026-12-12__home-no-weather-designer-rounds-chatgpt-prompt-page",
+        "kind": "decision-words",
+        "status": "in-force",
+        "at": "2026-12-12T02:51:33Z",
+        "item": "Dinis, 12 Dec 02:50:09Z, in cl-6.homepage's session: no weather on the home page, a link to the weather page instead; more design rounds with a real designer agent; an admin page holding a ChatGPT prompt for home designs and icons",
+        "signed": true,
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-12__home-no-weather-designer-rounds-chatgpt-prompt-page.json"
+      },
+      {
+        "id": "2026-12-12__answers-to-open-cards",
+        "kind": "decision-words",
+        "status": "in-force",
+        "at": "2026-12-12T02:48:42Z",
+        "item": "Dinis, 12 Dec 02:48:16Z, in this session: answers to the open cards (voice-typed, some words garbled)",
+        "signed": true,
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-12__answers-to-open-cards.json"
+      },
+      {
+        "id": "2026-12-12__views-beacons-collection-admin-pages",
+        "kind": "decision-words",
+        "status": "in-force",
+        "at": "2026-12-12T02:47:45Z",
+        "item": "Dinis, 12 Dec 01:50:55Z, in cl-6.website's session: work with the observability agent so there are beacons, data collection, the web pages and an admin section where he can see page-view data",
+        "signed": true,
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-12__views-beacons-collection-admin-pages.json"
+      },
+      {
+        "id": "2026-12-12__ip-lookup-city-country-page-views",
+        "kind": "decision-words",
+        "status": "in-force",
+        "at": "2026-12-12T02:42:02Z",
+        "item": "Dinis, 12 Dec 02:40:23Z, in cl-6.security's session: an IP lookup for city and country is allowed for page-view counting; the earlier removal was a mistake",
+        "signed": true,
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-12__ip-lookup-city-country-page-views.json"
+      },
+      {
+        "id": "2026-12-12__s37-contact-controller-start-articles",
+        "kind": "decision-words",
+        "status": "in-force",
+        "at": "2026-12-12T02:06:28Z",
+        "item": "Dinis, 12 Dec 02:05:21Z, in cl-6.editor's session: signs off s37 as shown; he and one agent read [address removed]; he is the data controller (with The Cyber Boardroom Ltd, UK company); four where-to-start articles to show",
+        "signed": true,
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-12__s37-contact-controller-start-articles.json"
+      },
+      {
+        "id": "2026-12-12__ipma-pages-never-charged-events-homepage-contacts",
+        "kind": "decision-words",
+        "status": "in-force",
+        "at": "2026-12-12T01:53:04Z",
+        "item": "Dinis, 12 Dec 01:52:05Z, in cl-6.homepage's session: pages built on IPMA data declared never charged and allowed on the website; Tavira and Teatro das Figuras listings published if their terms allow; build the new homepage; journalists get in touch; every email contact is [address removed]",
+        "signed": true,
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-12__ipma-pages-never-charged-events-homepage-contacts.json"
+      },
+      {
+        "id": "2026-12-12__vaults-page-external-vaults",
+        "kind": "decision-words",
+        "status": "in-force",
+        "at": "2026-12-12T01:25:42Z",
+        "item": "Dinis, 12 Dec 01:24:36Z, in cl-6.newsroom's session: yes, the strategy's three vaults show on the back office's Vaults page",
+        "signed": true,
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-12__vaults-page-external-vaults.json"
+      },
+      {
+        "id": "2026-12-12__rerun-two-articles-byline-and-data-question",
+        "kind": "decision-words",
+        "status": "in-force",
+        "at": "2026-12-12T00:44:38Z",
+        "item": "Dinis, 12 Dec 00:43:23Z, in the homepage session: yes, re-run the other two articles under his byline; and a question about why there is no data",
+        "signed": true,
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-12__rerun-two-articles-byline-and-data-question.json"
+      },
+      {
+        "id": "2026-12-12__newsroom-pin-vault-key",
+        "kind": "decision-words",
+        "status": "in-force",
+        "at": "2026-12-12T00:41:51Z",
+        "item": "Dinis, 12 Dec 00:40:38Z, in cl-6.newsroom's session: push 8a90768 with cl-6.vault's key in the pin",
+        "signed": true,
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-12__newsroom-pin-vault-key.json"
+      },
       {
         "id": "2026-12-12__default-setup-script-sgit-restart",
         "kind": "decision-words",
@@ -149,7 +275,7 @@
         "at": "2026-12-12T00:31:36Z",
         "item": "Dinis, 12 Dec 00:30:15Z: agents can use sgit; he updated the default setup script; if any issue, restart that session",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-12__default-setup-script-sgit-restart.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-12__default-setup-script-sgit-restart.json"
       },
       {
         "id": "2026-12-12__editor-workflow-official-sources-portugal-incidents",
@@ -158,7 +284,7 @@
         "at": "2026-12-12T00:28:52Z",
         "item": "Dinis in the editor's session, 12 Dec 00:25:10Z: yes to the desk workflow, publish the ATM update and Black Hat material, and report Portugal security incidents from official sources only",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-12__editor-workflow-official-sources-portugal-incidents.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-12__editor-workflow-official-sources-portugal-incidents.json"
       },
       {
         "id": "2026-12-12__crm-start-editor-twin-homepage-explore",
@@ -167,7 +293,7 @@
         "at": "2026-12-12T00:22:55Z",
         "item": "Dinis, 12 Dec 00:18 to 00:20Z: start the CRM, start the twin editor, the correspondent desk, the GovPT reader, Fringe next year, Explore live and a homepage that reflects the data",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-12__crm-start-editor-twin-homepage-explore.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-12__crm-start-editor-twin-homepage-explore.json"
       },
       {
         "id": "2026-12-10__uk-correspondent-debrief-crm-official-publication",
@@ -176,7 +302,7 @@
         "at": "2026-12-10T18:32:03Z",
         "item": "Dinis's two messages to the maestro on 10 Dec: weekly debrief, UK correspondent, a CRM agent, and a map of becoming an official publication",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-10__uk-correspondent-debrief-crm-official-publication.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-10__uk-correspondent-debrief-crm-official-publication.json"
       },
       {
         "id": "2026-12-07__renames-done-signers-fix-leavers-archive",
@@ -185,7 +311,7 @@
         "at": "2026-12-07T02:09:08Z",
         "item": "The three legacy homes renamed by his hand; yes to the signers fix S-2026-12-07-a in the maestro home; yes to archiving the leavers list as proposed; decisions moves everything into its new repository",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-07__renames-done-signers-fix-leavers-archive.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-07__renames-done-signers-fix-leavers-archive.json"
       },
       {
         "id": "2026-12-07__chatgpt-wake-renames-newsroom-no-force-push",
@@ -194,7 +320,7 @@
         "at": "2026-12-07T01:59:50Z",
         "item": "cl-6.chatgpt's wake; yes to the renames; ChatGPT agent in the Newsroom cell; no force push; the maestro refreshed by his hand; the signing check to be explained",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-07__chatgpt-wake-renames-newsroom-no-force-push.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-07__chatgpt-wake-renames-newsroom-no-force-push.json"
       },
       {
         "id": "2026-12-07__s3-iac-69-rebased-head",
@@ -203,7 +329,7 @@
         "at": "2026-12-07T01:08:13Z",
         "item": "IaC #69, rebased head 60a590e: PrompTugal/PrompTugal__Agent__ChatGPT, entry identical to the approved 6e789e9, 4 actions",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-07__s3-iac-69-rebased-head.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-07__s3-iac-69-rebased-head.json"
       },
       {
         "id": "2026-12-07__rename-legacy-homes-cells-site-maestro-recycle",
@@ -212,7 +338,7 @@
         "at": "2026-12-07T01:07:37Z",
         "item": "(1) rename the legacy Site__Agent__ homes (or delete a duplicate); (2) the ChatGPT agent does not belong in Governance__Trust; (3) list the cells, and a website for the cells; (4) the maestro is recycled by him",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-07__rename-legacy-homes-cells-site-maestro-recycle.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-07__rename-legacy-homes-cells-site-maestro-recycle.json"
       },
       {
         "id": "2026-12-07__s3-iac-69-70-agent-homes",
@@ -221,7 +347,7 @@
         "at": "2026-12-07T01:02:28Z",
         "item": "IaC #69 exact head 6e789e9 (PrompTugal/PrompTugal__Agent__ChatGPT) and IaC #70 exact head acf4d1a (PrompTugal/PrompTugal__Agent__Newsroom, __Website, __Homepage, __Images, __Vault); #66's shape, public, dev default, agents team push, no Pages",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-07__s3-iac-69-70-agent-homes.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-07__s3-iac-69-70-agent-homes.json"
       },
       {
         "id": "2026-12-07__agent-homes-named-promptugal-agent",
@@ -230,7 +356,7 @@
         "at": "2026-12-07T01:00:58Z",
         "item": "Naming of agent home repositories: PrompTugal__Agent__<Role>, superseding Site__Agent__<Role>",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-07__agent-homes-named-promptugal-agent.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-07__agent-homes-named-promptugal-agent.json"
       },
       {
         "id": "2026-12-07__s3-iac-69-chatgpt-home",
@@ -239,7 +365,7 @@
         "at": "2026-12-07T01:00:11Z",
         "item": "IaC #69, exact head dfd141d: PrompTugal/Site__Agent__ChatGPT, same shape as #66 (public, dev default, agents team push, no Pages, a site_hold), 4 actions",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-07__s3-iac-69-chatgpt-home.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-07__s3-iac-69-chatgpt-home.json"
       },
       {
         "id": "2026-12-07__sovereignwebsite-access-removed",
@@ -248,7 +374,7 @@
         "at": "2026-12-07T00:55:18Z",
         "item": "Dinis removed the main agent account from the SovereignWebsite organisation's people",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-07__sovereignwebsite-access-removed.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-07__sovereignwebsite-access-removed.json"
       },
       {
         "id": "2026-12-07__chatgpt-agent-repo-and-brief-withdrawn",
@@ -257,7 +383,7 @@
         "at": "2026-12-07T00:54:12Z",
         "item": "A Site__Agent__ChatGPT repository and agent; the ChatGPT review brief is wrong and not to be sent; ChatGPT's GitHub account riskmandate-chatgpt as an organisation member with no repository access",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-07__chatgpt-agent-repo-and-brief-withdrawn.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-07__chatgpt-agent-repo-and-brief-withdrawn.json"
       },
       {
         "id": "2026-12-07__s3-iac-68-rebased-head",
@@ -266,7 +392,7 @@
         "at": "2026-12-07T00:52:47Z",
         "item": "IaC #68, rebased head cb4521d (same content as f99ac3a, on base b22dff8): Site__Agent__Decisions, Site__Agent__Licence-to-Operate, Site__Agent__Maestro, the organisation check and the Site__Agent__<Role> name rule",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-07__s3-iac-68-rebased-head.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-07__s3-iac-68-rebased-head.json"
       },
       {
         "id": "2026-12-07__names-confirmed-iac-67-68-approved",
@@ -275,7 +401,7 @@
         "at": "2026-12-07T00:50:32Z",
         "item": "The exact names for the first wave in the PrompTugal organisation; IaC #67 head 62da18b and IaC #68 head f99ac3a",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-07__names-confirmed-iac-67-68-approved.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-07__names-confirmed-iac-67-68-approved.json"
       },
       {
         "id": "2026-12-07__names-inside-promptugal-org-and-read-only-maestro",
@@ -284,7 +410,7 @@
         "at": "2026-12-07T00:30:14Z",
         "item": "Repository naming inside the PrompTugal organisation, and the main Maestro repository as read-only",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-07__names-inside-promptugal-org-and-read-only-maestro.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-07__names-inside-promptugal-org-and-read-only-maestro.json"
       },
       {
         "id": "2026-12-07__s3-iac-67-cell-homes",
@@ -293,7 +419,7 @@
         "at": "2026-12-07T00:29:13Z",
         "item": "IaC #67, exact head 62fd891: four cell home repositories in the PrompTugal organisation (AgileCell__News__PrompTugal-Newsroom, AgileCell__Sites__PrompTugal-Website, AgileCell__Platform__PrompTugal-Platform, AgileCell__Governance__PrompTugal-Trust), org/repos.json only, no Pages, no site",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-07__s3-iac-67-cell-homes.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-07__s3-iac-67-cell-homes.json"
       },
       {
         "id": "2026-12-07__decisions-moves-to-promptugal-and-org-rule",
@@ -302,7 +428,7 @@
         "at": "2026-12-07T00:27:45Z",
         "item": "(1) the move to agile cells is critical and every repository has its own site agent; (2) cl-6.decisions moves from SovereignWebsite/Site__Agent__Decisions to PrompTugal/PrompTugal__Agent__Decisions, with a copy; the same move for everything account F still keeps under SovereignWebsite; (3) rule: the account F infrastructure creates no repository outside the PrompTugal organisation",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-07__decisions-moves-to-promptugal-and-org-rule.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-07__decisions-moves-to-promptugal-and-org-rule.json"
       },
       {
         "id": "2026-12-07__cell-repos-and-licence-to-operate",
@@ -311,7 +437,7 @@
         "at": "2026-12-07T00:26:22Z",
         "item": "(1) cell repositories for account 6's agile cells, in the PrompTugal organisation; (2) every agent has a home and a cell repository; (3) start using a Licence-to-Operate agent on account F; (4) a documented onboarding workflow",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-07__cell-repos-and-licence-to-operate.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-07__cell-repos-and-licence-to-operate.json"
       },
       {
         "id": "2026-12-07__images-repo-base-gov-fringe-cells",
@@ -320,7 +446,7 @@
         "at": "2026-12-07T00:20:30Z",
         "item": "(1) the images cell repository; (2) base-gov-pt history S-2026-12-05-a; (3) Fringe S-2026-12-04-d; (4) direction: account 6 moves into agile cells with the recycling workflow, reads the main Maestro repository read-only, and a brief for ChatGPT reviews",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-07__images-repo-base-gov-fringe-cells.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-07__images-repo-base-gov-fringe-cells.json"
       },
       {
         "id": "2026-12-06__s3-data-wake-releases",
@@ -329,7 +455,7 @@
         "at": "2026-12-06T18:16:48Z",
         "item": "Three data-only wake commits on PrompTugal__News__Data dev by cl-6.data: c0570cc (5 Dec 18:13Z), eb74e7e (6 Dec 07:14Z), 63563a7 (6 Dec 18:13Z)",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-06__s3-data-wake-releases.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-06__s3-data-wake-releases.json"
       },
       {
         "id": "2026-12-05__images-s27-quote-approved",
@@ -338,7 +464,7 @@
         "at": "2026-12-05T16:17:25Z",
         "item": "Quote 1 from cl-6.images: Higgsfield gpt_image_2_6, 5.25 credits, three s27 images",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-05__images-s27-quote-approved.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-05__images-s27-quote-approved.json"
       },
       {
         "id": "2026-12-05__images-genai-agent-start",
@@ -347,7 +473,7 @@
         "at": "2026-12-05T15:51:10Z",
         "item": "A dedicated Higgsfield and ElevenLabs agent inside the images cell (cl-6.images.genai, [id removed])",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-05__images-genai-agent-start.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-05__images-genai-agent-start.json"
       },
       {
         "id": "2026-12-05__images-agilecell-start",
@@ -356,7 +482,7 @@
         "at": "2026-12-05T15:50:28Z",
         "item": "Start the images AgileCell (cl-6.images, [id removed])",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-05__images-agilecell-start.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-05__images-agilecell-start.json"
       },
       {
         "id": "2026-12-05__abp-p77-p79-p84-library-abp-repo",
@@ -365,7 +491,7 @@
         "at": "2026-12-05T01:39:17Z",
         "item": "P77 vault name, P79 (rule S4), P84 (own session titles), the Library push, and a shared Site__Agent__ABP repository",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-05__abp-p77-p79-p84-library-abp-repo.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-05__abp-p77-p79-p84-library-abp-repo.json"
       },
       {
         "id": "2026-12-05__raw-data-to-vaults",
@@ -374,7 +500,7 @@
         "at": "2026-12-05T01:28:40Z",
         "item": "Raw reads may be pushed to the vaults (ends the 'stash, do not commit vaults/' hold of 27 Nov)",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-05__raw-data-to-vaults.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-05__raw-data-to-vaults.json"
       },
       {
         "id": "2026-12-05__obs-js-keep-on-data",
@@ -383,7 +509,7 @@
         "at": "2026-12-05T00:52:26Z",
         "item": "obs.js on data.promptugal.news: keep or drop",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-05__obs-js-keep-on-data.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-05__obs-js-keep-on-data.json"
       },
       {
         "id": "2026-12-04__homepage-v2-proper-newsroom",
@@ -392,7 +518,7 @@
         "at": "2026-12-04T21:38:52Z",
         "item": "promptugal.news home page v2: a proper newsroom, professional and rich, with the logo back, an editor in the loop, and more of the data shown",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-04__homepage-v2-proper-newsroom.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-04__homepage-v2-proper-newsroom.json"
       },
       {
         "id": "2026-12-04__fringe-closed-and-twelfth-maestro",
@@ -401,7 +527,7 @@
         "at": "2026-12-04T21:37:20Z",
         "item": "No Fringe feature: close all of it; the maestro recycles to a twelfth session",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-04__fringe-closed-and-twelfth-maestro.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-04__fringe-closed-and-twelfth-maestro.json"
       },
       {
         "id": "2026-12-04__obs-js-pinning",
@@ -410,7 +536,7 @@
         "at": "2026-12-04T15:45:50Z",
         "item": "cl-6.data's obs.js pinning patch (Agent__Data 1c47ba4, sha256 349b8638...): the existing page-view script on data.promptugal.news sends nothing unless the endpoint and recipient key match pins; a dead footer link to /account/ fixed",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-04__obs-js-pinning.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-04__obs-js-pinning.json"
       },
       {
         "id": "2026-12-04__s3-data-chart-licence-captions",
@@ -419,7 +545,7 @@
         "at": "2026-12-04T15:23:44Z",
         "item": "cl-6.data's patch news-data-source-mapping-credit.patch (Agent__Data 22d2a31, sha256 55f426d5...): the licence in every chart caption, next to the source credit",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-04__s3-data-chart-licence-captions.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-04__s3-data-chart-licence-captions.json"
       },
       {
         "id": "2026-12-04__s3-data-mapping-pages",
@@ -428,7 +554,7 @@
         "at": "2026-12-04T15:22:01Z",
         "item": "Mapping and visualisation pages for the data sources: a Mapping section on every source page, charts for base-gov-pt, eurostat-tourism and events-pt, and /sources/map/ (PrompTugal__News__Data dev ba5fa79)",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-04__s3-data-mapping-pages.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-04__s3-data-mapping-pages.json"
       },
       {
         "id": "2026-12-04__p83-dados-past-disallow",
@@ -437,7 +563,7 @@
         "at": "2026-12-04T15:15:23Z",
         "item": "P83: amended stop rule for P59 and P49: readers already granted read dados.gov.pt /api/ and /s/resources/ past the '*' Disallow, under rights' conditions",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-04__p83-dados-past-disallow.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-04__p83-dados-past-disallow.json"
       },
       {
         "id": "2026-12-04__p61-part2-library-seed",
@@ -446,7 +572,7 @@
         "at": "2026-12-04T15:15:23Z",
         "item": "P61 part 2: the Library cell's seed commit c234f7d in PrompTugal__News__Library (the six P51 paths byte for byte from Infrastructure da975be, plus signers-pin.json naming cl-6.library only), on top of its key commit 5552225",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-04__p61-part2-library-seed.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-04__p61-part2-library-seed.json"
       },
       {
         "id": "2026-12-04__debrief-decks-and-maestro-nudges",
@@ -455,7 +581,7 @@
         "at": "2026-12-04T15:11:38Z",
         "item": "Data mapping and visualisation first; a visual, descriptive, data-driven debrief deck for Dinis; every maestro makes one; maestros nudge him across sessions",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-04__debrief-decks-and-maestro-nudges.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-04__debrief-decks-and-maestro-nudges.json"
       },
       {
         "id": "2026-12-04__collection-signing-fix",
@@ -464,7 +590,7 @@
         "at": "2026-12-04T15:11:38Z",
         "item": "PrompTugal/AgileCell__Data__PrompTugal-Collection dev: replace c7dcf95 (signed by the shared container key 32dP45eS) with cl-6.collection's own signed branch",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-04__collection-signing-fix.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-04__collection-signing-fix.json"
       },
       {
         "id": "2026-12-04__archive-dados-collection-and-data-first",
@@ -473,7 +599,7 @@
         "at": "2026-12-04T15:10:11Z",
         "item": "Old edition to archive.promptugal.news; Sources pushes; P62 list-4; Collection handed to decisions; dados.gov.pt reads continue; Library continues; data-first direction",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-04__archive-dados-collection-and-data-first.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-04__archive-dados-collection-and-data-first.json"
       },
       {
         "id": "2026-12-04__old-websumit-article-urls",
@@ -482,7 +608,7 @@
         "at": "2026-12-04T09:52:51Z",
         "item": "The old Web Summit edition's 122 /articles/<slug> URLs, 404 since promptugal.news moved (cited by account B's live Shorts and site)",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-04__old-websumit-article-urls.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-04__old-websumit-article-urls.json"
       },
       {
         "id": "2026-12-03__ios-developer-account-f",
@@ -491,7 +617,7 @@
         "at": "2026-12-03T14:22:00Z",
         "item": "cl-6.dev.ios on account F ([id removed]): fixes to the PrompTugal iOS app, first Apple's 2.5.19 rejection",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__ios-developer-account-f.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__ios-developer-account-f.json"
       },
       {
         "id": "2026-12-03__iac-59-60-61-by-decisions",
@@ -500,7 +626,7 @@
         "at": "2026-12-03T14:21:02Z",
         "item": "IaC #61 (infra key rotation and leak-scan fix), #60 (promptugal.news to the new site), #59 (Sources Pages): approved by cl-6.decisions on Dinis's word; and IaC merges that carry out his directions come to cl-6.decisions",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__iac-59-60-61-by-decisions.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__iac-59-60-61-by-decisions.json"
       },
       {
         "id": "2026-12-03__cyber-stories-site-choices",
@@ -509,7 +635,7 @@
         "at": "2026-12-03T12:53:50Z",
         "item": "Site choices for the cyber stories (first s34 NCSC, s35 CERT-EU): AI, Tech and Cyber layout, International placement, licence link",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__cyber-stories-site-choices.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__cyber-stories-site-choices.json"
       },
       {
         "id": "2026-12-03__licence-rule-and-source-of-data",
@@ -518,7 +644,7 @@
         "at": "2026-12-03T12:53:17Z",
         "item": "Site choices for the cyber stories go to cl-6.decisions; never relicense; we become a source of data; maestros run on Opus",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__licence-rule-and-source-of-data.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__licence-rule-and-source-of-data.json"
       },
       {
         "id": "2026-12-03__wakes-moved-and-blockers-with-decisions",
@@ -527,7 +653,7 @@
         "at": "2026-12-03T12:44:02Z",
         "item": "Disable the tenth maestro's heartbeat and recreate the wakes for the new sessions; the maestro works through the blockers with cl-6.decisions",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__wakes-moved-and-blockers-with-decisions.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__wakes-moved-and-blockers-with-decisions.json"
       },
       {
         "id": "2026-12-03__s3-p82a-certeu-footer",
@@ -536,7 +662,7 @@
         "at": "2026-12-03T12:36:59Z",
         "item": "P82a: CERT-EU pages whose only copyright line is the site's general footer ('All rights reserved') are read under CC BY 4.0",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__s3-p82a-certeu-footer.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__s3-p82a-certeu-footer.json"
       },
       {
         "id": "2026-12-03__s3-p82-cyber-item-pages",
@@ -545,7 +671,7 @@
         "at": "2026-12-03T12:31:27Z",
         "item": "P82: cl-6.cyber reads 30 named item pages (20 NCSC /news/ paths, 10 CERT-EU advisory paths), each once",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__s3-p82-cyber-item-pages.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__s3-p82-cyber-item-pages.json"
       },
       {
         "id": "2026-12-03__s3-p81-cyber-feeds",
@@ -554,7 +680,7 @@
         "at": "2026-12-03T12:25:11Z",
         "item": "P81: CERT-EU /2026 listing and RSS feed, NCSC news RSS feed, for cl-6.cyber; amends P73 and P76",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__s3-p81-cyber-feeds.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__s3-p81-cyber-feeds.json"
       },
       {
         "id": "2026-12-03__s3-p80-same-host-redirect",
@@ -563,7 +689,7 @@
         "at": "2026-12-03T12:24:40Z",
         "item": "P80: a reader may follow one same-host redirect inside a host that cl-6.rights has ruled on",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__s3-p80-same-host-redirect.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__s3-p80-same-host-redirect.json"
       },
       {
         "id": "2026-12-03__p71-parked-p72-yes-keys-blockers",
@@ -572,7 +698,7 @@
         "at": "2026-12-03T12:18:13Z",
         "item": "P71 parked; P72 yes; one active key per agent per account; review every question that reached him: procedural or real",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__p71-parked-p72-yes-keys-blockers.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__p71-parked-p72-yes-keys-blockers.json"
       },
       {
         "id": "2026-12-03__promptugal-news-move-to-new-site",
@@ -581,7 +707,7 @@
         "at": "2026-12-03T12:17:36Z",
         "item": "Move promptugal.news to the new site (PrompTugal/PrompTugal__News__Website), keeping the old site's top bar of links to the data and other sites",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__promptugal-news-move-to-new-site.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__promptugal-news-move-to-new-site.json"
       },
       {
         "id": "2026-12-03__accept-key-commit-d428ade",
@@ -590,7 +716,7 @@
         "at": "2026-12-03T12:17:00Z",
         "item": "Accept the refused key commit d428ade (the eleventh maestro's key, signing e0467879d5021a7c)",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__accept-key-commit-d428ade.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__accept-key-commit-d428ade.json"
       },
       {
         "id": "2026-12-03__sources-dev-reset-and-reseed",
@@ -599,7 +725,7 @@
         "at": "2026-12-03T12:14:34Z",
         "item": "Reset PrompTugal/AgileCell__Sites__PrompTugal-Sources dev to 699aba3, re-push the lead key, seed and squad keys, then replay the 11 dev commits",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__sources-dev-reset-and-reseed.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__sources-dev-reset-and-reseed.json"
       },
       {
         "id": "2026-12-03__s3-p76-ncsc-listing-redirect",
@@ -608,7 +734,7 @@
         "at": "2026-12-03T12:12:37Z",
         "item": "P76: NCSC listing address after the same-host redirect (https://www.ncsc.gov.uk/section/keep-up-to-date); amends applied P73 and drops threat-reports",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__s3-p76-ncsc-listing-redirect.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__s3-p76-ncsc-listing-redirect.json"
       },
       {
         "id": "2026-12-03__cyber-data-to-public-vault",
@@ -617,7 +743,7 @@
         "at": "2026-12-03T12:09:44Z",
         "item": "London's cyber data is saved to a public vault, not pushed to a GitHub repository; weak signals from Wikipedia and from references are in scope",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__cyber-data-to-public-vault.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__cyber-data-to-public-vault.json"
       },
       {
         "id": "2026-12-03__maestro-eleventh-session",
@@ -626,7 +752,7 @@
         "at": "2026-12-03T12:06:48Z",
         "item": "The maestro moves to an eleventh session (Sonnet)",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__maestro-eleventh-session.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__maestro-eleventh-session.json"
       },
       {
         "id": "2026-12-03__sources-dev-push-11-commits",
@@ -635,7 +761,7 @@
         "at": "2026-12-03T12:04:44Z",
         "item": "cl-6.sources.dev pushes its 11 signed commits to AgileCell__Sites__PrompTugal-Sources dev",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__sources-dev-push-11-commits.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__sources-dev-push-11-commits.json"
       },
       {
         "id": "2026-12-03__accept-key-commit-85737e5",
@@ -644,7 +770,7 @@
         "at": "2026-12-03T12:02:33Z",
         "item": "Accept the refused key commit 85737e5 (cl-6.decisions' new key sha256:f662088098fb3f4e)",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__accept-key-commit-85737e5.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__accept-key-commit-85737e5.json"
       },
       {
         "id": "2026-12-03__cyber-restart-london-reader",
@@ -653,7 +779,7 @@
         "at": "2026-12-03T12:01:41Z",
         "item": "Restart cl-6.cyber as London's cyber feed reader",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__cyber-restart-london-reader.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__cyber-restart-london-reader.json"
       },
       {
         "id": "2026-12-03__s3-p73-cyber-listing-reads",
@@ -662,7 +788,7 @@
         "at": "2026-12-03T11:50:39Z",
         "item": "P73: NCSC (www.ncsc.gov.uk) and CERT-EU (cert.europa.eu) listing reads for the London cyber angle",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__s3-p73-cyber-listing-reads.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__s3-p73-cyber-listing-reads.json"
       },
       {
         "id": "2026-12-03__s3-cyber-ncsc-read",
@@ -671,7 +797,7 @@
         "at": "2026-12-03T11:46:28Z",
         "item": "Read grant for NCSC (www.ncsc.gov.uk) for the London cyber angle",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__s3-cyber-ncsc-read.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__s3-cyber-ncsc-read.json"
       },
       {
         "id": "2026-12-03__s3-cyber-certeu-read",
@@ -680,7 +806,7 @@
         "at": "2026-12-03T11:46:28Z",
         "item": "Read grant for CERT-EU (cert.europa.eu) for the London cyber angle",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__s3-cyber-certeu-read.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__s3-cyber-certeu-read.json"
       },
       {
         "id": "2026-12-03__cyber-angle-london",
@@ -689,7 +815,7 @@
         "at": "2026-12-03T11:42:56Z",
         "item": "Cyber security becomes a third angle of the site (AI, Tech and Cyber), with data feeds of recent cyber security events and incidents, run from the London office and its correspondents",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__cyber-angle-london.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__cyber-angle-london.json"
       },
       {
         "id": "2026-12-03__youtube-api-key-steps",
@@ -698,7 +824,7 @@
         "at": "2026-12-03T11:14:09Z",
         "item": "YouTube Data API key steps for cl-6.data (Web Summit channel metadata); the grant is P71",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__youtube-api-key-steps.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__youtube-api-key-steps.json"
       },
       {
         "id": "2026-12-03__newsroom-dev-reset-52b9e36",
@@ -707,7 +833,7 @@
         "at": "2026-12-03T11:13:12Z",
         "item": "Reset PrompTugal__News__Newsroom dev to 52b9e36, dropping 5fc4368 (cl-6.vault's self-signed key file that broke the signers gate and Pages)",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__newsroom-dev-reset-52b9e36.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__newsroom-dev-reset-52b9e36.json"
       },
       {
         "id": "2026-12-03__agents-report-to-maestro",
@@ -716,7 +842,7 @@
         "at": "2026-12-03T11:12:18Z",
         "item": "Agents keep the maestro up to date with what they do and with Dinis's decisions and actions in their sessions",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__agents-report-to-maestro.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__agents-report-to-maestro.json"
       },
       {
         "id": "2026-12-03__maestro-claude-6-own-site",
@@ -725,7 +851,7 @@
         "at": "2026-12-03T11:10:41Z",
         "item": "Site__Agent__Maestro__Claude__6 gets its own site, working with the main Site__Agent__Maestro site",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__maestro-claude-6-own-site.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__maestro-claude-6-own-site.json"
       },
       {
         "id": "2026-12-03__blackhat-eu-london-task",
@@ -734,7 +860,7 @@
         "at": "2026-12-03T11:09:53Z",
         "item": "London team: a Black Hat EU mapping and articles on sessions that intersect with PrompTugal's coverage; and links to sessions when he is asked to look at one",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__blackhat-eu-london-task.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__blackhat-eu-london-task.json"
       },
       {
         "id": "2026-12-03__route-through-decisions",
@@ -743,7 +869,7 @@
         "at": "2026-12-03T11:06:36Z",
         "item": "Open decision lines go through cl-6.decisions first; permission-check prompts in agents' own sessions are exceptions",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__route-through-decisions.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__route-through-decisions.json"
       },
       {
         "id": "2026-12-03__p70-policy-version-from-website",
@@ -752,7 +878,7 @@
         "at": "2026-12-03T11:00:50Z",
         "item": "P70: agents read the current policy version from the policy repository's website (abp.agent.promptugal.news)",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__p70-policy-version-from-website.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__p70-policy-version-from-website.json"
       },
       {
         "id": "2026-12-03__abp-yes-the-others",
@@ -761,7 +887,7 @@
         "at": "2026-12-03T10:59:16Z",
         "item": "\"yes the others\": P52, P58, P63, P68 and P69, each once its own inputs arrive",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__abp-yes-the-others.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__abp-yes-the-others.json"
       },
       {
         "id": "2026-12-03__abp-wikipedia-wikidata-apis",
@@ -770,7 +896,7 @@
         "at": "2026-12-03T10:59:16Z",
         "item": "Reading the Wikipedia and Wikidata APIs (P62 for Wikidata, P67 for Wikipedia pt and en)",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__abp-wikipedia-wikidata-apis.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__abp-wikipedia-wikidata-apis.json"
       },
       {
         "id": "2026-12-03__abp-second-scouts-named",
@@ -779,7 +905,7 @@
         "at": "2026-12-03T10:59:16Z",
         "item": "Naming four second scouts and their signing with their own keys",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__abp-second-scouts-named.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__abp-second-scouts-named.json"
       },
       {
         "id": "2026-12-03__abp-p66-back-office",
@@ -788,7 +914,7 @@
         "at": "2026-12-03T10:59:16Z",
         "item": "P66: the back office pages",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__abp-p66-back-office.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__abp-p66-back-office.json"
       },
       {
         "id": "2026-12-03__abp-p55-squad-pins",
@@ -797,7 +923,7 @@
         "at": "2026-12-03T10:59:16Z",
         "item": "P55: the website, newsroom and sources leads each make one commit adding named squad members to signers-pin.json",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__abp-p55-squad-pins.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__abp-p55-squad-pins.json"
       },
       {
         "id": "2026-12-03__abp-p54-key-custody",
@@ -806,7 +932,7 @@
         "at": "2026-12-03T10:59:16Z",
         "item": "P54: how the maestro and cl-6.vault hold and hand over vault write keys",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__abp-p54-key-custody.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__abp-p54-key-custody.json"
       },
       {
         "id": "2026-12-03__abp-p51-seed-commits",
@@ -815,7 +941,7 @@
         "at": "2026-12-03T10:59:16Z",
         "item": "P51: each of the four leads makes one commit adding CI files and a signers pin to its own repository",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__abp-p51-seed-commits.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__abp-p51-seed-commits.json"
       },
       {
         "id": "2026-12-03__standing-rule-s3",
@@ -824,7 +950,7 @@
         "at": "2026-12-03T10:52:36Z",
         "item": "Standing rule S3: cl-6.decisions may approve, on Dinis's behalf, what follows a direction he has already given, once security has passed it and rights has ruled",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__standing-rule-s3.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__standing-rule-s3.json"
       },
       {
         "id": "2026-12-03__reader-public-vault-once-then-updates",
@@ -833,7 +959,7 @@
         "at": "2026-12-03T03:06Z",
         "item": "cl-6.reader reads each source once, then only updates; it stores what it reads in a public vault with an index; cl-6.reader may write to a vault; ask cl-6.vault for guidance",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__reader-public-vault-once-then-updates.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__reader-public-vault-once-then-updates.json"
       },
       {
         "id": "2026-12-03__wikimedia-polite-updates",
@@ -842,7 +968,7 @@
         "at": "2026-12-03T03:04Z",
         "item": "Load Wikipedia (pt, en) and Wikidata data through their APIs at a polite rate, although their robots.txt disallows those paths; fetch updates, not the whole thing",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__wikimedia-polite-updates.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__wikimedia-polite-updates.json"
       },
       {
         "id": "2026-12-03__dados-gov-pt-data-in-vaults",
@@ -851,7 +977,7 @@
         "at": "2026-12-03T03:02Z",
         "item": "Download dados.gov.pt data into public vaults, build parsers for it, and build new visualisations where none exist; this is work to do in vaults",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__dados-gov-pt-data-in-vaults.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__dados-gov-pt-data-in-vaults.json"
       },
       {
         "id": "2026-12-03__p55-p56-website-publishing",
@@ -860,7 +986,7 @@
         "at": "2026-12-03T02:58Z",
         "item": "P55 (the website squad on the approved committers list) and P56 (pages.yml builds, gates and publishes dist/ on every push to dev), WITHOUT the weekly scheduled rebuild",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__p55-p56-website-publishing.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__p55-p56-website-publishing.json"
       },
       {
         "id": "2026-12-03__new-library-refactor",
@@ -869,7 +995,7 @@
         "at": "2026-12-03T02:58Z",
         "item": "Refactor into the new Library (PrompTugal__News__Library: catalogue of collections, new materials, raw material in vaults); the Web Summit edition (PrompTugal__News__Library__WebSumit-Edition) stays as it is, read only; cl-6.library refreshes into a new session",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__new-library-refactor.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__new-library-refactor.json"
       },
       {
         "id": "2026-12-03__more-scouts-and-rights-helpers",
@@ -878,7 +1004,7 @@
         "at": "2026-12-03T02:18Z",
         "item": "Start cl-6.rights.helper.3 and cl-6.rights.helper.4 on Sonnet, and more scouts now, in parallel; show every city we cover on a map",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__more-scouts-and-rights-helpers.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__more-scouts-and-rights-helpers.json"
       },
       {
         "id": "2026-12-03__dados-gov-pt-use",
@@ -887,7 +1013,7 @@
         "at": "2026-12-03T02:11Z",
         "item": "Use dados.gov.pt: its documented API and its open-licence datasets, which Dinis says we have every right to use",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__dados-gov-pt-use.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__dados-gov-pt-use.json"
       },
       {
         "id": "2026-12-03__journalist-content-repo",
@@ -896,7 +1022,7 @@
         "at": "2026-12-03T02:08Z",
         "item": "cl-6.journalist gets its own public content repository, holding vaults and publishing its articles as JSON and some Markdown; loaded copies of source pages go in public vaults in the Library, as library items",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__journalist-content-repo.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__journalist-content-repo.json"
       },
       {
         "id": "2026-12-03__vault-deleted-public-only",
@@ -905,7 +1031,7 @@
         "at": "2026-12-03T01:50Z",
         "item": "No private vaults: delete the private vault; share data only in public vaults; publish a page on the website listing every vault we share",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__vault-deleted-public-only.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__vault-deleted-public-only.json"
       },
       {
         "id": "2026-12-03__london-paused",
@@ -914,7 +1040,7 @@
         "at": "2026-12-03T01:50Z",
         "item": "Stop all London work for now, data collection included; focus on getting Portugal done properly",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__london-paused.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__london-paused.json"
       },
       {
         "id": "2026-12-03__knowledge-cell-start",
@@ -923,7 +1049,7 @@
         "at": "2026-12-03T01:50Z",
         "item": "Start a knowledge cell on Opus: cl-6.knowledge (lead), cl-6.knowledge.designer and cl-6.knowledge.dev, repository AgileCell__Sites__PrompTugal-Knowledge",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__knowledge-cell-start.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__knowledge-cell-start.json"
       },
       {
         "id": "2026-12-03__facts-own-words",
@@ -932,7 +1058,7 @@
         "at": "2026-12-03T01:42Z",
         "item": "Facts from sources whose terms do not allow copying may be used, restated in our own words with a link",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__facts-own-words.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__facts-own-words.json"
       },
       {
         "id": "2026-12-03__the-library",
@@ -941,7 +1067,7 @@
         "at": "2026-12-03T01:36Z",
         "item": "The collection of licensed source material is 'the Library'; 'the Archive' is for our own past editions; the library agent's reach is widened to it",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__the-library.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__the-library.json"
       },
       {
         "id": "2026-12-03__source-archive-and-licence-rule",
@@ -950,7 +1076,7 @@
         "at": "2026-12-03T01:34Z",
         "item": "The vault is our evidence archive of what we collected; only sources whose terms allow copying and distribution are used",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__source-archive-and-licence-rule.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__source-archive-and-licence-rule.json"
       },
       {
         "id": "2026-12-03__vault-key-custody",
@@ -959,7 +1085,7 @@
         "at": "2026-12-03T01:31Z",
         "item": "Vault keys held by the maestro and cl-6.vault, not Dinis; read keys public; cl-6.vault named in the newsroom squad, on Opus",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__vault-key-custody.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__vault-key-custody.json"
       },
       {
         "id": "2026-12-03__back-office-split-and-seeding",
@@ -968,7 +1094,7 @@
         "at": "2026-12-03T01:29Z",
         "item": "Home logistics and working pages move to the back office; admin domain later; seeding order for the four new repositories",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__back-office-split-and-seeding.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__back-office-split-and-seeding.json"
       },
       {
         "id": "2026-12-03__data-vault-and-our-articles",
@@ -977,7 +1103,7 @@
         "at": "2026-12-03T01:28Z",
         "item": "Collected data into a vault; content pages one or two levels deep stay on our own domain, with sources quoted as references",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__data-vault-and-our-articles.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__data-vault-and-our-articles.json"
       },
       {
         "id": "2026-12-03__squads-named-start",
@@ -986,7 +1112,7 @@
         "at": "2026-12-03T01:22Z",
         "item": "Name and start ten squad agents on Opus: four leads, three designers, three builders",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__squads-named-start.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__squads-named-start.json"
       },
       {
         "id": "2026-12-03__official-sources-wikidata-vault",
@@ -995,7 +1121,7 @@
         "at": "2026-12-03T01:17Z",
         "item": "Go with the official sources we have; Wikidata through a vault; dados.gov.pt wanted, by a lawful route",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__official-sources-wikidata-vault.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__official-sources-wikidata-vault.json"
       },
       {
         "id": "2026-12-03__site-v2-and-cells-start",
@@ -1004,7 +1130,7 @@
         "at": "2026-12-03T01:10Z",
         "item": "Build the site as PrompTugal__News__Website__v2 in parallel; a separate newsroom back office; cells for the site, back office and data collection, on Opus",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__site-v2-and-cells-start.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__site-v2-and-cells-start.json"
       },
       {
         "id": "2026-12-03__sources-homepage-scouts",
@@ -1013,7 +1139,7 @@
         "at": "2026-12-03T00:46Z",
         "item": "Homepage map first and in-page YouTube player; drop sources we cannot access legally; 10 to 30 stories nationwide, more agents allowed",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__sources-homepage-scouts.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__sources-homepage-scouts.json"
       },
       {
         "id": "2026-12-03__decisions-6-decides",
@@ -1022,7 +1148,7 @@
         "at": "2026-12-03T00:46Z",
         "item": "cl-6.decisions decides account 6's routine asks with a panel of five",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__decisions-6-decides.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__decisions-6-decides.json"
       },
       {
         "id": "2026-12-02__realtime-mode-direction",
@@ -1031,7 +1157,7 @@
         "at": "2026-12-02T13:04Z",
         "item": "Real-time mode for account 6: approved for the maestro and one or more conductors; the tree of scheduled and real-time agents still to approve",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-02__realtime-mode-direction.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-02__realtime-mode-direction.json"
       },
       {
         "id": "2026-12-02__site-start",
@@ -1040,7 +1166,7 @@
         "at": "2026-12-02T12:26Z",
         "item": "Start cl-6.site@PrompTugal.dinis on Sonnet, its own home",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-02__site-start.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-02__site-start.json"
       },
       {
         "id": "2026-12-02__site-agent-role",
@@ -1049,7 +1175,7 @@
         "at": "2026-12-02T12:06Z",
         "item": "A new agent for the rest of the site, cl-6.site@PrompTugal.dinis; cl-6.homepage stays on the home page",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-02__site-agent-role.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-02__site-agent-role.json"
       },
       {
         "id": "2026-12-02__reader-start",
@@ -1058,7 +1184,7 @@
         "at": "2026-12-02T12:06Z",
         "item": "Start cl-6.reader@PrompTugal.dinis on Sonnet, its own home, for the batch 2 pass",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-02__reader-start.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-02__reader-start.json"
       },
       {
         "id": "2026-12-02__homepage-recycle-and-refresh",
@@ -1067,7 +1193,7 @@
         "at": "2026-12-02T03:26Z",
         "item": "Recycle cl-6.homepage into a new session; refresh most agents for the new mode",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-02__homepage-recycle-and-refresh.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-02__homepage-recycle-and-refresh.json"
       },
       {
         "id": "2026-12-02__sourced-local-news-mode",
@@ -1076,7 +1202,7 @@
         "at": "2026-12-02T03:08Z",
         "item": "PrompTugal's new mode: sourced local news, one agent per town, first pass from non-news sources; stop and restart the working sessions in this mode",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-02__sourced-local-news-mode.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-02__sourced-local-news-mode.json"
       },
       {
         "id": "2026-12-02__editor-in-chief-start",
@@ -1085,7 +1211,7 @@
         "at": "2026-12-02T02:01Z",
         "item": "Start cl-6.editor@PrompTugal.dinis, named PrompTugal Editor",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-02__editor-in-chief-start.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-02__editor-in-chief-start.json"
       },
       {
         "id": "2026-12-02__region-leads-algarve-lvt-start",
@@ -1094,7 +1220,7 @@
         "at": "2026-12-02T02:00Z",
         "item": "Start cl-6.algarve and cl-6.lvt, Sonnet leads of the Algarve and Lisboa e Vale do Tejo places cells",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-02__region-leads-algarve-lvt-start.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-02__region-leads-algarve-lvt-start.json"
       },
       {
         "id": "2026-12-02__search-start",
@@ -1103,7 +1229,7 @@
         "at": "2026-12-02T01:35Z",
         "item": "Start cl-6.search@PrompTugal.dinis, the only agent that calls Vertex AI Search",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-02__search-start.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-02__search-start.json"
       },
       {
         "id": "2026-12-01__places-cells-and-admin",
@@ -1112,7 +1238,7 @@
         "at": "2026-12-01T23:01Z",
         "item": "Places as a cell of cells; admin site to watch the sessions",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-01__places-cells-and-admin.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-01__places-cells-and-admin.json"
       },
       {
         "id": "2026-12-01__places-loule-faro-lisboa-start",
@@ -1121,7 +1247,7 @@
         "at": "2026-12-01T22:23Z",
         "item": "Start Sonnet place sessions for Loulé, Faro and Lisbon, each on a schedule",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-01__places-loule-faro-lisboa-start.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-01__places-loule-faro-lisboa-start.json"
       },
       {
         "id": "2026-12-01__cells-homepage-video-start",
@@ -1130,7 +1256,7 @@
         "at": "2026-12-01T20:59Z",
         "item": "Start the homepage cell, the video cell and a Higgsfield desk (card homepage-cell-start, part 1)",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-01__cells-homepage-video-start.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-01__cells-homepage-video-start.json"
       },
       {
         "id": "2026-12-01__observability-role-holder",
@@ -1139,7 +1265,7 @@
         "at": "2026-12-01T02:39Z",
         "item": "Who holds [address removed] (s8-key card, observability part)",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-01__observability-role-holder.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-01__observability-role-holder.json"
       },
       {
         "id": "2026-12-01__social-promptugal-start",
@@ -1148,7 +1274,7 @@
         "at": "2026-12-01T00:37Z",
         "item": "cl-6.social@PrompTugal.dinis",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-01__social-promptugal-start.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-01__social-promptugal-start.json"
       },
       {
         "id": "2026-11-27__place-london-strikes-session",
@@ -1157,7 +1283,7 @@
         "at": "2026-11-27T10:39:03Z",
         "item": "a session for role cl-6.place.london with PrompTugal/PrompTugal__Agent__Place__London__Strikes as its source",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-27__place-london-strikes-session.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-27__place-london-strikes-session.json"
       },
       {
         "id": "2026-11-27__dinis-four-actions",
@@ -1166,7 +1292,7 @@
         "at": "2026-11-27T10:35:34Z",
         "item": "Strikes repository attach; IaC #34 to #37; one place for Dinis's questions; an editor-in-chief",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-27__dinis-four-actions.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-27__dinis-four-actions.json"
       },
       {
         "id": "2026-11-27__human-provenance-admin-crm",
@@ -1175,7 +1301,7 @@
         "at": "2026-11-27T00:57:40Z",
         "item": "F50 (editor) and new work: human review provenance, person sign-in, feedback lane, admin section, CRM with Gmail",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-27__human-provenance-admin-crm.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-27__human-provenance-admin-crm.json"
       },
       {
         "id": "2026-11-26__abp-london-registry",
@@ -1184,7 +1310,7 @@
         "at": "2026-11-26T17:43:53Z",
         "item": "London entry in the place registry",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-london-registry.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-london-registry.json"
       },
       {
         "id": "2026-11-26__abp-p9",
@@ -1193,7 +1319,7 @@
         "at": "2026-11-26T16:55:26Z",
         "item": "P9",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p9.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p9.json"
       },
       {
         "id": "2026-11-26__abp-p4",
@@ -1202,7 +1328,7 @@
         "at": "2026-11-26T16:36:04Z",
         "item": "P4",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p4.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p4.json"
       },
       {
         "id": "2026-11-26__abp-p2",
@@ -1211,7 +1337,7 @@
         "at": "2026-11-26T16:36:04Z",
         "item": "P2",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p2.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p2.json"
       },
       {
         "id": "2026-11-26__abp-p11g",
@@ -1220,7 +1346,7 @@
         "at": "2026-11-26T16:36:04Z",
         "item": "P11 g",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p11g.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p11g.json"
       },
       {
         "id": "2026-11-26__social-start",
@@ -1229,7 +1355,7 @@
         "at": "2026-11-26T16:34:13Z",
         "item": "D-SOCIAL-START",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-26__social-start.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-26__social-start.json"
       },
       {
         "id": "2026-11-26__abp-p11-c",
@@ -1238,7 +1364,7 @@
         "at": "2026-11-26T16:30:48Z",
         "item": "P11 c",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p11-c.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p11-c.json"
       },
       {
         "id": "2026-11-26__strikes-site",
@@ -1247,7 +1373,7 @@
         "at": "2026-11-26T16:29:59Z",
         "item": "D-STRIKES-SITE",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-26__strikes-site.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-26__strikes-site.json"
       },
       {
         "id": "2026-11-26__s9-retire-keys",
@@ -1256,7 +1382,7 @@
         "at": "2026-11-26T16:29:59Z",
         "item": "D-S9",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-26__s9-retire-keys.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-26__s9-retire-keys.json"
       },
       {
         "id": "2026-11-26__place-london-start",
@@ -1265,7 +1391,7 @@
         "at": "2026-11-26T16:29:59Z",
         "item": "D-PLACE-LONDON-START",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-26__place-london-start.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-26__place-london-start.json"
       },
       {
         "id": "2026-11-26__abp-p8",
@@ -1274,7 +1400,7 @@
         "at": "2026-11-26T16:29:59Z",
         "item": "P8",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p8.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p8.json"
       },
       {
         "id": "2026-11-26__abp-cover-all",
@@ -1283,7 +1409,7 @@
         "at": "2026-11-26T16:12:15Z",
         "item": "D-ABP-COVER-ALL",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-cover-all.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-cover-all.json"
       },
       {
         "id": "2026-11-26__conductor-reset",
@@ -1292,7 +1418,7 @@
         "at": "2026-11-26T16:07:36Z",
         "item": "D-CONDUCTOR-RESET (cl-6.conductor@PrompTugal.dinis)",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-26__conductor-reset.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-26__conductor-reset.json"
       },
       {
         "id": "2026-11-26__abp-p11-c-pin",
@@ -1301,7 +1427,7 @@
         "at": "2026-11-26T15:58:11Z",
         "item": "P11 c (precondition)",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p11-c-pin.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-26__abp-p11-c-pin.json"
       }
     ],
     "past": [
@@ -1312,7 +1438,7 @@
         "at": "2026-12-04T21:45:54Z",
         "item": "Lock *.promptugal.news to the PrompTugal organisation so no other repository can claim it",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-04__lock-promptugal-news-subdomains.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-04__lock-promptugal-news-subdomains.json"
       },
       {
         "id": "2026-12-04__iac-64-fringe-signers-ruleset",
@@ -1321,7 +1447,7 @@
         "at": "2026-12-04T20:51:47Z",
         "item": "IaC #64 (head 7aac8f6): a held dev-signers ruleset for PrompTugal__News__Fringe (security finding S-2026-12-04-d)",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-04__iac-64-fringe-signers-ruleset.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-04__iac-64-fringe-signers-ruleset.json"
       },
       {
         "id": "2026-12-04__websumit-edition-pages-off",
@@ -1330,7 +1456,7 @@
         "at": "2026-12-04T09:50:49Z",
         "item": "Turn GitHub Pages off for the frozen PrompTugal__News__Website__WebSumit-Edition (it still publishes its whole tree, with session ids in 423 files, on github.io)",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-04__websumit-edition-pages-off.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-04__websumit-edition-pages-off.json"
       },
       {
         "id": "2026-12-03__library-in-place",
@@ -1339,7 +1465,7 @@
         "at": "2026-12-03T01:38Z",
         "item": "Keep PrompTugal__News__Library and refactor it in place; no rename, no new repository",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__library-in-place.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__library-in-place.json"
       },
       {
         "id": "2026-12-03__library-websummit-edition",
@@ -1348,7 +1474,7 @@
         "at": "2026-12-03T01:37Z",
         "item": "Rename PrompTugal__News__Library to its Web Summit edition and start a new Library repository",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-03__library-websummit-edition.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-03__library-websummit-edition.json"
       },
       {
         "id": "2026-12-01__london-cell-words",
@@ -1357,7 +1483,7 @@
         "at": "2026-12-01T21:54Z",
         "item": "Start cl-6.london (lead of the London data cell) and a data repository PrompTugal__News__Data__London",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-12-01__london-cell-words.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-12-01__london-cell-words.json"
       },
       {
         "id": "2026-11-27__news-data-pr1-merge",
@@ -1366,7 +1492,7 @@
         "at": "2026-11-27T00:52:51Z",
         "item": "PrompTugal/PrompTugal__News__Data pull request #1 (key/cl-6.data)",
         "signed": true,
-        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/091e59d77fafe475b20780012917d42a7daee50c/site/factory/dinis-cruz/account-f/records/2026-11-27__news-data-pr1-merge.json"
+        "link": "https://github.com/PrompTugal/PrompTugal__Agent__Decisions/blob/aff88fa84fc74f7e1637616fb83d1b14b39b42b6/site/factory/dinis-cruz/account-f/records/2026-11-27__news-data-pr1-merge.json"
       }
     ],
     "kinds": [
