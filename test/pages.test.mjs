@@ -55,14 +55,23 @@ test('end to end, all fixtures: board, team, agent pages, home', () => {
   } finally { rmSync(root, { recursive: true }); }
 });
 
-test('home with no feeds says n/a and nothing needs attention', async () => {
+test('home with no feeds shows incomplete coverage', async () => {
   const { homePage } = await import('../tools/pages.mjs');
   const { page } = await import('../tools/lib/html.mjs');
   const h = homePage({ sources: [] }, (o) => page({ ...o, config: {} }));
   assert.equal((h.match(/>n\/a</g) || []).length, 10, 'seven tiles and three usage tiles');
   assert.match(h, /<h2 id="usage">Usage<\/h2>[^]*<span class="n na">n\/a<\/span> <span class="label">API calls<\/span>/);
   assert.match(h, /<p class="licence">Our pages are released under <a href="https:\/\/creativecommons.org\/licenses\/by\/4.0\/">CC BY 4.0<\/a>\. Each source keeps its own licence, linked where its values are shown\.<\/p>\n    <p>Times are UTC\.<\/p>/);
-  assert.match(h, /Nothing needs attention\./);
+  assert.match(h, /Coverage incomplete. Missing agent and decision feeds/);
+  assert.doesNotMatch(h, /Nothing needs attention/);
+  assert.ok(h.indexOf('id="attention"') < h.indexOf('id="usage"'));
+  for (const [k, value, missing] of [
+    ['agents', {agents: [], byState: {}}, 'decision'],
+    ['decisions', {open: [], inForce: []}, 'agent']
+  ]) {
+    const partial = homePage({sources: [], [k]: value}, (o) => page({...o, config: {}}));
+    assert.ok(partial.includes('Missing ' + missing + ' feed'));
+  }
 });
 
 test('Data as of: the data date, where from, its age against the build; Old data past the threshold; Frozen apart', async () => {
