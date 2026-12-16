@@ -3,14 +3,14 @@
     "id": "data",
     "repo": "PrompTugal/PrompTugal__News__Data",
     "path": "data",
-    "commit": "e8b697c2440c2ce6650fb08d74b875a12adea8ff",
-    "read_at": "2026-12-15T18:10Z",
-    "as_of": "2026-12-15T18:06:13Z",
+    "commit": "fbecf2b491eeeca4565d551c069208bfb966aacb",
+    "read_at": "2026-12-16T07:11Z",
+    "as_of": "2026-12-16T07:07:47Z",
     "frozen": false,
     "old_after_days": 1,
     "licence": {
       "name": "Apache 2.0",
-      "url": "https://github.com/PrompTugal/PrompTugal__News__Data/blob/e8b697c2440c2ce6650fb08d74b875a12adea8ff/LICENSE",
+      "url": "https://github.com/PrompTugal/PrompTugal__News__Data/blob/fbecf2b491eeeca4565d551c069208bfb966aacb/LICENSE",
       "covers": "code",
       "content": "data licences per source, not stated here"
     }
@@ -18,18 +18,18 @@
   "data": {
     "total": 187,
     "run": {
-      "at": "2026-12-15T18:06:13Z",
+      "at": "2026-12-16T07:07:47Z",
       "sources": 9,
-      "clean": 8,
-      "failed": 1
+      "clean": 7,
+      "failed": 2
     },
     "status": {
-      "generated_utc": "2026-12-15T18:06:32Z",
-      "last_collection_commit": "cae6027",
-      "last_collection_link": "https://github.com/PrompTugal/PrompTugal__News__Data/commit/cae6027",
+      "generated_utc": "2026-12-16T07:08:16Z",
+      "last_collection_commit": "e8b697c",
+      "last_collection_link": "https://github.com/PrompTugal/PrompTugal__News__Data/commit/e8b697c",
       "sources": 29,
       "files_data": 121,
-      "files_vault": 3737
+      "files_vault": 3782
     },
     "register": {
       "entries": 158,
@@ -613,8 +613,8 @@
         "file_date": "2026-12-13",
         "bytes": 172,
         "first": "2026-12-13T18:03:45Z",
-        "last": "2026-12-15T18:04:14Z",
-        "times": 5
+        "last": "2026-12-16T07:04:40Z",
+        "times": 6
       },
       "latest_path": "data/base-gov-pt/latest.json"
     }
