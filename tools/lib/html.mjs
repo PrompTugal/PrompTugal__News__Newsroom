@@ -4,7 +4,7 @@ export const raw = (s) => ({ __raw: String(s) });
 export const html = (strings, ...vals) => strings.reduce((a, s, i) => a + s + (i < vals.length ? (vals[i] && vals[i].__raw !== undefined ? vals[i].__raw : esc(vals[i])) : ''), '');
 
 export const NAV = [
-  ['index.html', 'Home'], ['board.html', 'Board'], ['team/index.html', 'Team'], ['decisions.html', 'Decisions'],
+  ['index.html', 'Home'], ['waiting.html', 'Waiting on Dinis'], ['board.html', 'Board'], ['team/index.html', 'Team'], ['decisions.html', 'Decisions'],
   ['stories.html', 'Stories'], ['proof.html', 'Proof'], ['vaults.html', 'Vaults'], ['how-it-works.html', 'How it works'],
 ];
 

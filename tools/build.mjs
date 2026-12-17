@@ -16,6 +16,7 @@ import * as stories from './feeds/stories.mjs';
 import * as proof from './feeds/proof.mjs';
 import * as data from './feeds/data.mjs';
 import { markdown } from './lib/markdown.mjs';
+import { waitingPage } from './editor.mjs';
 import { setTeam, dataSection, dataDeskPage, boardPage, teamPages, homePage, vaultsPage, vaultPages, howItWorksPage, storiesPage, proofPage } from './pages.mjs';
 import { phraseFlags } from './lib/names.mjs';
 import { redact } from './lib/redact.mjs';
@@ -275,7 +276,7 @@ ${rows.map(row).join('\n')}
     <p class="meta">By kind:
       ${kindLinks}
     </p>
-    <p class="meta">Jump to: <a href="#open">Open</a>, <a href="#in-force">In force</a>, <a href="#past">Done or superseded</a></p>
+    <p class="meta"><a href="${up}waiting.html">Waiting on Dinis</a> · Jump to: <a href="#open">Open</a>, <a href="#in-force">In force</a>, <a href="#past">Done or superseded</a></p>
   </nav>
 ${refused}
 ${sectionHtml('open', 'Open', 'Held, paused, waiting or a direction still to settle. Oldest first: the longest waiting is on top.', 'Open decisions', open)}
@@ -289,7 +290,7 @@ ${sectionHtml('past', 'Done or superseded', 'Carried out, or replaced by a later
   for (const k of p.kinds) out(`site/decisions/kind-${k}.html`, page1(k));
 }
 
-const PLACEHOLDERS = [['board.html', 'Board'], ['team/index.html', 'Team'], ['stories.html', 'Stories'], ['proof.html', 'Proof'], ['vaults.html', 'Vaults']].filter(([p]) => true);
+const PLACEHOLDERS = [['decisions.html', 'Decisions'], ['board.html', 'Board'], ['team/index.html', 'Team'], ['stories.html', 'Stories'], ['proof.html', 'Proof'], ['vaults.html', 'Vaults']].filter(([p]) => true);
 
 // ---------- Run ----------
 { const all = readJson(feedsFile); builtAt = Array.isArray(all) ? all.map((f) => f.read_at).filter(Boolean).sort().pop() || null : null; }
@@ -327,11 +328,12 @@ if (built.agents) {
   for (const [path, body] of teamPages(built.agents.projected, built.agents.source, shell)) out(`site/${path}`, body);
 }
 if (built.data) out('site/data-desk.html', dataDeskPage(built.data.projected, built.data.source, shell));
-if (built.stories) out('site/stories.html', storiesPage(built.stories.projected, built.stories.source, shell, { proofIds: new Set((built.proof?.projected.stories || []).map((x) => x.id)) }));
+if (built.stories) out('site/stories.html', storiesPage(built.stories.projected, built.stories.source, shell, { proofSource: built.proof?.source, proofIds: new Set((built.proof?.projected.stories || []).map((x) => x.id)) }));
 if (built.proof) out('site/proof.html', proofPage(built.proof.projected, built.proof.source, shell));
-const fed = { 'vaults.html': built.vaults, 'board.html': built.agents, 'team/index.html': built.agents, 'stories.html': built.stories, 'proof.html': built.proof };
+const fed = { 'decisions.html': built.decisions, 'vaults.html': built.vaults, 'board.html': built.agents, 'team/index.html': built.agents, 'stories.html': built.stories, 'proof.html': built.proof };
 for (const [path, title] of PLACEHOLDERS.filter(([p]) => !fed[p])) out(`site/${path}`, shell({ path, title, crumbs: [['index.html', 'Home']], body: '  <p>No feed yet.</p>' }));
 out('site/how-it-works.html', howItWorksPage({ decisionsSource: built.decisions?.source, storiesSource: built.stories?.source, proofSource: built.proof?.source, config }, shell));
+out('site/waiting.html', waitingPage(builtOn, shell));
 out('site/index.html', homePage({ agents: built.agents?.projected, decisions: built.decisions?.projected, vaults: built.vaults?.projected, stories: built.stories?.projected, proof: built.proof?.projected, sources: Object.values(built).map((b) => b.source) }, shell));
 
 out('review/names.json', JSON.stringify(flags, null, 2) + '\n');
