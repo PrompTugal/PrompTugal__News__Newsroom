@@ -210,9 +210,14 @@ export function homePage({ agents: ag, decisions: d, vaults: v, stories: st, pro
 ${[...blocked, ...open].map((x) => x.row).join('\n')}
       </tbody>
     </table>
-  </div>` : '  <p>Nothing needs attention.</p>';
+  </div>` : '  <p>No items in the available records.</p>';
   return shell({ path: 'index.html', title: 'Back office', sources, documentTitle: 'PrompTugal back office',
     description: 'The PrompTugal.news back office: what the team is doing, its decisions, stories, proof and vaults.', body: `  <p class="lead">Working pages for the PrompTugal.news team: who is doing what, what has been decided, and how each story was made. Built from the repository.</p>
+
+  <h2 id="attention">Needs attention</h2>
+${!ag || !d ? '  <p>Coverage incomplete. Missing ' + (!ag && !d ? 'agent and decision feeds' : !ag ? 'agent feed' : 'decision feed') + '.</p>' : ''}
+  <p>Showing up to five recent items per group. <a href="decisions.html#open">All open records</a> · <a href="board.html">Local board</a></p>
+${attention}
 
   <h2 id="at-a-glance">At a glance</h2>
   <ul class="counts tiles">
@@ -225,8 +230,7 @@ ${tiles}
 ${USAGE.map((l) => html`    <li><span class="n na">n/a</span> <span class="label">${l}</span></li>`).join('\n')}
   </ul>
 
-  <h2 id="attention">Needs attention</h2>
-${attention}
+
 
   <h2 id="pages">Pages</h2>
   <ul class="links pages">
