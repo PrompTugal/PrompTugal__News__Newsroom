@@ -3,14 +3,14 @@
     "id": "data",
     "repo": "PrompTugal/PrompTugal__News__Data",
     "path": "data",
-    "commit": "7911df6648f124f878c5ff1aff1a05496537ff23",
-    "read_at": "2026-12-21T09:51Z",
-    "as_of": "2026-12-21T07:05:59Z",
+    "commit": "4106db7276aca16410c4d3ae4cde8c387bfd3682",
+    "read_at": "2026-12-21T20:51Z",
+    "as_of": "2026-12-21T18:06:01Z",
     "frozen": false,
     "old_after_days": 1,
     "licence": {
       "name": "Apache 2.0",
-      "url": "https://github.com/PrompTugal/PrompTugal__News__Data/blob/7911df6648f124f878c5ff1aff1a05496537ff23/LICENSE",
+      "url": "https://github.com/PrompTugal/PrompTugal__News__Data/blob/4106db7276aca16410c4d3ae4cde8c387bfd3682/LICENSE",
       "covers": "code",
       "content": "data licences per source, not stated here"
     }
@@ -18,18 +18,18 @@
   "data": {
     "total": 187,
     "run": {
-      "at": "2026-12-21T07:05:59Z",
+      "at": "2026-12-21T18:06:01Z",
       "sources": 9,
       "clean": 9,
       "failed": 0
     },
     "status": {
-      "generated_utc": "2026-12-21T07:06:14Z",
-      "last_collection_commit": "0a7381a",
-      "last_collection_link": "https://github.com/PrompTugal/PrompTugal__News__Data/commit/0a7381a",
+      "generated_utc": "2026-12-21T18:06:19Z",
+      "last_collection_commit": "7911df6",
+      "last_collection_link": "https://github.com/PrompTugal/PrompTugal__News__Data/commit/7911df6",
       "sources": 29,
       "files_data": 121,
-      "files_vault": 4241
+      "files_vault": 4287
     },
     "register": {
       "entries": 158,
