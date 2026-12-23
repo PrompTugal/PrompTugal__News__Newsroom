@@ -68,15 +68,15 @@
     "status": "src/status/files.json",
     "register": "register/sources.json",
     "cards_dir": "sources",
-    "commit": "c2e5cbca9e7192bc03175341a80f099bfb1963a2",
+    "commit": "2c063ad6127da792736dd7a33828c523aae87e9a",
     "old_after_days": 1,
     "licence": {
       "name": "Apache 2.0",
-      "url": "https://github.com/PrompTugal/PrompTugal__News__Data/blob/c2e5cbca9e7192bc03175341a80f099bfb1963a2/LICENSE",
+      "url": "https://github.com/PrompTugal/PrompTugal__News__Data/blob/2c063ad6127da792736dd7a33828c523aae87e9a/LICENSE",
       "covers": "code",
       "content": "data licences per source, not stated here"
     },
-    "read_at": "2026-12-22T18:10Z",
+    "read_at": "2026-12-23T09:51Z",
     "contracts_latest": "data/base-gov-pt/latest.json"
   }
 ]
